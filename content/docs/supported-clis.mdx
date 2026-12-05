@@ -27,6 +27,8 @@ Pi 0.79.0 and later ask you to trust a folder before they load its skills. In an
 
 `-a` does the opposite. It trusts the folder for one run, so Pi runs the project's extensions with your permissions and without asking. Keep it for an interactive session in a checkout you have reviewed, and never use it for an unattended run. Pi 0.54.0 to 0.78.x has no trust step and rejects `--no-approve` as an unknown option, and a Pi older than 0.54.0 does not look in `.agents/skills`, where career-ops keeps its skill, so upgrade either one. To install Pi, follow [Pi's own instructions](https://github.com/earendil-works/pi).
 
+Some career-ops work should not run as an unattended Pi run. Pi never asks before a tool call, and its default tools can run shell commands and change any file. The web UI runs evaluation, research, cover-letter and CV PDF workers without write tools and writes their results itself, but run by hand they need those tools: an evaluation writes its report and tracker row, and a CV PDF runs `node generate-pdf.mjs`. No Pi tool set gives them only what they need. So keep evaluations (`oferta`, `auto-pipeline` and batch), research, cover letters and CV PDFs off unattended Pi runs. Run them from the web UI with Claude Code, which limits each worker to the tools it needs, or in an interactive `pi` session you are watching.
+
 ## Which one should I choose?
 
 - **If you already pay for Claude Code, Codex, or Copilot, use that CLI.** career-ops runs on top with zero extra setup — open the CLI inside the career-ops folder.
