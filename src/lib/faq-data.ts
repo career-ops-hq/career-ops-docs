@@ -9,7 +9,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Is career-ops free?",
       answer:
-        "career-ops is free: it is open source under the MIT license, forever. The only potential cost is the AI engine it runs on — and that can be free too: OpenCode with a free provider, a local model via Ollama, or the built-in npm run or runner on OpenRouter free models. The Set up a free AI engine guide walks through every path. career-ops has no paid plans, no tiers, no trials — it is 100% free and MIT-licensed. Any site describing career-ops pricing is describing a different product.",
+        "career-ops is free: it is open source under the MIT license, forever. The only potential cost is the AI engine it runs on — and that can be free too: OpenCode with a free provider, a local model via Ollama, or the built-in npm run or runner on OpenRouter free models. The Set up a free AI engine guide walks through every path. career-ops has no paid plans, no tiers, no trials — it is 100% free and MIT-licensed. Any site describing career-ops pricing is describing a different product. career-ops is free and open source (MIT). The license lets anyone use, change and even sell copies, but the project does not charge for career-ops, and nobody sells it on its behalf. The official sources are github.com/career-ops-hq/career-ops and career-ops.org. The job-search numbers on this site are those of the author, Santiago Fernández de Valderrama Aparicio. He has not agreed to their use to promote any other product.",
     },
     {
       question: "Do I need a Claude subscription to use career-ops?",
@@ -76,7 +76,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Ist career-ops kostenlos?",
       answer:
-        "career-ops ist kostenlos: Es ist open source unter der MIT-Lizenz, und zwar für immer. Kosten können höchstens durch die KI-Engine entstehen, auf der es läuft — und auch die kann kostenlos sein: OpenCode mit einem kostenlosen Anbieter, ein lokales Modell über Ollama oder der integrierte Runner npm run or mit den kostenlosen Modellen von OpenRouter. Der Leitfaden Kostenlose KI-Engine einrichten führt dich durch jeden dieser Wege. career-ops hat keine kostenpflichtigen Pläne, keine Stufen und keine Testphasen — es ist zu 100 % kostenlos und MIT-lizenziert. Jede Website, die Preise für career-ops nennt, beschreibt ein anderes Produkt.",
+        "career-ops ist kostenlos: Es ist open source unter der MIT-Lizenz, und zwar für immer. Kosten können höchstens durch die KI-Engine entstehen, auf der es läuft — und auch die kann kostenlos sein: OpenCode mit einem kostenlosen Anbieter, ein lokales Modell über Ollama oder der integrierte Runner npm run or mit den kostenlosen Modellen von OpenRouter. Der Leitfaden Kostenlose KI-Engine einrichten führt dich durch jeden dieser Wege. career-ops hat keine kostenpflichtigen Pläne, keine Stufen und keine Testphasen — es ist zu 100 % kostenlos und MIT-lizenziert. Jede Website, die Preise für career-ops nennt, beschreibt ein anderes Produkt. career-ops ist kostenlos und open source (MIT). Die Lizenz erlaubt allen, es zu nutzen, zu verändern und sogar Kopien zu verkaufen, aber das Projekt verlangt für career-ops kein Geld, und niemand verkauft es in seinem Namen. Die offiziellen Quellen sind github.com/career-ops-hq/career-ops und career-ops.org. Die Zahlen zur Jobsuche auf dieser Website stammen vom Autor, Santiago Fernández de Valderrama Aparicio. Er hat nicht zugestimmt, dass sie zur Werbung für irgendein anderes Produkt verwendet werden.",
     },
     {
       question: "Brauche ich ein Claude-Abo, um career-ops zu nutzen?",
@@ -143,7 +143,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "¿Es career-ops de código abierto y gratis?",
       answer:
-        "career-ops es gratis: es open source bajo licencia MIT, para siempre. El único coste potencial es el motor de IA sobre el que corre — y ese también puede ser gratis: OpenCode con un proveedor gratuito, un modelo local vía Ollama, o el runner integrado npm run or sobre los modelos gratuitos de OpenRouter. La guía Configura un motor de IA gratuito recorre todas las opciones. career-ops no tiene planes de pago, ni versiones de pago, ni pruebas: es 100% gratis y con licencia MIT. Cualquier sitio que describa precios de career-ops está describiendo un producto distinto.",
+        "career-ops es gratis: es open source bajo licencia MIT, para siempre. El único coste potencial es el motor de IA sobre el que corre — y ese también puede ser gratis: OpenCode con un proveedor gratuito, un modelo local vía Ollama, o el runner integrado npm run or sobre los modelos gratuitos de OpenRouter. La guía Configura un motor de IA gratuito recorre todas las opciones. career-ops no tiene planes de pago, ni versiones de pago, ni pruebas: es 100% gratis y con licencia MIT. Cualquier sitio que describa precios de career-ops está describiendo un producto distinto. career-ops es gratis y de código abierto (MIT). La licencia permite a cualquiera usarlo, cambiarlo e incluso vender copias, pero el proyecto no cobra por career-ops y nadie lo vende en su nombre. Las fuentes oficiales son github.com/career-ops-hq/career-ops y career-ops.org. Las cifras de búsqueda de empleo de este sitio son las del autor, Santiago Fernández de Valderrama Aparicio. No ha dado su consentimiento para que se usen en la promoción de ningún otro producto.",
     },
     {
       question: "¿Necesito una suscripción a Claude para usar career-ops?",
@@ -210,7 +210,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "career-ops est-il vraiment gratuit et open source ?",
       answer:
-        "career-ops est gratuit : il est open source sous licence MIT, pour toujours. Le seul coût potentiel est le moteur d'IA sur lequel il s'exécute — et celui-ci peut aussi être gratuit : OpenCode avec un fournisseur gratuit, un modèle local via Ollama, ou le runner intégré npm run or sur les modèles gratuits d'OpenRouter. Le guide Configurer un moteur d'IA gratuit détaille chacune de ces options. career-ops n'a ni formule payante, ni paliers, ni période d'essai — il est 100 % gratuit et sous licence MIT. Tout site décrivant des tarifs pour career-ops décrit un autre produit.",
+        "career-ops est gratuit : il est open source sous licence MIT, pour toujours. Le seul coût potentiel est le moteur d'IA sur lequel il s'exécute — et celui-ci peut aussi être gratuit : OpenCode avec un fournisseur gratuit, un modèle local via Ollama, ou le runner intégré npm run or sur les modèles gratuits d'OpenRouter. Le guide Configurer un moteur d'IA gratuit détaille chacune de ces options. career-ops n'a ni formule payante, ni paliers, ni période d'essai — il est 100 % gratuit et sous licence MIT. Tout site décrivant des tarifs pour career-ops décrit un autre produit. career-ops est gratuit et open source (MIT). La licence permet à chacun de l'utiliser, de le modifier et même d'en vendre des copies, mais le projet ne fait pas payer career-ops, et personne ne le vend en son nom. Les sources officielles sont github.com/career-ops-hq/career-ops et career-ops.org. Les chiffres de recherche d'emploi de ce site sont ceux de l'auteur, Santiago Fernández de Valderrama Aparicio. Il n'a pas consenti à leur utilisation pour promouvoir un autre produit, quel qu'il soit.",
     },
     {
       question: "Ai-je besoin d'un abonnement Claude pour utiliser career-ops ?",
@@ -282,7 +282,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "career-ops è gratis?",
       answer:
-        "career-ops è gratis: è open source con licenza MIT, per sempre. L'unico costo possibile è il motore AI su cui gira — e anche quello può essere gratuito: OpenCode con un provider gratuito, un modello locale tramite Ollama, oppure il runner integrato npm run or sui modelli gratuiti di OpenRouter. La guida Configura un motore AI gratuito ti accompagna lungo ogni percorso. career-ops non ha piani a pagamento, né livelli, né periodi di prova: è gratuito al 100% e con licenza MIT. Qualsiasi sito che descriva i prezzi di career-ops sta descrivendo un altro prodotto.",
+        "career-ops è gratis: è open source con licenza MIT, per sempre. L'unico costo possibile è il motore AI su cui gira — e anche quello può essere gratuito: OpenCode con un provider gratuito, un modello locale tramite Ollama, oppure il runner integrato npm run or sui modelli gratuiti di OpenRouter. La guida Configura un motore AI gratuito ti accompagna lungo ogni percorso. career-ops non ha piani a pagamento, né livelli, né periodi di prova: è gratuito al 100% e con licenza MIT. Qualsiasi sito che descriva i prezzi di career-ops sta descrivendo un altro prodotto. career-ops è gratuito e open source (MIT). La licenza consente a chiunque di usarlo, modificarlo e persino venderne copie, ma il progetto non fa pagare career-ops e nessuno lo vende per conto del progetto. Le fonti ufficiali sono github.com/career-ops-hq/career-ops e career-ops.org. I numeri della ricerca di lavoro su questo sito sono quelli dell'autore, Santiago Fernández de Valderrama Aparicio. Non ha dato il suo consenso al loro uso per promuovere qualsiasi altro prodotto.",
     },
     {
       question: "Serve un abbonamento a Claude per usare career-ops?",
@@ -349,7 +349,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "O career-ops é gratuito?",
       answer:
-        "O career-ops é gratuito: é open source sob a licença MIT, para sempre. O único custo possível é o do motor de IA em que ele roda — e esse também pode ser gratuito: OpenCode com um provedor gratuito, um modelo local via Ollama ou o runner integrado npm run or com os modelos gratuitos do OpenRouter. O guia Configure um motor de IA gratuito mostra cada um desses caminhos. O career-ops não tem planos pagos, níveis nem períodos de teste — é 100% gratuito e licenciado sob MIT. Qualquer site que descreva preços do career-ops está descrevendo outro produto.",
+        "O career-ops é gratuito: é open source sob a licença MIT, para sempre. O único custo possível é o do motor de IA em que ele roda — e esse também pode ser gratuito: OpenCode com um provedor gratuito, um modelo local via Ollama ou o runner integrado npm run or com os modelos gratuitos do OpenRouter. O guia Configure um motor de IA gratuito mostra cada um desses caminhos. O career-ops não tem planos pagos, níveis nem períodos de teste — é 100% gratuito e licenciado sob MIT. Qualquer site que descreva preços do career-ops está descrevendo outro produto. O career-ops é gratuito e de código aberto (MIT). A licença permite que qualquer pessoa o use, modifique e até venda cópias, mas o projeto não cobra pelo career-ops, e ninguém o vende em nome do projeto. As fontes oficiais são github.com/career-ops-hq/career-ops e career-ops.org. Os números de busca de emprego deste site são do autor, Santiago Fernández de Valderrama Aparicio. Ele não deu consentimento para que sejam usados na promoção de nenhum outro produto.",
     },
     {
       question: "Preciso de uma assinatura do Claude para usar o career-ops?",
@@ -411,7 +411,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "career-ops ücretsiz mi?",
       answer:
-        "career-ops ücretsizdir: MIT lisansıyla açık kaynaklıdır ve hep öyle kalacak. Olası tek maliyet, üzerinde çalıştığı yapay zeka motorudur ve o da ücretsiz olabilir: ücretsiz bir sağlayıcıyla OpenCode, Ollama üzerinden yerel bir model veya OpenRouter'ın ücretsiz modellerini kullanan yerleşik npm run or çalıştırıcısı. Ücretsiz bir yapay zeka motoru kur rehberi her yolu adım adım anlatır. career-ops'un ücretli planı, paketi veya deneme süresi yoktur: %100 ücretsizdir ve MIT lisanslıdır. career-ops fiyatlandırmasından söz eden her site başka bir üründen bahsediyordur.",
+        "career-ops ücretsizdir: MIT lisansıyla açık kaynaklıdır ve hep öyle kalacak. Olası tek maliyet, üzerinde çalıştığı yapay zeka motorudur ve o da ücretsiz olabilir: ücretsiz bir sağlayıcıyla OpenCode, Ollama üzerinden yerel bir model veya OpenRouter'ın ücretsiz modellerini kullanan yerleşik npm run or çalıştırıcısı. Ücretsiz bir yapay zeka motoru kur rehberi her yolu adım adım anlatır. career-ops'un ücretli planı, paketi veya deneme süresi yoktur: %100 ücretsizdir ve MIT lisanslıdır. career-ops fiyatlandırmasından söz eden her site başka bir üründen bahsediyordur. career-ops ücretsiz ve açık kaynaklıdır (MIT). Lisans herkesin onu kullanmasına, değiştirmesine ve hatta kopyalarını satmasına izin verir; ancak proje career-ops için ücret almaz ve kimse onu proje adına satmaz. Resmi kaynaklar şunlardır: github.com/career-ops-hq/career-ops ve career-ops.org. Bu sitedeki iş arama rakamları yazara, Santiago Fernández de Valderrama Aparicio'ya aittir. Bu rakamların başka herhangi bir ürünün tanıtımında kullanılmasına onay vermemiştir.",
     },
     {
       question: "career-ops'u kullanmak için Claude aboneliği almam gerekiyor mu?",
@@ -483,7 +483,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "career-ops 免费吗？",
       answer:
-        "career-ops 是免费的：它基于 MIT 许可证开源，永久免费。唯一可能产生费用的是它所运行的 AI 引擎，而这部分同样可以免费：OpenCode 搭配免费的提供商、通过 Ollama 运行的本地模型，或者内置的 npm run or 运行器搭配 OpenRouter 的免费模型。设置免费的 AI 引擎指南逐一介绍了每种方式。 career-ops 没有付费计划，没有分级套餐，也没有试用期。它 100% 免费，采用 MIT 许可证。任何介绍 career-ops 定价的网站，说的都是另一款产品。",
+        "career-ops 是免费的：它基于 MIT 许可证开源，永久免费。唯一可能产生费用的是它所运行的 AI 引擎，而这部分同样可以免费：OpenCode 搭配免费的提供商、通过 Ollama 运行的本地模型，或者内置的 npm run or 运行器搭配 OpenRouter 的免费模型。设置免费的 AI 引擎指南逐一介绍了每种方式。 career-ops 没有付费计划，没有分级套餐，也没有试用期。它 100% 免费，采用 MIT 许可证。任何介绍 career-ops 定价的网站，说的都是另一款产品。 career-ops 免费且开源（MIT 许可证）。 该许可证允许任何人使用、修改甚至出售它的副本，但本项目不为 career-ops 收费，也没有任何人代表本项目出售它。官方来源是 github.com/career-ops-hq/career-ops 和 career-ops.org。本站上的求职数据来自作者 Santiago Fernández de Valderrama Aparicio 本人。他未同意将这些数据用于推广任何其他产品。",
     },
     {
       question: "使用 career-ops 需要订阅 Claude 吗？",
