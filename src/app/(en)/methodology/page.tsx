@@ -353,15 +353,19 @@ export default function MethodologyPage() {
               A full Block A–H evaluation takes the order of 5–10 LLM calls plus 2–3 web searches
               (Block D and Block G). Exact cost depends on which CLI the user runs (Claude Code,
               Codex, OpenCode, Gemini CLI, Qwen, Copilot — whichever is configured). For users on
-              metered API keys this matters; tracking the cost surface is open in{' '}
-              <a
-                href="https://github.com/career-ops-hq/career-ops/issues/273"
-                target="_blank"
-                rel="noopener"
+              metered API keys this matters. The scripts that call a model API themselves
+              (<code>gemini-eval.mjs</code>, <code>batch-evaluate-gemini.mjs</code>,{' '}
+              <code>openai-eval.mjs</code>, <code>openrouter-runner.mjs</code> and{' '}
+              <code>ollama-eval.mjs</code>) end each run with a token breakdown and, where the
+              model&rsquo;s price is known, an estimated cost. The
+              Gemini scripts count thinking tokens as output, as Google bills them. To pay nothing
+              at all, see{' '}
+              <Link
+                href="/docs/free-ai-engine"
                 className="text-fd-foreground underline underline-offset-2"
               >
-                #273
-              </a>
+                Set up a free AI engine
+              </Link>
               .
             </p>
           </Section>
