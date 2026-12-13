@@ -356,7 +356,8 @@ export default function MethodologyPage() {
               metered API keys this matters. The scripts that call a model API themselves
               (<code>gemini-eval.mjs</code>, <code>batch-evaluate-gemini.mjs</code>,{' '}
               <code>openai-eval.mjs</code>, <code>openrouter-runner.mjs</code> and{' '}
-              <code>ollama-eval.mjs</code>) end each run with a token breakdown and, where the
+              <code>ollama-eval.mjs</code>) end each run with a token breakdown when the
+              endpoint reports token counts and, where the
               model&rsquo;s price is known, an estimated cost. The
               Gemini scripts count thinking tokens as output, as Google bills them. To pay nothing
               at all, see{' '}
