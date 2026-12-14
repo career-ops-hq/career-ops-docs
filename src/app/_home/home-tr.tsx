@@ -74,6 +74,9 @@ export const homeTr: HomeDict = {
     </>
   ),
   tryItOut: 'Dene',
+  waitlistPrompt: 'Terminal kullanmamayı mı tercih edersin?',
+  waitlistLabel: 'Web sürümü için bekleme listesine katıl →',
+  waitlistHref: '/tr/waitlist?ref=home-tr',
   runsCommand: (
     <>
       Motor olarak bir yapay zeka kodlama CLI&apos;ı gerekir. Henüz yok mu?{' '}

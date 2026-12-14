@@ -303,6 +303,12 @@ export async function HomeContent({ dict }: { dict: HomeDict }) {
             <p className="mt-2 px-1 text-xs text-fd-muted-foreground">
               {dict.runsCommand}
             </p>
+            <p className="mt-1 px-1 text-xs text-fd-muted-foreground">
+              {dict.waitlistPrompt}{' '}
+              <a href={dict.waitlistHref} className="text-brand-text font-medium hover:underline underline-offset-2">
+                {dict.waitlistLabel}
+              </a>
+            </p>
             <div className="relative bg-fd-secondary rounded-xl mt-2 border shadow-md">
               <div className="flex flex-row items-center gap-2 border-b p-2 text-fd-muted-foreground">
                 <TerminalIcon className="size-4" />

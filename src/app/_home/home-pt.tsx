@@ -80,6 +80,9 @@ export const homePt: HomeDict = {
     </>
   ),
   tryItOut: 'Experimente',
+  waitlistPrompt: 'Prefere não usar o terminal?',
+  waitlistLabel: 'Entre na lista de espera de uma versão web →',
+  waitlistHref: '/pt/waitlist?ref=home-pt',
   runsCommand: (
     <>
       Precisa de uma CLI de programação com IA como motor. Ainda não configurou
