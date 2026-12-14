@@ -6,16 +6,16 @@ import { methodologySchema } from '@/lib/schema';
 import { MANIFESTO } from '@/lib/shared';
 
 export const metadata: Metadata = {
-  title: 'Methodology · career-ops',
+  title: 'How career-ops scores jobs: 1–5 rubric, five dimensions',
   description:
-    'How career-ops scores job listings: the 4.0/5.0 threshold, the five dimensions, the canonical evaluation prompt, edge cases, and what we explicitly do not do. Radical transparency, no closed-form math.',
+    'The open scoring method behind career-ops: five dimensions, a 1–5 score, the 4.0 threshold and the full evaluation prompt.',
   alternates: { canonical: 'https://career-ops.org/methodology' },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
     type: 'article',
     url: 'https://career-ops.org/methodology',
     siteName: 'career-ops',
-    title: 'Methodology · career-ops',
+    title: 'How career-ops scores jobs: 1–5 rubric, five dimensions',
     description:
       'How career-ops scores job listings. Radical transparency: the rubric, the prompt structure, the limits.',
   },
@@ -533,6 +533,26 @@ export default function MethodologyPage() {
               </a>{' '}
               for details.
             </FaqItem>
+
+            <p className="mt-3 text-fd-foreground/90 leading-relaxed">
+              <strong className="text-fd-foreground">
+                career-ops is free and open source (MIT).
+              </strong>{' '}
+              The license lets anyone use, change and even sell copies, but the project does not
+              charge for career-ops, and nobody sells it on its behalf. The official sources are{' '}
+              <a
+                href="https://github.com/career-ops-hq/career-ops"
+                className="text-fd-foreground underline underline-offset-2"
+              >
+                github.com/career-ops-hq/career-ops
+              </a>{' '}
+              and{' '}
+              <a href="/" className="text-fd-foreground underline underline-offset-2">
+                career-ops.org
+              </a>
+              . The job-search numbers on this site are those of the author, Santiago Fernández de
+              Valderrama Aparicio. He has not agreed to their use to promote any other product.
+            </p>
 
             <FaqItem question="How is career-ops different from Indeed AI or LinkedIn AI?">
               Indeed and LinkedIn AI features sit on the recruiter side of the table — they help

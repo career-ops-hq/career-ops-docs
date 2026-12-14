@@ -54,6 +54,10 @@ export type HomeDict = {
   // arrow. Optional: only EN and ES have the definition block.
   aiJobSearchLabel?: string;
   aiJobSearchHref?: string;
+  // Link to the AI job search guide (24-oct, search-ops: Bing counted one
+  // internal anchor to it). EN and ES: the guide has no other twins.
+  aiJobSearchGuideLabel?: string;
+  aiJobSearchGuideHref?: string;
   authorTagline: string;
   // Official localized rendering of the signature thesis, shown BELOW the
   // literal-English blockquote (which stays verbatim on every locale, it is the
@@ -84,6 +88,8 @@ export type HomeDict = {
   openSourceTitle: string;
   starsWord: string;
   forksWord: string;
+  /** Word after the live contributor count in the open-source line. */
+  contributorsWord: string;
   repoOfDay: string;
   builtByDek: ReactNode;
   meetContributors: string;
