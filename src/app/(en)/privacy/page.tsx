@@ -361,7 +361,8 @@ export default function PrivacyPage() {
             does not write your search to disk. To enforce usage limits, it counts requests by network
             address in its memory only: the count is never written to disk and is lost when the
             server restarts. Vercel&rsquo;s standard request logs record your network address and
-            the address requested, which includes your filters (section 8). To suggest a country,
+            the address requested (section 8). Searches travel in the request body, which those logs
+            do not record; a search you open from a shared link carries its filters in the address. To suggest a country,
             the page may use the country Vercel derives from your network address; it is used for
             that answer only and not stored.
           </p>
@@ -374,8 +375,17 @@ export default function PrivacyPage() {
             Your saved searches, the country you chose and the date of your last visit stay in your
             browser&rsquo;s storage,
             on your device, so the page can show them next time. They are not sent to us. Clearing
-            this site&rsquo;s data in your browser deletes them. The Map sets no cookies and has no
-            analytics of its own.
+            this site&rsquo;s data in your browser deletes them. The Map sets no cookies.
+          </p>
+          <p className="mt-3">
+            To show which searches are common, the Map counts searches in broad groups: a job
+            category or a profession, and a country, per week. The free text you type, your network
+            address and any identifier are never part of these counts. A group is kept only once at
+            least five searches fall into it; it is then stored encrypted and privately with Vercel
+            Inc. (section 8) and deleted after 90 days. Until then the counts live only in the
+            server&rsquo;s memory. Searches are not counted if your browser sends Do Not Track or
+            Global Privacy Control, or if you turn counting off under &ldquo;Search privacy and this
+            device&rdquo; on the Map. &ldquo;About these numbers&rdquo; on the Map explains them.
           </p>
         </Section>
 
