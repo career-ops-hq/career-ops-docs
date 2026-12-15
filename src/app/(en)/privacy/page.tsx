@@ -378,14 +378,19 @@ export default function PrivacyPage() {
             this site&rsquo;s data in your browser deletes them. The Map sets no cookies.
           </p>
           <p className="mt-3">
-            To show which searches are common, the Map counts searches in broad groups: a job
-            category or a profession, and a country, per week. The free text you type, your network
-            address and any identifier are never part of these counts. A group is kept only once at
-            least five searches fall into it; it is then stored encrypted and privately with Vercel
-            Inc. (section 8) and deleted after 90 days. Until then the counts live only in the
-            server&rsquo;s memory. Searches are not counted if your browser sends Do Not Track or
+            To learn what people search for and where the Map has no results, the server counts
+            searches, not people, in weekly groups (from Monday, UTC): by profession or technology
+            it recognizes, company, country, city and work arrangement, whether the search found
+            jobs, and how long the server took. The words you type are never kept: a term the Map
+            does not recognize only adds one to an &ldquo;other&rdquo; count. Your network address,
+            your CV and any identifier are never part of these counts. A group is saved only once it
+            reaches five searches; smaller remainders stay in the server&rsquo;s memory and are
+            dropped at the end of the week or when the server restarts. Saved groups are encrypted
+            so that only we can read them, stored privately with Vercel Inc. (section 8) and deleted
+            from there after 90 days. Searches are not counted if your browser sends Do Not Track or
             Global Privacy Control, or if you turn counting off under &ldquo;Search privacy and this
-            device&rdquo; on the Map. &ldquo;About these numbers&rdquo; on the Map explains them.
+            device&rdquo; on the Map; &ldquo;About these numbers&rdquo; on the Map explains them.
+            Opening a search from a link, previews and job details are not counted.
           </p>
         </Section>
 
