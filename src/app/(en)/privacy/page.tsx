@@ -361,7 +361,9 @@ export default function PrivacyPage() {
             does not write your search to disk. To enforce usage limits, it counts requests by network
             address in its memory only: the count is never written to disk and is lost when the
             server restarts. Vercel&rsquo;s standard request logs record your network address and
-            the address requested, which includes your filters (section 8).
+            the address requested, which includes your filters (section 8). To suggest a country,
+            the page may use the country Vercel derives from your network address; it is used for
+            that answer only and not stored.
           </p>
           <p className="mt-3">
             If you share a search, its link holds the filters, so anyone with the link can see them.
