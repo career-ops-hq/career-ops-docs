@@ -2,6 +2,9 @@ import { createMDX } from 'fumadocs-mdx/next';
 
 const withMDX = createMDX();
 
+// Production domain of the career-ops Map project (see the rewrites below).
+const MAP_ORIGIN = 'https://career-ops-map.vercel.app';
+
 // CSP Report-Only — observational, never blocks. After 2-4 weeks of
 // console-violation triage we can flip the header name to enforcing
 // `Content-Security-Policy`. Sources allowed are the actual surfaces
@@ -95,6 +98,25 @@ const config = {
       // The mirror route sets Content-Type: text/markdown + X-Robots-Tag:
       // noindex. Agent-facing markdown — search-ops audit, agent layer.
       beforeFiles: [
+        // The career-ops Map lives in its own Vercel project (career-ops-map), one
+        // container that serves its pages and its search. These rules send its
+        // public routes there. The destination is the project's production
+        // domain: deployment URLs carry an automatic noindex.
+        ...[
+          '/map',
+          '/map/:path*',
+          '/map-assets/:path*',
+          '/map-icons/:path*',
+          '/map-version.json',
+          '/map-country.json',
+          '/api/map',
+          '/api/places',
+          '/api/related',
+          '/api/land',
+          '/audio/map-ambient-loop.webm',
+          '/audio/map-ambient-loop.m4a',
+          '/flags.png',
+        ].map((source) => ({ source, destination: `${MAP_ORIGIN}${source}` })),
         // Homepage content negotiation. NOT done in src/proxy.ts: verified
         // 2026-08-10 that the proxy does not run for `/` at all (a debug
         // header set unconditionally on the root never appeared), the same

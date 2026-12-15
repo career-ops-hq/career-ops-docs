@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Privacy · career-ops',
   description:
-    'How career-ops.org handles personal data: the mailing list, the web version waitlist and companies shared with the career-ops Map. GDPR-compliant, no tracking, minimal data.',
+    'How career-ops.org handles personal data: the mailing list, the web version waitlist and the career-ops Map. GDPR-compliant, no tracking, minimal data.',
   alternates: { canonical: 'https://career-ops.org/privacy' },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     siteName: 'career-ops',
     title: 'Privacy · career-ops',
     description:
-      'How career-ops.org handles personal data. Applies to the mailing list, the web version waitlist and companies shared with the career-ops Map. GDPR-compliant.',
+      'How career-ops.org handles personal data. Applies to the mailing list, the web version waitlist and the career-ops Map. GDPR-compliant.',
   },
   robots: { index: true, follow: true },
 };
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           </div>
           <div className="flex gap-2">
             <dt>Version:</dt>
-            <dd className="text-fd-foreground">1.2</dd>
+            <dd className="text-fd-foreground">1.3</dd>
           </div>
         </dl>
       </header>
@@ -42,9 +42,10 @@ export default function PrivacyPage() {
       <div className="space-y-8 text-fd-foreground/90 leading-relaxed">
         <p>
           This policy explains what data career-ops.org collects, why, and how. It applies to the
-          email subscription form on career-ops.org, to the web version waitlist (section 13) and to
-          companies you share with the career-ops Map (section 14). The website itself collects no
-          other personal data beyond what's described below.
+          email subscription form on career-ops.org, to the web version waitlist (section 13), to
+          companies you share with the career-ops Map (section 14) and to the Map itself (sections
+          15 and 16). The website itself collects no other personal data beyond what's described
+          below.
         </p>
 
         <Section title="1. Data Controller">
@@ -341,6 +342,49 @@ export default function PrivacyPage() {
             decide which companies to add to the Map. An address that becomes part of the Map is
             public, like every company on it. Sharing never promises that a company will appear, or
             when.
+          </p>
+        </Section>
+
+        <Section id="map" title="15. The career-ops Map at career-ops.org/map">
+          <p>
+            <a href="/map" className="text-fd-foreground underline underline-offset-2">
+              career-ops.org/map
+            </a>{' '}
+            searches job postings read from employers&rsquo; public job boards. You need no account
+            and give no personal data to use it. Vercel Inc. hosts it, like the rest of this site
+            (section 8).
+          </p>
+          <p className="mt-3">
+            When you search, your browser sends your search filters to the Map&rsquo;s server: the
+            words you typed and any company, place or other filter you chose. The server uses them
+            to answer and keeps recent answers in its memory, with nothing that identifies you; it
+            does not write your search to disk. To enforce usage limits, it counts requests by network
+            address in its memory only: the count is never written to disk and is lost when the
+            server restarts. Vercel&rsquo;s standard request logs record your network address and
+            the address requested, which includes your filters (section 8).
+          </p>
+          <p className="mt-3">
+            If you share a search, its link holds the filters, so anyone with the link can see them.
+            The image shown with a shared link is made from those filters alone and kept for up to
+            seven days.
+          </p>
+          <p className="mt-3">
+            Your saved searches, the country you chose and the date of your last visit stay in your
+            browser&rsquo;s storage,
+            on your device, so the page can show them next time. They are not sent to us. Clearing
+            this site&rsquo;s data in your browser deletes them. The Map sets no cookies and has no
+            analytics of its own.
+          </p>
+        </Section>
+
+        <Section id="index-server" title="16. The career-ops Map server for career-ops and AI agents">
+          <p>
+            career-ops, once you say yes, and AI agents connected through MCP search the Map at
+            mcp.career-ops.org. They send your search filters, never your CV. The server does not
+            store your search or your network address. To enforce usage limits, it counts requests
+            under a fingerprint that is kept in memory and discarded at the end of each day. The
+            server&rsquo;s network provider, Cloudflare, sees your network address, as it does for
+            any website it serves.
           </p>
         </Section>
 
