@@ -275,6 +275,15 @@ const config = {
         headers: [{ key: 'x-vercel-enable-rewrite-caching', value: '1' }],
       })),
       {
+        // Range requests for the Map's music must reach the container every
+        // time; a cached 206 answer is otherwise replayed for other ranges.
+        source: '/map-assets/:file(.*\\.(?:webm|m4a))',
+        headers: [
+          { key: 'Vercel-CDN-Cache-Control', value: 'no-store' },
+          { key: 'CDN-Cache-Control', value: 'no-store' },
+        ],
+      },
+      {
         // OG/Twitter card images: keep them fetchable by share bots (no robots
         // Disallow) but out of the search index, so social previews render on
         // /docs and every /compare page. (2026-07-24 audit, technical HIGH.)
