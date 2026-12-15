@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Privacy · career-ops',
   description:
-    'How career-ops.org handles personal data: it applies to the mailing list and the web version waitlist. GDPR-compliant, no tracking, minimal data.',
+    'How career-ops.org handles personal data: the mailing list, the web version waitlist and companies shared with the career-ops Map. GDPR-compliant, no tracking, minimal data.',
   alternates: { canonical: 'https://career-ops.org/privacy' },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     siteName: 'career-ops',
     title: 'Privacy · career-ops',
     description:
-      'How career-ops.org handles personal data. Applies to the mailing list and the web version waitlist. GDPR-compliant.',
+      'How career-ops.org handles personal data. Applies to the mailing list, the web version waitlist and companies shared with the career-ops Map. GDPR-compliant.',
   },
   robots: { index: true, follow: true },
 };
@@ -29,22 +29,22 @@ export default function PrivacyPage() {
           <div className="flex gap-2">
             <dt>Effective:</dt>
             <dd className="text-fd-foreground">
-              <time dateTime="2026-10-30">30 October 2026</time>
+              <time dateTime="2026-12-15">15 December 2026</time>
             </dd>
           </div>
           <div className="flex gap-2">
             <dt>Version:</dt>
-            <dd className="text-fd-foreground">1.1</dd>
+            <dd className="text-fd-foreground">1.2</dd>
           </div>
         </dl>
       </header>
 
       <div className="space-y-8 text-fd-foreground/90 leading-relaxed">
         <p>
-          This policy explains what data career-ops.org collects through its mailing list signup,
-          why, and how. It applies to the email subscription form on career-ops.org and to the web
-          version waitlist (section 13). The website itself collects no other personal data beyond
-          what's described below.
+          This policy explains what data career-ops.org collects, why, and how. It applies to the
+          email subscription form on career-ops.org, to the web version waitlist (section 13) and to
+          companies you share with the career-ops Map (section 14). The website itself collects no
+          other personal data beyond what's described below.
         </p>
 
         <Section title="1. Data Controller">
@@ -319,14 +319,47 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
+        <Section id="shared-companies" title="14. Companies you share with the career-ops Map">
+          <p>
+            You can share a company&rsquo;s job board that the career-ops Map does not have yet,
+            from career-ops once you say yes, or from the Map&rsquo;s page. Only the address of the
+            job board is sent. Your name, your email and your CV are never part of it.
+          </p>
+          <p className="mt-3">
+            We keep the address, the hour it first arrived and whether we could read it. Before we
+            keep an address we remove anything after a question mark or a hash sign, where an email
+            or a code could travel. We do not store who sent it, your network address or your
+            browser with it. We keep addresses we cannot use as well, apart, so we can improve how
+            we read them; they do not enter the registry. To enforce usage limits, the server counts
+            requests by network address in its memory only: the count is never written to disk and
+            is lost when the server restarts. Like any request to this site, Vercel&rsquo;s standard
+            request logs record your network address and the time (section 8); the addresses you
+            share travel in the request body, which those logs do not record.
+          </p>
+          <p className="mt-3">
+            The addresses are stored privately with Vercel Inc. (section 8) and are used only to
+            decide which companies to add to the Map. An address that becomes part of the Map is
+            public, like every company on it. Sharing never promises that a company will appear, or
+            when.
+          </p>
+        </Section>
+
       </div>
     </article>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id?: string;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
-    <section>
+    <section id={id} className={id ? 'scroll-mt-24' : undefined}>
       <h2 className="text-fd-foreground text-xl font-medium tracking-tight">{title}</h2>
       <div className="mt-3 space-y-1">{children}</div>
     </section>
