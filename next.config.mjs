@@ -259,12 +259,14 @@ const config = {
       // Let Vercel cache the Map's reusable answers on this domain, under the
       // container's own Cache-Control (an external rewrite is not cached
       // otherwise). Free searches, filters and the country stay uncached.
+      // Audio is left out: the rewrite cache stored a 206 range answer and
+      // served those 64 bytes as the whole file, so the music never played.
       ...[
         '/map',
         '/map/companies',
         '/map/company/:slug',
         '/map/:role/:area/:image(preview\\.png|story\\.png)',
-        '/map-assets/:file',
+        '/map-assets/:file((?!.*\\.(?:webm|m4a)$).*)',
         '/map-icons/:file',
         '/map-version.json',
         '/map-sitemap.xml',
@@ -272,6 +274,15 @@ const config = {
         source,
         headers: [{ key: 'x-vercel-enable-rewrite-caching', value: '1' }],
       })),
+      {
+        // Range requests for the Map's music must reach the container every
+        // time; a cached 206 answer is otherwise replayed for other ranges.
+        source: '/map-assets/:file(.*\\.(?:webm|m4a))',
+        headers: [
+          { key: 'Vercel-CDN-Cache-Control', value: 'no-store' },
+          { key: 'CDN-Cache-Control', value: 'no-store' },
+        ],
+      },
       {
         // OG/Twitter card images: keep them fetchable by share bots (no robots
         // Disallow) but out of the search index, so social previews render on
