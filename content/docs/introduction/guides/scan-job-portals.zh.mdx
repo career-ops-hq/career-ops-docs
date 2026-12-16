@@ -3,7 +3,7 @@ title: 扫描招聘门户
 description: 配置并运行招聘门户扫描器，自动发现新的在招职位。
 seoTitle: "用 career-ops 扫描招聘网站：Greenhouse、Ashby、Lever，零 token 消耗"
 icon: ScanEye
-translationHash: e9fa0fe2337f7f18
+translationHash: 5449595fb0cb4ba1
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -111,6 +111,14 @@ tracked_companies:
 
 **要找到某家公司的 `careers_url`**，打开该公司官网，点击 Careers 或 Jobs（招聘、加入我们），复制列出在招岗位的那个页面的 URL，用它就行。
 
+**要从名录中添加公司**：career-ops 自带一份包含 50,000+ 家公司的名录，位于 `employers/`。按名称查找一家公司：
+
+```bash title="Terminal"
+node employers-pick.mjs --name telefonica
+```
+
+它会列出匹配的招聘页面。加上 `--write` 即可把它们写入你的 `portals.yml`。整个过程不联网，也不使用 AI。
+
 **要停用某家公司而不删除它**，设置 `enabled: false`：
 
 ```yaml title="portals.yml"
@@ -149,6 +157,37 @@ preferred_languages: [en]
 ```
 
 如果某则职位有这些语言的版本，扫描会保留其中语言在你列表中排得最靠前的那个版本；否则保留该职位的默认版本。这是优先顺序，而不是过滤条件：不会丢掉任何职位，每则职位仍然只占一行。同一语言的地区变体算作一种语言，所以 `en-GB` 就是 `en`。如果只想为某一家公司设置语言，就在它的 `careers_url` 中加上该招聘平台自己的参数：Personio 用 `?language=xx`，Recruitee 用 `?lang=xx`。
+
+## 搜索 career-ops Map（可选） [#search-the-career-ops-map-optional]
+
+[career-ops Map](/map) 是一个共享的职位搜索，职位读取自雇主公开的招聘页面：来自数万家公司的数百万个职位。有了 Map，你的扫描就能看到你列表之外的公司，而且 Map 的职位通过扫描脚本送到你手上，而不是靠你的代理去网上搜索。扫描脚本本身不消耗任何 AI token。
+
+在你同意之前，Map 一直处于关闭状态。第一次扫描时，career-ops 会问你：
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+**发送了什么**。每次启用 Map 的扫描都会发送你的搜索条件：职位名称过滤器中的关键词，以及你设置过的工作地点类型、职位类型和国家，再加上搜索的起始日期。从不发送你的简历、你的个人资料或你的申请。请参阅 [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) 和[隐私声明](/privacy#index-server)。
+
+**之后开启或关闭：**
+
+```bash title="Terminal"
+node scan.mjs --index-consent yes   # search the Map
+node scan.mjs --index-consent no    # stop searching it
+```
+
+如果想永久关闭，在 `portals.yml` 中设置 `index: off`。想查看确切的请求内容而不实际发送任何东西，运行 `node scan.mjs --index-debug`。
+
+**每次扫描后的回执**。扫描会说明它发送了什么，例如：
+
+```text title="Terminal"
+Sent to the Map: 24 searches by job title, each with the date to search from. Your CV is never sent to the Map.
+```
+
+**每家公司最多新增 5 个来自 Map 的职位**。同一职位的多个副本会合并为一个。其余职位保存在 `data/career-ops-map-held.jsonl` 中：`node scan.mjs --index-held` 会列出它们，`--index-held-add` 会把它们加入你的 pipeline。在 `portals.yml` 中用 `index_per_company` 修改这个数量。
+
+**分享 Map 还没有的招聘页面（可选）**。在启用 Map 的扫描之后，career-ops 可能会问你，是否分享你跟踪的、名录中还没有的招聘页面，最多每月问一次。如果你同意，只会把每个招聘页面的地址发送给 career-ops.org：不会发送你的姓名、简历或搜索内容。你也可以自己[添加公司](/docs/introduction/guides/add-your-company)。
 
 ## 运行扫描
 

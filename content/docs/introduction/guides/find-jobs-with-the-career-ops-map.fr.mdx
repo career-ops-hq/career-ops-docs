@@ -1,0 +1,52 @@
+---
+title: "Trouver des offres avec le Map de career-ops"
+description: "Le Map de career-ops est une recherche gratuite et partagée d'offres d'emploi lues sur les sites carrières publics des employeurs. Cherchez-y depuis votre navigateur ou laissez votre scan career-ops le faire, et voyez ce qui est envoyé."
+seoTitle: "Trouver des offres avec le Map de career-ops : cherchez parmi des millions d'offres d'emploi, gratuitement"
+icon: Globe
+translationHash: b5689b83d824838b
+localized: true
+translatedFrom: /docs/introduction/guides/find-jobs-with-the-career-ops-map
+---
+
+Le Map de career-ops est une recherche gratuite et partagée d'offres d'emploi lues sur les sites carrières publics des employeurs : des millions d'offres de dizaines de milliers d'entreprises. Vous pouvez y chercher depuis votre navigateur sur [career-ops.org/map](/map), sans compte, ou laisser votre scan career-ops le faire pour vous. Chaque résultat renvoie à l'offre d'origine. Une offre a pu être retirée depuis sa lecture : vérifiez donc l'offre d'origine.
+
+**Sur cette page :** [Chercher depuis votre navigateur](#chercher-depuis-votre-navigateur) · [Chercher depuis votre scan career-ops](#chercher-depuis-votre-scan-career-ops) · [Ce qui est envoyé](#ce-qui-est-envoye) · [D'où viennent les offres](#dou-viennent-les-offres)
+
+## Chercher depuis votre navigateur [#chercher-depuis-votre-navigateur]
+
+Ouvrez [career-ops.org/map](/map) et tapez ce que vous faites : un poste, une compétence ou un métier. Affinez ensuite les résultats :
+
+- **Où :** choisissez un pays ou une ville, ou appuyez sur **Find my city**. Votre navigateur vous demande d'abord votre autorisation, et vos coordonnées restent dans votre navigateur.
+- **Comment :** télétravail uniquement, publiées ces 7 derniers jours, ou correspondant au seul intitulé du poste.
+- **Comparer des villes :** la même recherche sur deux marchés, côte à côte.
+
+Vous pouvez enregistrer une recherche sur votre appareil et en partager le lien. La page indique la date du catalogue et le nombre d'offres qu'il contient.
+
+## Chercher depuis votre scan career-ops [#chercher-depuis-votre-scan-career-ops]
+
+Dans career-ops 2.0, votre scan peut aussi chercher dans le Map, en plus des entreprises de votre propre liste. Les offres du Map vous parviennent par le script de scan, et non par votre agent qui cherche sur le web. Le script de scan lui-même ne consomme aucun token d'IA.
+
+Le Map reste désactivé tant que vous n'avez pas dit oui. Au premier scan, career-ops vous demande :
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+Après chaque scan, un récapitulatif indique ce qui a été envoyé. Le scan ajoute au plus 5 nouvelles offres du Map par entreprise ; les autres sont conservées pour que vous puissiez les ajouter plus tard. Le [guide du scan](/fr/docs/introduction/guides/scan-job-portals#rechercher-dans-le-map-de-career-ops-facultatif) explique comment activer ou désactiver le Map et comment modifier ce nombre.
+
+Une fois le scan terminé, lancez `/career-ops pipeline` pour noter chaque nouvelle offre par rapport à votre CV, comme toute autre offre de votre pipeline.
+
+## Ce qui est envoyé [#ce-qui-est-envoye]
+
+- **Depuis votre navigateur :** la recherche que vous faites sur la page, comme sur n'importe quel site web. La page conserve votre dernière recherche, le pays sélectionné, vos recherches enregistrées et les entreprises que vous suivez dans le stockage de votre navigateur, sur votre appareil.
+- **Depuis votre scan career-ops, uniquement si vous dites oui :** vos filtres de recherche (les mots de votre filtre de titres et, si vous les avez définis, le mode de travail, le type de contrat et le pays, ainsi que la date à partir de laquelle chercher). Jamais votre CV, votre profil ni vos candidatures.
+
+Les détails, y compris ce que le serveur conserve et pendant combien de temps, figurent dans [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) et dans la politique de confidentialité : [la page du Map](/privacy#map) et [le scan](/privacy#index-server).
+
+## D'où viennent les offres [#dou-viennent-les-offres]
+
+Le Map est construit à partir d'un registre ouvert d'employeurs et de leurs sites carrières, fourni avec career-ops dans `employers/`. Il contient des liens vers des sites carrières, pas des offres d'emploi : les offres sont lues sur le site carrières de chaque employeur.
+
+Tout le monde peut ajouter une entreprise : depuis le champ de [la page du Map](/map), ou par pull request, comme l'explique [Add a company to the career-ops Map](/docs/introduction/guides/add-your-company). Chaque ajout est relu avant d'être intégré.
+
+Pour ajouter des entreprises du registre à votre propre liste de scan, lancez `node employers-pick.mjs --name <company>`, et ajoutez `--write` pour les inscrire dans votre `portals.yml`.
