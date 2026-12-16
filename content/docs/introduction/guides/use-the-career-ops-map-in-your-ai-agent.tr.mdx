@@ -1,0 +1,54 @@
+---
+title: "career-ops Map'i AI ajanında kullan"
+description: "AI ajanını MCP üzerinden career-ops Map'e bağla ve iş ilanlarını bir sohbette ara: tek bir adres, hesap gerekmez. Claude Code ve Codex ile test edildi."
+seoTitle: "career-ops Map'i AI ajanında kullan (MCP), hesap gerekmez"
+icon: Bot
+translationHash: bc013065e007b6fa
+localized: true
+translatedFrom: /docs/introduction/guides/use-the-career-ops-map-in-your-ai-agent
+---
+
+AI ajanın career-ops Map'te doğrudan arama yapabilir: Map'in `https://mcp.career-ops.org/mcp` adresinde bir MCP sunucusu var. Bu tek adresi ajanına eklersin, hesap ve anahtar olmadan, sonra sade bir dille sorarsın, örneğin "Madrid'de bu hafta yayınlanan veri mühendisi ilanlarını bul". Ajan kısa iş kartları alır, her birinde orijinal ilanın bağlantısı bulunur. Bir ilan okunduktan sonra kapanmış olabilir, bu yüzden orijinalini kontrol et.
+
+**Bu sayfada:** [Claude Code'a ekle](#claude-codea-ekle) · [Codex'e ekle](#codexe-ekle) · [Neler sorabilirsin](#neler-sorabilirsin) · [Neler gönderilir](#neler-gonderilir)
+
+<Callout title="career-ops'u kullanmak için buna ihtiyacın yok">
+  career-ops 2.0'da taraman, sen evet dersen, Map'te zaten arama yapabilir: bkz. [career-ops Map ile iş bul](/tr/docs/introduction/guides/find-jobs-with-the-career-ops-map). MCP sunucusu, career-ops kurulu olsun ya da olmasın, herhangi bir sohbette doğrudan bir ajana sormak içindir.
+</Callout>
+
+## Claude Code'a ekle [#claude-codea-ekle]
+
+Bunu bir terminalde bir kez çalıştır:
+
+```bash title="Terminal"
+claude mcp add --transport http career-ops-map https://mcp.career-ops.org/mcp
+```
+
+Sonra Claude Code'u aç ve iş ilanı iste. Map'i ilk kullandığında Claude Code, aracı çalıştırmak için senden izin ister.
+
+## Codex'e ekle [#codexe-ekle]
+
+Bunu bir terminalde bir kez çalıştır:
+
+```bash title="Terminal"
+codex mcp add career-ops-map --url https://mcp.career-ops.org/mcp
+```
+
+Sonra Codex'i aç ve iş ilanı iste.
+
+Map'i bu iki ajanla test ettik. HTTP üzerinden uzak MCP sunucularını destekleyen diğer ajanlar aynı adresle çalışabilir; nasıl ekleneceğini kendi belgeleri açıklar.
+
+## Neler sorabilirsin [#neler-sorabilirsin]
+
+Sunucunun iki aracı var:
+
+- **`search_postings`** ilanları başlıktaki, işverendeki ya da konumdaki kelimelere, ülkeye, çalışma yerine (uzaktan, hibrit ya da yerinde), istihdam türüne ve yayın tarihine göre, ayrıca çalışacağın ülkeye göre bulur; o ülkeye açık uzaktan işler de buna dahildir.
+- **`get_postings`** daha önce kaydettiğin ilanları id'leriyle kontrol eder ve Map'in onları hâlâ listeleyip listelemediğini gösterir. Map'in artık listelemediği bir ilan kaynağında hâlâ duruyor olabilir, listelediği bir ilan da kapanmış olabilir.
+
+Sonuçlar en yeniden eskiye doğru gelir; bu sıra bir puan sıralaması değildir. Araç adlarını bilmen gerekmez: ne aradığını anlat, ajan aracı kendisi seçer. Bir ilanı CV'ne göre puanlamak için career-ops'u kullan: bağlantıyla birlikte `/career-ops` çalıştır.
+
+## Neler gönderilir [#neler-gonderilir]
+
+Ajanın arama filtrelerini Map'in sunucusuna gönderir, CV'ni asla göndermez: sunucunun senin hakkında hiçbir şeye ihtiyacı yoktur, profile de hesaba da. Ajan, aramanın amacı hakkında kısa bir not da ekleyebilir, örneğin rolün türü, seviye ya da beceriler; sunucu ajanlardan bu notun içine senin kim olduğun hakkında asla bir şey yazmamalarını ister ve notu kullanmadan ya da saklamadan bir kenara koyar. Sunucu aramalarının ya da ağ adresinin kaydını tutmaz. Daha hızlı yanıt vermek için her yanıtı, arama filtrelerinin bir hash değeri altında ve soranın kim olduğuna dair hiçbir bilgi olmadan, en fazla bir saat saklar. Kullanım sınırlarını uygulamak için istekleri, her gün değişen ve hiçbir zaman saklanmayan bir tuzla oluşturulan bir parmak izi altında sayar; sayımlar gün bitince silinir. Sunucunun ağ sağlayıcısı Cloudflare, hizmet verdiği her web sitesinde olduğu gibi ağ adresini görür.
+
+AI ajanının sonuçlarla ne yaptığı ve kendi AI sağlayıcısına ne gönderdiği o ajana ve sağlayıcıya bağlıdır. Ayrıntılar [gizlilik bildiriminde](/privacy#index-server). Sunucunun çalışıp çalışmadığını kontrol etmek için [mcp.career-ops.org/status](https://mcp.career-ops.org/status) adresini aç.
