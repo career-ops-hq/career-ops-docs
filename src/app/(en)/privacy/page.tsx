@@ -406,8 +406,11 @@ export default function PrivacyPage() {
         <Section id="index-server" title="16. The career-ops Map server for career-ops and AI agents">
           <p>
             career-ops, once you say yes, and AI agents connected through MCP search the Map at
-            mcp.career-ops.org. They send your search filters, never your CV. The server does not
-            store your search or your network address. To enforce usage limits, it counts requests
+            mcp.career-ops.org. They send your search filters, never your CV. An AI agent may also
+            send a short note on the goal of the search; the server sets it aside and does not use or
+            keep it. The server keeps no record of your searches or your network address. To answer
+            faster, it keeps each answer for up to an hour, under a hash of the search filters, with
+            nothing about who asked. To enforce usage limits, it counts requests
             under a fingerprint that is kept in memory and discarded at the end of each day. The
             server&rsquo;s network provider, Cloudflare, sees your network address, as it does for
             any website it serves.
