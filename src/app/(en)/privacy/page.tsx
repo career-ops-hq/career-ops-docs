@@ -411,7 +411,8 @@ export default function PrivacyPage() {
             keep it. The server keeps no record of your searches or your network address. To answer
             faster, it keeps each answer for up to an hour, under a hash of the search filters, with
             nothing about who asked. To enforce usage limits, it counts requests
-            under a fingerprint that is kept in memory and discarded at the end of each day. The
+            under a fingerprint made with a salt that changes every day and is never stored; the
+            counts are deleted once the day is over. The
             server&rsquo;s network provider, Cloudflare, sees your network address, as it does for
             any website it serves.
           </p>
