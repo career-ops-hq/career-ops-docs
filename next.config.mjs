@@ -256,6 +256,18 @@ const config = {
         source: '/:path*',
         headers: securityHeaders,
       },
+      // The Map's "Find my city" asks the browser for the visitor's position,
+      // so its pages allow geolocation for this origin only. Later rules win
+      // for the same header key: this replaces, it does not duplicate.
+      ...['/map', '/map/:path*'].map((source) => ({
+        source,
+        headers: [
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=(self), interest-cohort=()',
+          },
+        ],
+      })),
       // Let Vercel cache the Map's reusable answers on this domain, under the
       // container's own Cache-Control (an external rewrite is not cached
       // otherwise). Free searches, filters and the country stay uncached.

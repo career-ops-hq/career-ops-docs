@@ -66,7 +66,7 @@ function buildRobots(): string {
     ),
   ];
 
-  return `${SCOPE_NOTE}\n\n${blocks.join('\n\n')}\n\nHost: ${SITE_URL}\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+  return `${SCOPE_NOTE}\n\n${blocks.join('\n\n')}\n\nHost: ${SITE_URL}\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/map-sitemap.xml\n`;
 }
 
 export function GET() {
