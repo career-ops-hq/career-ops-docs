@@ -58,8 +58,7 @@ export const homeEs: HomeDict = {
       Evalúa ofertas frente a tu CV con una rúbrica de cinco dimensiones más una
       nota global holística, puntuando de 1 a 5, genera PDFs de CV
       optimizados para ATS y adaptados a cada puesto, redacta las respuestas
-      abiertas de los formularios de Greenhouse, Ashby y Lever, rastrea más de
-      150 fuentes de empleo sin gastar tokens y hace el seguimiento del
+      abiertas de los formularios de Greenhouse, Ashby y Lever, busca en millones de ofertas con el Map de career-ops y hace el seguimiento del
       pipeline en un panel de terminal escrito en Go. Todo vive en tu máquina:{' '}
       {brand('sin nube')}, {brand('sin telemetría')}, {brand('sin cuenta')}. Con
       licencia MIT y gratis para siempre; lo único que podrías pagar es el motor de
@@ -115,12 +114,13 @@ export const homeEs: HomeDict = {
   ),
   featApplyBody2: 'Tú editas, tú envías. El asistente nunca hace clic por ti.',
   featApplyCta: 'Ver cómo funciona apply',
-  featScanTitle: '150+ fuentes de empleo. Cero búsqueda manual.',
+  featScanTitle: 'Millones de ofertas. Cero búsqueda manual.',
   featScanBody: (
     <>
-      Scrapers preconfigurados revisan{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">más de 150 fuentes de empleo</a> bajo demanda, entre ellas
-      Greenhouse, Ashby y Lever — cero tokens de API. Ejecuta{' '}
+      Tu scan puede buscar en el{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">Map de career-ops</a>: millones de ofertas de decenas de
+      miles de empresas. Las ofertas del Map te llegan por el script de scan, no porque tu
+      agente busque en la web. Ejecuta{' '}
       <code className="font-mono text-brand">/career-ops scan</code> y recibe una
       lista priorizada en minutos.
     </>

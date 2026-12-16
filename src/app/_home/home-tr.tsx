@@ -57,8 +57,7 @@ export const homeTr: HomeDict = {
       Codex, GitHub Copilot ve daha fazlası. İş ilanlarını CV&apos;ne göre beş boyutta değerlendirir
       ve 1-5 arası bütüncül bir genel puan verir; her
       role göre uyarlanmış ATS uyumlu PDF CV&apos;ler üretir; Greenhouse, Ashby ve Lever
-      formlarındaki açık uçlu sorulara cevap taslağı yazar; 150&apos;den fazla iş kaynağını
-      hiç token harcamadan tarar ve süreci Go ile yazılmış bir terminal panosunda takip eder.
+      formlarındaki açık uçlu sorulara cevap taslağı yazar; career-ops Map ile milyonlarca ilanı tarar ve süreci Go ile yazılmış bir terminal panosunda takip eder.
       Dosyaların makinende kalır: {brand('bize ait sunucu yok')}, {brand('telemetri yok')},{' '}
       {brand('hesap yok')}. CV&apos;n makinenden seçtiğin yapay zeka sağlayıcısına gider,
       başka hiçbir yere gitmez. MIT lisanslıdır ve her zaman ücretsizdir; ödeme yapabileceğin
@@ -113,13 +112,13 @@ export const homeTr: HomeDict = {
   ),
   featApplyBody2: 'Sen düzenlersin, sen gönderirsin. Asistan asla senin yerine tıklamaz.',
   featApplyCta: 'apply nasıl çalışır?',
-  featScanTitle: '150’den fazla iş kaynağı. Elle arama yok.',
+  featScanTitle: 'Milyonlarca ilan. Elle arama yok.',
   featScanBody: (
     <>
-      Önceden ayarlanmış taramalar, aralarında Greenhouse, Ashby ve Lever&apos;in de
-      olduğu{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">150&apos;den fazla iş kaynağını</a>{' '}
-      istediğinde kontrol eder; hiç API token&apos;ı harcanmaz.{' '}
+      Taraman{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">career-ops Map</a>&apos;te arayabilir: on binlerce şirketten
+      milyonlarca iş ilanı. Map&apos;in ilanları sana tarama betiğiyle gelir, ajanın web&apos;de
+      arayarak değil.{' '}
       <code className="font-mono text-brand">/career-ops scan</code> komutunu çalıştır,
       dakikalar içinde sıralı bir liste al.
     </>

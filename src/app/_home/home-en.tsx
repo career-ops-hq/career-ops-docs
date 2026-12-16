@@ -53,7 +53,7 @@ export const homeEn: HomeDict = {
       using a five-dimension rubric plus a holistic global score, scoring
       1-5, generates ATS-optimized PDF resumes tailored per role, drafts
       answers to open-ended application questions on Greenhouse, Ashby and Lever
-      forms, scans 150+ job sources zero-token, and tracks the pipeline in a
+      forms, searches millions of job postings through the career-ops Map, and tracks the pipeline in a
       Go-based terminal dashboard. Everything lives on your machine:{' '}
       {brand('no cloud')}, {brand('no telemetry')}, {brand('no account')}.
       MIT-licensed and free forever; the only thing you might pay for is the AI
@@ -108,12 +108,13 @@ export const homeEn: HomeDict = {
   ),
   featApplyBody2: 'You edit, you submit. The assistant never clicks for you.',
   featApplyCta: 'See how apply works',
-  featScanTitle: '150+ job sources. Zero manual searching.',
+  featScanTitle: 'Millions of job postings. Zero manual searching.',
   featScanBody: (
     <>
-      Pre-configured scrapers check{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">150+ job sources</a> on demand, Greenhouse, Ashby and Lever
-      among them — zero API tokens spent. Run{' '}
+      Your scan can search the{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">career-ops Map</a>: millions of job postings from tens
+      of thousands of companies. The Map’s jobs reach you through the scan script, not
+      through your agent searching the web. Run{' '}
       <code className="font-mono text-brand">/career-ops scan</code> and get a
       ranked list back in minutes.
     </>
