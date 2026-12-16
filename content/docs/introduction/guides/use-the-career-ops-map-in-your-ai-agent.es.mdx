@@ -1,0 +1,54 @@
+---
+title: "Usa el Map de career-ops en tu agente de IA"
+description: "Conecta tu agente de IA al Map de career-ops por MCP y busca ofertas en un chat: una sola dirección, sin cuenta. Probado con Claude Code y Codex."
+seoTitle: "El Map de career-ops en tu agente de IA (MCP), sin cuenta"
+icon: Bot
+translationHash: abc1293008b623f3
+localized: true
+translatedFrom: /docs/introduction/guides/use-the-career-ops-map-in-your-ai-agent
+---
+
+Tu agente de IA puede buscar directamente en el Map de career-ops: el Map tiene un servidor MCP en `https://mcp.career-ops.org/mcp`. Añades esa única dirección a tu agente, sin cuenta y sin clave, y después preguntas con palabras normales, por ejemplo "busca ofertas de data engineer en Madrid publicadas esta semana". El agente recibe fichas breves de ofertas, cada una con el enlace a la oferta original. Una oferta puede haberse cerrado desde que se leyó, así que revisa la original.
+
+**En esta página:** [Añádelo a Claude Code](#anadelo-a-claude-code) · [Añádelo a Codex](#anadelo-a-codex) · [Qué puedes preguntar](#que-puedes-preguntar) · [Qué se envía](#que-se-envia)
+
+<Callout title="No necesitas esto para usar career-ops">
+  En career-ops 2.0, tu escaneo ya puede buscar en el Map, si dices que sí: consulta [Encuentra ofertas con el Map de career-ops](/es/docs/introduction/guides/find-jobs-with-the-career-ops-map). El servidor MCP sirve para preguntar directamente a un agente, en cualquier chat, con o sin career-ops instalado.
+</Callout>
+
+## Añádelo a Claude Code [#anadelo-a-claude-code]
+
+Ejecuta esto una vez en una terminal:
+
+```bash title="Terminal"
+claude mcp add --transport http career-ops-map https://mcp.career-ops.org/mcp
+```
+
+Después abre Claude Code y pide ofertas. La primera vez que use el Map, Claude Code te pide permiso para ejecutar la herramienta.
+
+## Añádelo a Codex [#anadelo-a-codex]
+
+Ejecuta esto una vez en una terminal:
+
+```bash title="Terminal"
+codex mcp add career-ops-map --url https://mcp.career-ops.org/mcp
+```
+
+Después abre Codex y pide ofertas.
+
+Hemos probado el Map con estos dos agentes. Otros agentes compatibles con servidores MCP remotos por HTTP pueden funcionar con la misma dirección; su propia documentación explica cómo añadir uno.
+
+## Qué puedes preguntar [#que-puedes-preguntar]
+
+El servidor tiene dos herramientas:
+
+- **`search_postings`** busca ofertas por palabras del título, la empresa o la ubicación, por país, lugar de trabajo (remoto, híbrido o presencial), tipo de empleo y fecha de publicación, y por el país desde el que trabajarías, incluidas las ofertas en remoto abiertas a ese país.
+- **`get_postings`** comprueba ofertas que guardaste antes por su id, para ver si el Map todavía las lista. Una oferta que el Map ya no lista puede seguir en su origen, y una que lista puede haberse cerrado.
+
+Los resultados salen de la más reciente a la más antigua; el orden no es una clasificación. No necesitas saber los nombres de las herramientas: describe lo que buscas y el agente elige la herramienta. Para puntuar una oferta contra tu CV, usa career-ops: ejecuta `/career-ops` con el enlace.
+
+## Qué se envía [#que-se-envia]
+
+Tu agente envía tus filtros de búsqueda al servidor del Map, nunca tu CV: el servidor no necesita nada sobre ti, ni perfil ni cuenta. El agente también puede añadir una nota breve sobre el objetivo de la búsqueda, como el tipo de puesto, el nivel o las habilidades; el servidor pide a los agentes que nunca escriban en ella nada sobre quién eres, y deja la nota a un lado sin usarla ni guardarla. El servidor no guarda ningún registro de tus búsquedas ni de tu dirección de red. Para responder más rápido, guarda cada respuesta hasta una hora, bajo un hash de los filtros de búsqueda, sin nada sobre quién preguntó. Para aplicar los límites de uso, cuenta las peticiones bajo una huella que se guarda en memoria y se descarta al final de cada día. El proveedor de red del servidor, Cloudflare, ve tu dirección de red, como en cualquier sitio web al que da servicio.
+
+Lo que tu agente de IA hace con los resultados, y lo que envía a su propio proveedor de IA, depende de ese agente y de ese proveedor. Detalles en el [aviso de privacidad](/privacy#index-server). Para comprobar si el servidor está activo, abre [mcp.career-ops.org/status](https://mcp.career-ops.org/status).

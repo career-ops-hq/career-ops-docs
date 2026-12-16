@@ -1,0 +1,54 @@
+---
+title: "Die career-ops Map in deinem KI-Agenten nutzen"
+description: "Verbinde deinen KI-Agenten per MCP mit der career-ops Map und durchsuche Stellenanzeigen in einem Chat: eine Adresse, kein Konto. Getestet mit Claude Code und Codex."
+seoTitle: "Die career-ops Map in deinem KI-Agenten (MCP), ohne Konto"
+icon: Bot
+translationHash: abc1293008b623f3
+localized: true
+translatedFrom: /docs/introduction/guides/use-the-career-ops-map-in-your-ai-agent
+---
+
+Dein KI-Agent kann die career-ops Map direkt durchsuchen: Die Map hat einen MCP-Server unter `https://mcp.career-ops.org/mcp`. Du fügst diese eine Adresse zu deinem Agenten hinzu, ohne Konto und ohne Schlüssel, und fragst dann in deinen eigenen Worten, zum Beispiel „finde Data-Engineer-Stellen in Madrid, die diese Woche veröffentlicht wurden“. Der Agent bekommt kurze Stellenkarten zurück, jede mit dem Link zur ursprünglichen Stellenanzeige. Eine Anzeige kann geschlossen worden sein, seit sie gelesen wurde, also prüf das Original.
+
+**Auf dieser Seite:** [Zu Claude Code hinzufügen](#zu-claude-code-hinzufuegen) · [Zu Codex hinzufügen](#zu-codex-hinzufuegen) · [Was du fragen kannst](#was-du-fragen-kannst) · [Was gesendet wird](#was-gesendet-wird)
+
+<Callout title="Für career-ops brauchst du das nicht">
+  In career-ops 2.0 kann dein Scan die Map bereits durchsuchen, wenn du Ja sagst: siehe [Stellen finden mit der career-ops Map](/de/docs/introduction/guides/find-jobs-with-the-career-ops-map). Der MCP-Server ist dafür da, einen Agenten direkt zu fragen, in jedem Chat, mit oder ohne installiertes career-ops.
+</Callout>
+
+## Zu Claude Code hinzufügen [#zu-claude-code-hinzufuegen]
+
+Führ das einmal in einem Terminal aus:
+
+```bash title="Terminal"
+claude mcp add --transport http career-ops-map https://mcp.career-ops.org/mcp
+```
+
+Öffne dann Claude Code und frag nach Stellen. Wenn Claude Code die Map zum ersten Mal nutzt, fragt es dich um Erlaubnis, das Tool auszuführen.
+
+## Zu Codex hinzufügen [#zu-codex-hinzufuegen]
+
+Führ das einmal in einem Terminal aus:
+
+```bash title="Terminal"
+codex mcp add career-ops-map --url https://mcp.career-ops.org/mcp
+```
+
+Öffne dann Codex und frag nach Stellen.
+
+Wir haben die Map mit diesen beiden Agenten getestet. Andere Agenten, die Remote-MCP-Server über HTTP unterstützen, funktionieren möglicherweise mit derselben Adresse; ihre eigene Dokumentation erklärt, wie man einen hinzufügt.
+
+## Was du fragen kannst [#was-du-fragen-kannst]
+
+Der Server hat zwei Tools:
+
+- **`search_postings`** findet Stellenanzeigen nach Wörtern in Titel, Arbeitgeber oder Ort, nach Land, Arbeitsort-Modell (Remote, hybrid oder vor Ort), Anstellungsart und Veröffentlichungsdatum sowie nach dem Land, von dem aus du arbeiten würdest, einschließlich Remote-Stellen, die für dieses Land offen sind.
+- **`get_postings`** prüft Stellenanzeigen, die du früher gespeichert hast, anhand ihrer ID, um zu sehen, ob die Map sie noch listet. Eine Anzeige, die die Map nicht mehr listet, kann an ihrer Quelle noch vorhanden sein, und eine, die sie listet, kann geschlossen worden sein.
+
+Die Ergebnisse kommen neueste zuerst; die Reihenfolge ist kein Ranking. Du musst die Namen der Tools nicht kennen: Beschreib, was du suchst, und der Agent wählt das Tool. Um eine Stellenanzeige gegen deinen Lebenslauf zu bewerten, nutz career-ops: Führ `/career-ops` mit dem Link aus.
+
+## Was gesendet wird [#was-gesendet-wird]
+
+Dein Agent sendet deine Suchfilter an den Server der Map, niemals deinen Lebenslauf: Der Server braucht nichts über dich, kein Profil und kein Konto. Der Agent kann außerdem eine kurze Notiz zum Ziel der Suche hinzufügen, etwa die Art der Rolle, das Level oder die Fähigkeiten; der Server bittet Agenten, darin niemals etwas darüber zu schreiben, wer du bist, und er legt die Notiz beiseite, ohne sie zu verwenden oder aufzubewahren. Der Server speichert keine Aufzeichnungen deiner Suchen oder deiner Netzwerkadresse. Um schneller zu antworten, bewahrt er jede Antwort bis zu einer Stunde auf, unter einem Hash der Suchfilter, ohne irgendetwas darüber, wer gefragt hat. Um Nutzungslimits durchzusetzen, zählt er Anfragen unter einem Fingerabdruck, der im Arbeitsspeicher gehalten und am Ende jedes Tages verworfen wird. Der Netzwerkanbieter des Servers, Cloudflare, sieht deine Netzwerkadresse, wie bei jeder Website, die er ausliefert.
+
+Was dein KI-Agent mit den Ergebnissen macht und was er an seinen eigenen KI-Anbieter sendet, hängt von diesem Agenten und diesem Anbieter ab. Details in der [Datenschutzerklärung](/privacy#index-server). Um zu prüfen, ob der Server läuft, öffne [mcp.career-ops.org/status](https://mcp.career-ops.org/status).

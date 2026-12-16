@@ -1,0 +1,54 @@
+---
+title: "Utiliser le Map de career-ops dans votre agent IA"
+description: "Connectez votre agent IA au Map de career-ops par MCP et cherchez des offres d'emploi dans un chat : une seule adresse, sans compte. Testé avec Claude Code et Codex."
+seoTitle: "Le Map de career-ops dans votre agent IA (MCP), sans compte"
+icon: Bot
+translationHash: abc1293008b623f3
+localized: true
+translatedFrom: /docs/introduction/guides/use-the-career-ops-map-in-your-ai-agent
+---
+
+Votre agent IA peut chercher directement dans le Map de career-ops : le Map dispose d'un serveur MCP à l'adresse `https://mcp.career-ops.org/mcp`. Vous ajoutez cette seule adresse à votre agent, sans compte ni clé, puis vous demandez avec vos propres mots, par exemple « trouve des offres de data engineer à Madrid publiées cette semaine ». L'agent reçoit de courtes fiches d'offres, chacune avec le lien vers l'offre d'origine. Une offre a pu être retirée depuis sa lecture : vérifiez donc l'offre d'origine.
+
+**Sur cette page :** [L'ajouter à Claude Code](#lajouter-a-claude-code) · [L'ajouter à Codex](#lajouter-a-codex) · [Ce que vous pouvez demander](#ce-que-vous-pouvez-demander) · [Ce qui est envoyé](#ce-qui-est-envoye)
+
+<Callout title="Vous n'en avez pas besoin pour utiliser career-ops">
+  Dans career-ops 2.0, votre scan peut déjà chercher dans le Map, si vous dites oui : consultez [Trouver des offres avec le Map de career-ops](/fr/docs/introduction/guides/find-jobs-with-the-career-ops-map). Le serveur MCP sert à interroger directement un agent, dans n'importe quel chat, que career-ops soit installé ou non.
+</Callout>
+
+## L'ajouter à Claude Code [#lajouter-a-claude-code]
+
+Lancez cette commande une fois dans un terminal :
+
+```bash title="Terminal"
+claude mcp add --transport http career-ops-map https://mcp.career-ops.org/mcp
+```
+
+Ouvrez ensuite Claude Code et demandez des offres. La première fois qu'il utilise le Map, Claude Code vous demande l'autorisation d'exécuter l'outil.
+
+## L'ajouter à Codex [#lajouter-a-codex]
+
+Lancez cette commande une fois dans un terminal :
+
+```bash title="Terminal"
+codex mcp add career-ops-map --url https://mcp.career-ops.org/mcp
+```
+
+Ouvrez ensuite Codex et demandez des offres.
+
+Nous avons testé le Map avec ces deux agents. D'autres agents compatibles avec les serveurs MCP distants en HTTP peuvent fonctionner avec la même adresse ; leur propre documentation explique comment en ajouter un.
+
+## Ce que vous pouvez demander [#ce-que-vous-pouvez-demander]
+
+Le serveur propose deux outils :
+
+- **`search_postings`** trouve des offres par des mots du titre, de l'employeur ou du lieu, par pays, mode de travail (télétravail, hybride ou sur site), type de contrat et date de publication, et par le pays depuis lequel vous travailleriez, y compris les offres en télétravail ouvertes à ce pays.
+- **`get_postings`** vérifie des offres que vous avez enregistrées plus tôt, à partir de leur identifiant, pour voir si le Map les liste encore. Une offre que le Map ne liste plus peut encore figurer à sa source, et une offre qu'il liste a pu être retirée.
+
+Les résultats arrivent du plus récent au plus ancien ; cet ordre n'est pas un classement. Vous n'avez pas besoin de connaître le nom des outils : décrivez ce que vous cherchez, et l'agent choisit l'outil. Pour noter une offre par rapport à votre CV, utilisez career-ops : lancez `/career-ops` avec le lien.
+
+## Ce qui est envoyé [#ce-qui-est-envoye]
+
+Votre agent envoie vos filtres de recherche au serveur du Map, jamais votre CV : le serveur n'a besoin de rien sur vous, ni profil ni compte. L'agent peut aussi ajouter une courte note sur l'objectif de la recherche, comme le type de poste, le niveau ou les compétences ; le serveur demande aux agents de ne jamais y écrire quoi que ce soit sur qui vous êtes, et il met cette note de côté sans l'utiliser ni la conserver. Le serveur ne garde aucune trace de vos recherches ni de votre adresse réseau. Pour répondre plus vite, il conserve chaque réponse jusqu'à une heure, sous un hash des filtres de recherche, sans rien sur la personne qui a demandé. Pour faire respecter les limites d'utilisation, il compte les requêtes sous une empreinte conservée en mémoire et supprimée à la fin de chaque jour. Le fournisseur réseau du serveur, Cloudflare, voit votre adresse réseau, comme pour tout site web qu'il dessert.
+
+Ce que votre agent IA fait des résultats, et ce qu'il envoie à son propre fournisseur d'IA, dépend de cet agent et de ce fournisseur. Les détails figurent dans la [politique de confidentialité](/privacy#index-server). Pour vérifier si le serveur est en ligne, ouvrez [mcp.career-ops.org/status](https://mcp.career-ops.org/status).
