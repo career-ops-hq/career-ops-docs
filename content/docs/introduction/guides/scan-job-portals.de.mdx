@@ -3,7 +3,7 @@ title: Jobportale scannen
 description: Richte den Portal-Scanner ein und starte ihn, um automatisch neue Stellenanzeigen zu finden.
 seoTitle: "Jobportale mit career-ops scannen – Greenhouse, Ashby, Lever, ohne Token-Verbrauch"
 icon: ScanEye
-translationHash: 5449595fb0cb4ba1
+translationHash: eface7c7e46ad671
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -187,7 +187,7 @@ Sent to the Map: 24 searches by job title, each with the date to search from. Yo
 
 **Höchstens 5 neue Stellen aus der Map pro Unternehmen.** Kopien derselben Stelle werden zusammengeführt. Der Rest wird in `data/career-ops-map-held.jsonl` aufbewahrt: `node scan.mjs --index-held` listet sie auf und `--index-held-add` fügt sie deiner Pipeline hinzu. Die Zahl änderst du mit `index_per_company` in `portals.yml`.
 
-**Jobbörsen teilen, die der Map fehlen (optional).** Nach einem Scan mit der Map fragt career-ops dich eventuell, höchstens einmal im Monat, ob du die Jobbörsen teilen willst, die du verfolgst und die das Register noch nicht hat. Wenn du Ja sagst, wird nur die Adresse jeder Jobbörse an career-ops.org gesendet: nicht dein Name, dein Lebenslauf oder deine Suche. Du kannst auch selbst [ein Unternehmen hinzufügen](/docs/introduction/guides/add-your-company).
+**Jobbörsen teilen, die der Map fehlen (optional).** Nach einem Scan mit der Map fragt career-ops dich eventuell, höchstens einmal im Monat, ob du die Jobbörsen teilen willst, die du verfolgst und die das Register noch nicht hat. Wenn du Ja sagst, liest career-ops zuerst eine Seite jeder Jobbörse, um zu prüfen, ob dort Stellen aufgeführt sind, und sendet dann die Adresse jeder Jobbörse an career-ops.org, sonst nichts: nicht deinen Namen, deinen Lebenslauf oder deine Suche. Wie jede Website sieht career-ops.org deine IP-Adresse, wenn du dich verbindest. Wenn du Nein sagst, wird nichts gesendet; die Frage kann nach einem Monat wiederkommen, wenn du neue Jobbörsen verfolgst. Du kannst auch selbst [ein Unternehmen hinzufügen](/docs/introduction/guides/add-your-company).
 
 ## Einen Scan starten
 

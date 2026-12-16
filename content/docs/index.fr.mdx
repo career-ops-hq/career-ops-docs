@@ -3,7 +3,7 @@ title: Démarrage rapide
 description: "Démarrez avec career-ops en une quinzaine de minutes : installez le système open source de recherche d'emploi par IA, ouvrez votre CLI d'IA et évaluez votre première offre. Aucune connaissance en code requise."
 seoTitle: "career-ops Démarrage rapide — installez et lancez votre premier scan d'offres par IA en quelques minutes"
 icon: Rocket
-translationHash: a1ac86db5bf5c50e
+translationHash: 11bc3de14308df07
 localized: true
 translatedFrom: /docs
 ---
@@ -124,7 +124,9 @@ Depuis l'intérieur du dossier `career-ops`, lancez le CLI de codage IA que vous
 </Tabs>
 
 <Callout title="L'onboarding démarre quand votre profil est nécessaire">
-  Avant votre première évaluation d'une offre, ou tout autre flux qui a besoin de votre profil, l'agent career-ops vérifie votre configuration et lance une courte conversation d'onboarding si nécessaire. Vous pouvez aussi lui demander directement de lancer l'onboarding. Il vous demande votre CV, les types de postes que vous visez, votre fourchette de rémunération et vos préférences de localisation. Vous répondez en langage naturel et l'agent écrit les fichiers de configuration pour vous. La session prend environ deux à trois minutes. Explorer l'espace de travail, relire du code ou diagnostiquer votre installation ne lance pas l'onboarding et ne crée aucun fichier de profil.
+  Avant votre première évaluation d'une offre, ou tout autre flux qui a besoin de votre profil, l'agent career-ops vérifie votre configuration et lance une courte conversation d'onboarding si nécessaire. Vous pouvez aussi lui demander directement de lancer l'onboarding. Il vous demande votre CV, les types de postes que vous visez, votre fourchette de rémunération et où vous pouvez travailler. Vous répondez en langage naturel et l'agent écrit les fichiers de configuration pour vous.
+
+  Où vous pouvez travailler : depuis career-ops 2.0, il vous demande dans quel pays (ou quelles villes) vous pouvez travailler et si vous accepteriez des postes en télétravail ouverts aux personnes de votre zone géographique. Votre réponse devient un filtre de localisation pour vos scans, enregistré dans `portals.yml`. Si vous pouvez travailler n'importe où, aucun filtre n'est écrit. Une offre qui indique seulement « Remote », sans pays, ne passe pas un filtre par pays. La session prend environ deux à trois minutes. Explorer l'espace de travail, relire du code ou diagnostiquer votre installation ne lance pas l'onboarding et ne crée aucun fichier de profil.
 
   Pour les développeurs : la vérification de configuration est `node doctor.mjs --json`, qui se contente de lire. L'onboarding crée les fichiers de personnalisation manquants (`modes/_profile.md`, `modes/_custom.md`, `modes/_brief.md` et `voice-dna.md`) à partir de leurs modèles avec `node doctor.mjs --json --init-templates`, et n'écrase jamais un fichier que vous avez déjà.
 </Callout>
@@ -267,7 +269,7 @@ Maintenant que votre première évaluation est terminée, voici quelques pistes 
     Les premières évaluations sont approximatives — le système ne vous connaît pas encore bien. Après chaque évaluation, dites à votre assistant IA ce qu'il a mal jugé. Par exemple : *« Ce score est trop élevé — je n'ai aucune expérience avec Kubernetes. »* Il apprendra et s'ajustera.
   </Accordion>
   <Accordion title="Autre chose ne fonctionne pas">
-    Demandez directement à votre assistant IA : *« Qu'est-ce qui ne va pas dans mon installation ? »* S'il n'arrive pas à poser un diagnostic, exécutez `npm run doctor` pour un bilan de santé complet.
+    Demandez directement à votre assistant IA : *« Qu'est-ce qui ne va pas dans mon installation ? »* S'il n'arrive pas à poser un diagnostic, exécutez `npm run doctor` pour un bilan de santé complet. Pour vérifier vos propres données, comme des candidatures envoyées dont l'offre n'est pas archivée, lancez `node doctor.mjs --check-data` : il se contente de lire.
   </Accordion>
 </Accordions>
 

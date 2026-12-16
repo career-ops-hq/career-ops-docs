@@ -3,7 +3,7 @@ title: İş portallarını tara
 description: Portal tarayıcısını kur ve çalıştır, yeni iş ilanlarını otomatik olarak bul.
 seoTitle: "career-ops ile iş portallarını tarama: Greenhouse, Ashby, Lever, sıfır token"
 icon: ScanEye
-translationHash: 5449595fb0cb4ba1
+translationHash: eface7c7e46ad671
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -187,7 +187,7 @@ Sent to the Map: 24 searches by job title, each with the date to search from. Yo
 
 **Şirket başına en fazla 5 yeni Map ilanı.** Aynı ilanın kopyaları birleştirilir. Geri kalanlar `data/career-ops-map-held.jsonl` dosyasında saklanır: `node scan.mjs --index-held` onları listeler, `--index-held-add` ise pipeline'ına ekler. Bu sayıyı `portals.yml` dosyasındaki `index_per_company` ile değiştir.
 
-**Map'te olmayan kariyer sayfalarını paylaş (isteğe bağlı).** Map'li bir taramadan sonra career-ops, takip ettiğin ama kayıtta henüz bulunmayan kariyer sayfalarını paylaşmak isteyip istemediğini sorabilir; bunu en fazla ayda bir kez yapar. Evet dersen career-ops.org'a yalnızca her sayfanın adresi gönderilir: adın, CV'n ya da araman gönderilmez. Bir şirketi [kendin de ekleyebilirsin](/docs/introduction/guides/add-your-company).
+**Map'te olmayan kariyer sayfalarını paylaş (isteğe bağlı).** Map'li bir taramadan sonra career-ops, takip ettiğin ama kayıtta henüz bulunmayan kariyer sayfalarını paylaşmak isteyip istemediğini sorabilir; bunu en fazla ayda bir kez yapar. Evet dersen career-ops önce ilan listelediğini kontrol etmek için her kariyer sayfasından bir sayfa okur, ardından her sayfanın adresini career-ops.org'a gönderir, başka hiçbir şeyi değil: adın, CV'n ya da araman gönderilmez. Her web sitesi gibi career-ops.org da bağlandığında IP adresini görür. Hayır dersen hiçbir şey gönderilmez; yeni kariyer sayfaları takip edersen soru bir ay sonra yeniden gelebilir. Bir şirketi [kendin de ekleyebilirsin](/docs/introduction/guides/add-your-company).
 
 ## Tarama çalıştır
 

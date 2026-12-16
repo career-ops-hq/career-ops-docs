@@ -3,7 +3,7 @@ title: 扫描招聘门户
 description: 配置并运行招聘门户扫描器，自动发现新的在招职位。
 seoTitle: "用 career-ops 扫描招聘网站：Greenhouse、Ashby、Lever，零 token 消耗"
 icon: ScanEye
-translationHash: 5449595fb0cb4ba1
+translationHash: eface7c7e46ad671
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -187,7 +187,7 @@ Sent to the Map: 24 searches by job title, each with the date to search from. Yo
 
 **每家公司最多新增 5 个来自 Map 的职位**。同一职位的多个副本会合并为一个。其余职位保存在 `data/career-ops-map-held.jsonl` 中：`node scan.mjs --index-held` 会列出它们，`--index-held-add` 会把它们加入你的 pipeline。在 `portals.yml` 中用 `index_per_company` 修改这个数量。
 
-**分享 Map 还没有的招聘页面（可选）**。在启用 Map 的扫描之后，career-ops 可能会问你，是否分享你跟踪的、名录中还没有的招聘页面，最多每月问一次。如果你同意，只会把每个招聘页面的地址发送给 career-ops.org：不会发送你的姓名、简历或搜索内容。你也可以自己[添加公司](/docs/introduction/guides/add-your-company)。
+**分享 Map 还没有的招聘页面（可选）**。在启用 Map 的扫描之后，career-ops 可能会问你，是否分享你跟踪的、名录中还没有的招聘页面，最多每月问一次。如果你同意，它会先读取每个招聘页面中的一个页面，确认上面列有职位，然后把每个招聘页面的地址发送给 career-ops.org，此外什么都不发送：不会发送你的姓名、简历或搜索内容。和任何网站一样，你连接时 career-ops.org 会看到你的 IP 地址。如果你不同意，就什么都不会发送；如果你跟踪了新的招聘页面，一个月后可能会再次问你。你也可以自己[添加公司](/docs/introduction/guides/add-your-company)。
 
 ## 运行扫描
 
