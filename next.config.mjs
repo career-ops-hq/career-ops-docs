@@ -327,6 +327,17 @@ const config = {
         ],
       },
       {
+        // Domain proof for the official MCP registry (registry.modelcontextprotocol.io),
+        // so the Map's server can be listed as org.career-ops/map. One line, the
+        // PUBLIC ed25519 key; the private key never enters this repo. Same
+        // extensionless-file reason as above: without this it would go out as
+        // application/octet-stream.
+        source: '/.well-known/mcp-registry-auth',
+        headers: [
+          { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
+        ],
+      },
+      {
         // Email-signature assets. The URL travels inside every message sent
         // from the domain, so it is fetched by mail clients on machines we do
         // not control and must stay stable for years, not months.
