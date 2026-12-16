@@ -29,12 +29,12 @@ export default function PrivacyPage() {
           <div className="flex gap-2">
             <dt>Effective:</dt>
             <dd className="text-fd-foreground">
-              <time dateTime="2026-12-15">15 December 2026</time>
+              <time dateTime="2026-12-16">16 December 2026</time>
             </dd>
           </div>
           <div className="flex gap-2">
             <dt>Version:</dt>
-            <dd className="text-fd-foreground">1.3</dd>
+            <dd className="text-fd-foreground">1.4</dd>
           </div>
         </dl>
       </header>
@@ -378,16 +378,25 @@ export default function PrivacyPage() {
             this site&rsquo;s data in your browser deletes them. The Map sets no cookies.
           </p>
           <p className="mt-3">
+            &ldquo;Find my city&rdquo; asks your browser for your location only when you press it,
+            and your browser asks for your permission first. Your browser uses your coordinates to
+            find your country and the nearest city there with matching jobs. We never receive those
+            coordinates. The country and city it finds then work like ones you chose yourself.
+          </p>
+          <p className="mt-3">
             To learn what people search for and where the Map has no results, the server counts
             searches, not people, in weekly groups (from Monday, UTC): by profession or technology
             it recognizes, company, country, city and work arrangement, whether the search found
-            jobs, and how long the server took. The words you type are never kept: a term the Map
+            jobs, and how long the server took. Profession and country are counted together only
+            when a search has exactly one of each. The words you type are never kept: a term the Map
             does not recognize only adds one to an &ldquo;other&rdquo; count. Your network address,
-            your CV and any identifier are never part of these counts. A group is saved only once it
-            reaches five searches; smaller remainders stay in the server&rsquo;s memory and are
+            your CV and any identifier are never part of these counts. A count is saved only once it
+            reaches five searches, separately for each group and for searches with and without
+            results; smaller remainders stay in the server&rsquo;s memory and are
             dropped at the end of the week or when the server restarts. Saved groups are encrypted
             so that only we can read them, stored privately with Vercel Inc. (section 8) and deleted
-            from there after 90 days. Searches are not counted if your browser sends Do Not Track or
+            from there after 90 days. We may keep the combined weekly totals we download from it,
+            which never hold a single search. Searches are not counted if your browser sends Do Not Track or
             Global Privacy Control, or if you turn counting off under &ldquo;Search privacy and this
             device&rdquo; on the Map; &ldquo;About these numbers&rdquo; on the Map explains them.
             Opening a search from a link, previews and job details are not counted.
