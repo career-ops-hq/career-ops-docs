@@ -244,6 +244,13 @@ export async function siteSchema() {
           'Open-source AI job search agent. Open source, CLI-agnostic, runs locally.',
         inLanguage: ['en', 'es', 'fr', 'de', 'pt', 'it', 'zh', 'tr'],
         publisher: { '@id': ORGANIZATION_ID },
+        // The Map is part of the site, not a separate entity (search-ops, 16-dic).
+        hasPart: {
+          '@type': 'WebPage',
+          '@id': 'https://career-ops.org/map',
+          url: 'https://career-ops.org/map',
+          name: 'career-ops Map',
+        },
         identifier: WIKIDATA_SOFTWARE_IDENTIFIER,
         sameAs: SOFTWARE_SAMEAS,
         potentialAction: {
@@ -343,6 +350,12 @@ export async function siteSchema() {
         slogan: MANIFESTO,
         url: 'https://career-ops.org',
         applicationCategory: 'DeveloperApplication',
+        featureList: [
+          'career-ops Map: search millions of job postings from tens of thousands of companies (https://career-ops.org/map)',
+          'Score each job against your CV before you apply',
+          'Tailored, ATS-friendly CV for each role',
+          'Pipeline tracking in a terminal dashboard',
+        ],
         operatingSystem: 'Linux, macOS, Windows',
         creator: { '@id': PERSON_ID },
         author: { '@id': PERSON_ID },

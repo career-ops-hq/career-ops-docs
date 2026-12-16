@@ -282,6 +282,14 @@ export const homeTr: HomeDict = {
         </>
       ),
     },
+    {
+      q: 'career-ops Map nedir?',
+      a: (
+        <>
+          career-ops Map, işverenlerin herkese açık kariyer sayfalarından okunan iş ilanlarında ücretsiz ve ortak bir aramadır: on binlerce şirketten milyonlarca iş ilanı, <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a> adresinde role, şirkete, ülkeye veya şehre göre aranabilir. Her sonuç orijinal ilana bağlanır. Bir ilan okunduktan sonra kapanmış olabilir, bu yüzden orijinalini kontrol et. CLI’da evet dersen taraman da onda arama yapabilir; yalnızca arama filtrelerin gönderilir, CV’n asla gönderilmez.
+        </>
+      ),
+    },
   ],
   finalCta: 'Elenmek yerine ilanları elemeye hazır mısın?',
   yourTurn: 'Sıra sende',

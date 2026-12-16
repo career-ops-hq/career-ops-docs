@@ -60,6 +60,10 @@ career-ops funciona con soporte de primera clase en once CLIs de programación c
 
 `npm run scan` lee las empresas que configuraste en `portals.yml` y obtiene cada una a través del proveedor que la reconoce (por ejemplo [Greenhouse](/es/docs/reference/portals/greenhouse), [Ashby](/es/docs/reference/portals/ashby), [Lever](/es/docs/reference/portals/lever)), consumiendo cero tokens de LLM — ese es tu barrido de descubrimiento habitual, diario o semanal. `npm run scan:full` invierte la dirección: recorre directorios públicos de empresas en los ATS y saca a la superficie ofertas recientes que encajan con tu `title_filter` / `location_filter`, de modo que captas puestos de empresas que no has añadido manualmente.
 
+## ¿Qué es el Map de career-ops?
+
+El Map de career-ops es una búsqueda gratuita y compartida de ofertas leídas de las páginas de empleo públicas de las empresas: millones de ofertas de decenas de miles de empresas, que puedes buscar por puesto, empresa, país o ciudad en [career-ops.org/map](/map). Cada resultado enlaza a la oferta original. Una oferta puede haberse cerrado desde que se leyó, así que comprueba la original. En la CLI, tu scan también puede buscar en él si dices que sí; solo se envían tus filtros de búsqueda, nunca tu CV.
+
 ## ¿Cómo evito toparme con límites de tokens o rate limits durante una ejecución en batch?
 
 Para evitar límites de tokens o rate limits en una ejecución en batch de career-ops, acota la ejecución con `./batch/batch-runner.sh --limit 5` para inspeccionar la calidad del output antes de lanzarte a un batch mayor. Si una ejecución se ve interrumpida por un rate limit o un error de red, no la reinicies desde cero — usa `--resume-paused` para saltar los trabajos ya completados y que no se desperdicien tokens en trabajo que ya terminó. Un trabajo `needs_confirmation` es distinto: no produjo ningún informe, CV, borrador de solicitud ni fila del tracker, y `--resume-paused` no lo reanudará. Responde explícitamente a su pregunta en la sesión interactiva principal.

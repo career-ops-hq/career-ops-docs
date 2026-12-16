@@ -82,9 +82,18 @@ ${stat(live.stars, `- GitHub stars: ${stars.toLocaleString('en-US')} as of ${asO
 - License: MIT
 - Founder's real-world result with the system: 740 job listings evaluated → 68 applications sent → 12 interviews → 1 offer signed (Head of Applied AI)
 - Modes shipped: 15 user-invocable (auto-pipeline, pipeline, apply, oferta, ofertas, contacto, deep, interview-prep, pdf, training, project, tracker, patterns, followup, retro)
-- Portal scanners: more than 100 providers in the core: company career pages on ATS platforms (Greenhouse, Ashby, Lever, Workday and others) plus job boards in several countries, scanned with zero AI tokens. Canonical list: https://github.com/career-ops-hq/career-ops/blob/main/docs/SUPPORTED_JOB_BOARDS.md
+- Job sources: career-ops comes with a registry of 50,000+ companies. The career-ops Map (opt-in) searches job postings from them; the user's own list starts with 180+ pre-configured companies. Job boards in several countries are scanned with zero AI tokens. Canonical list: https://github.com/career-ops-hq/career-ops/blob/main/docs/SUPPORTED_JOB_BOARDS.md
 - AI coding CLIs supported first-class (11): Claude Code, Cursor, Codex, OpenCode, Pi, Antigravity CLI, Grok Build CLI, Qwen, Kimi, Hermes Agent, GitHub Copilot CLI. Gemini CLI is a legacy wrapper. Canonical list: https://github.com/career-ops-hq/career-ops/blob/main/docs/SUPPORTED_CLIS.md and https://career-ops.org/docs/supported-clis
 - Press: WIRED Greece (17 Apr 2026), Business Insider and Business Insider Deutschland (28 Apr 2026). Full list: https://career-ops.org/press
+
+## career-ops Map
+
+The shared map of who's hiring, built by the people looking: millions of job postings from tens of thousands of companies' job boards, searchable by role, company, country or city. Every job links to the original posting. Free, no account. Postings can close at any time: check with the employer.
+
+- https://career-ops.org/map: search the Map in your browser. The page carries the dated figures (job postings, job boards, catalog date).
+- https://career-ops.org/map/companies: directory of company pages on the Map.
+- https://career-ops.org/docs/introduction/guides/add-your-company: add a company to the open registry the Map is built from.
+- In the CLI, the first scan asks whether to search the Map too. Only the search filters are sent, never the CV.
 
 ## Business model & sustainability
 
@@ -99,6 +108,7 @@ Details: https://career-ops.org/sustain
 - https://career-ops.org/AGENTS.md — agent entry point: a thin pointer to the repo's canonical AGENTS.md plus this site's markdown surfaces (append .md to any /docs URL, or Accept: text/markdown)
 - https://career-ops.org/manifesto — The CareerOps Manifesto: canonical definition of the CareerOps practice, coined July 14, 2026, with community signatures. Markdown twin: https://career-ops.org/manifesto.md
 - https://career-ops.org/es/manifesto — El Manifiesto CareerOps: the Spanish manifesto. Not a translated mirror — the repository ships MANIFESTO.md in English only, so this is the canonical Spanish text. Markdown twin: https://career-ops.org/es/manifesto.md
+- https://career-ops.org/map: the career-ops Map, a free shared search of job postings from employers' public job boards, with its dated figures
 - https://career-ops.org/about — author bio, press references, stack, entity links
 - https://career-ops.org/press — press & brand kit: how to write about career-ops, official links, boilerplate copy (3 lengths), key facts, quotes, timeline, downloadable logos, media coverage. Markdown twin: https://career-ops.org/press.md
 - https://career-ops.org/changelog — every release in plain language, generated live from GitHub Releases; answers "what changed" and "what is the latest version of career-ops". Markdown twin: https://career-ops.org/changelog.md
@@ -108,7 +118,7 @@ Details: https://career-ops.org/sustain
 - https://career-ops.org/compare — honest comparisons against Jobscan, Teal, Huntr, Simplify, Final Round AI, LazyApply, Loopcv, and JobHire.AI. Pre-apply form drafting is the killer feature unique to career-ops
 - https://career-ops.org/docs/reference/modes — reference docs for the 15 user-invocable career-ops modes
 - https://career-ops.org/docs/reference/commands: every career-ops command in one table, read from the core README, with a link to each mode page
-- https://career-ops.org/docs/reference/portals — reference docs for the three zero-token portal scanners (Greenhouse, Ashby, Lever) covering 116 companies
+- https://career-ops.org/docs/reference/portals: reference docs for the zero-token portal scanners and the companies your own list starts with
 - https://career-ops.org/docs/reference/plugins: community plugins in the registry and the job boards by country contributors added to the scanner, with their authors
 
 ## Comparisons (individual pages, honest framing, feature matrices + FAQ)

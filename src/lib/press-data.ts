@@ -143,7 +143,9 @@ export function pressFacts(stats: ProjectStats, hired: number | null): PressFact
     },
     {
       label: 'Job sources',
-      value: `More than 100, from ATS platforms to job boards in several countries (as of ${PRESS_AS_OF})`,
+      value:
+        'The career-ops Map (opt-in in the CLI), millions of job postings from tens of thousands of companies’ job boards, plus the user’s own list, which starts with 180+ pre-configured companies.',
+      href: `https://${SITE}/map`,
     },
     {
       label: 'Languages',

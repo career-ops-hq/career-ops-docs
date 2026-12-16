@@ -47,6 +47,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
         "npm run scan reads the companies you configured in portals.yml and fetches each one through the provider that recognizes it (for example Greenhouse, Ashby, Lever), consuming zero LLM tokens — that's your regular daily or weekly discovery run. npm run scan:full inverts the direction: it walks public ATS company directories and surfaces fresh postings that match your title_filter / location_filter, so you catch roles from companies you haven't manually added.",
     },
     {
+      question: "What is the career-ops Map?",
+      answer:
+        "The career-ops Map is a free, shared search of job postings read from employers' public job boards: millions of postings from tens of thousands of companies, searchable by role, company, country or city at career-ops.org/map. Every result links to the original posting. A posting may have closed since it was read, so check the original. In the CLI, your scan can search it too if you say yes; only your search filters are sent, never your CV.",
+    },
+    {
       question: "How do I avoid hitting token or rate limits during a batch run?",
       answer:
         "To avoid token or rate limits in a career-ops batch run, cap the run with ./batch/batch-runner.sh --limit 5 to inspect output quality before committing to a larger batch. If a run gets interrupted by a rate limit or network error, don't restart from scratch — use --resume-paused to skip already-completed jobs so no tokens are wasted on work that finished. A needs_confirmation job produces no report, CV, application draft, or tracker row; --resume-paused does not resume it. Answer its question explicitly in the parent interactive session.",
@@ -112,6 +117,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "Was ist der Unterschied zwischen scan und scan:full?",
       answer:
         "npm run scan liest die Unternehmen, die du in portals.yml konfiguriert hast, und ruft jedes über den Provider ab, der es erkennt (zum Beispiel Greenhouse, Ashby, Lever), ohne ein einziges LLM-Token zu verbrauchen — das ist dein regelmäßiger täglicher oder wöchentlicher Suchlauf. npm run scan:full kehrt die Richtung um: Es durchläuft öffentliche Unternehmensverzeichnisse der ATS und fördert frische Stellenanzeigen zutage, die zu deinem title_filter / location_filter passen, sodass du auch Stellen bei Unternehmen findest, die du nicht manuell hinzugefügt hast.",
+    },
+    {
+      question: "Was ist die career-ops Map?",
+      answer:
+        "Die career-ops Map ist eine kostenlose, gemeinsame Suche über Stellenanzeigen, die von den öffentlichen Karriereseiten der Arbeitgeber gelesen werden: Millionen Stellenanzeigen von Zehntausenden Unternehmen, durchsuchbar nach Rolle, Unternehmen, Land oder Stadt auf career-ops.org/map. Jedes Ergebnis verlinkt auf die Originalanzeige. Eine Anzeige kann seit dem Einlesen geschlossen worden sein, prüfe daher das Original. In der CLI kann dein Scan sie ebenfalls durchsuchen, wenn du zustimmst; gesendet werden nur deine Suchfilter, nie dein Lebenslauf.",
     },
     {
       question: "Wie vermeide ich Token- oder Rate-Limits bei einem Batch-Lauf?",
@@ -181,6 +191,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
         "npm run scan lee las empresas que configuraste en portals.yml y obtiene cada una a través del proveedor que la reconoce (por ejemplo Greenhouse, Ashby, Lever), consumiendo cero tokens de LLM — ese es tu barrido de descubrimiento habitual, diario o semanal. npm run scan:full invierte la dirección: recorre directorios públicos de empresas en los ATS y saca a la superficie ofertas recientes que encajan con tu title_filter / location_filter, de modo que captas puestos de empresas que no has añadido manualmente.",
     },
     {
+      question: "¿Qué es el Map de career-ops?",
+      answer:
+        "El Map de career-ops es una búsqueda gratuita y compartida de ofertas leídas de las páginas de empleo públicas de las empresas: millones de ofertas de decenas de miles de empresas, que puedes buscar por puesto, empresa, país o ciudad en career-ops.org/map. Cada resultado enlaza a la oferta original. Una oferta puede haberse cerrado desde que se leyó, así que comprueba la original. En la CLI, tu scan también puede buscar en él si dices que sí; solo se envían tus filtros de búsqueda, nunca tu CV.",
+    },
+    {
       question: "¿Cómo evito toparme con límites de tokens o rate limits durante una ejecución en batch?",
       answer:
         "Para evitar límites de tokens o rate limits en una ejecución en batch de career-ops, acota la ejecución con ./batch/batch-runner.sh --limit 5 para inspeccionar la calidad del output antes de lanzarte a un batch mayor. Si una ejecución se ve interrumpida por un rate limit o un error de red, no la reinicies desde cero — usa --resume-paused para saltar los trabajos ya completados y que no se desperdicien tokens en trabajo que ya terminó. Un trabajo needs_confirmation es distinto: no produjo ningún informe, CV, borrador de solicitud ni fila del tracker, y --resume-paused no lo reanudará. Responde explícitamente a su pregunta en la sesión interactiva principal.",
@@ -246,6 +261,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "Quelle est la différence entre scan et scan:full ?",
       answer:
         "npm run scan lit les entreprises que vous avez configurées dans portals.yml et récupère chacune via le fournisseur qui la reconnaît (par exemple Greenhouse, Ashby, Lever), sans consommer aucun token LLM — c'est votre run de découverte habituel, quotidien ou hebdomadaire. npm run scan:full inverse la direction : il parcourt les annuaires publics d'entreprises des ATS et fait remonter les offres récentes qui correspondent à vos title_filter / location_filter, pour que vous repériez des postes chez des entreprises que vous n'avez pas ajoutées manuellement.",
+    },
+    {
+      question: "Qu’est-ce que le Map de career-ops ?",
+      answer:
+        "Le Map de career-ops est une recherche gratuite et partagée d’offres lues sur les pages carrières publiques des employeurs : des millions d’offres de dizaines de milliers d’entreprises, à chercher par poste, entreprise, pays ou ville sur career-ops.org/map. Chaque résultat renvoie à l’offre d’origine. Une offre a pu être fermée depuis sa lecture : vérifiez l’offre d’origine. Dans la CLI, votre scan peut aussi y chercher si vous dites oui ; seuls vos filtres de recherche sont envoyés, jamais votre CV.",
     },
     {
       question: "Comment éviter d'atteindre les limites de tokens ou de débit pendant un run en batch ?",
@@ -315,6 +335,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
         "career-ops supporta pienamente undici CLI AI per programmare: Claude Code, Cursor, Codex, OpenCode, Pi, Antigravity CLI, Grok Build CLI, Qwen, Kimi, Hermes Agent e GitHub Copilot CLI (Gemini CLI resta solo come wrapper legacy). career-ops è indipendente dal modello AI: distribuisce file di prompt che la CLI esegue, quindi puoi puntarlo anche a qualsiasi endpoint compatibile con OpenAI o a un modello locale senza cambiare una riga di codice. Vedi CLI AI supportate per l'elenco aggiornato e per come avviare ciascuna.",
     },
     {
+      question: "Che cos’è la Map di career-ops?",
+      answer:
+        "La Map di career-ops è una ricerca gratuita e condivisa di annunci letti dalle pagine carriere pubbliche dei datori di lavoro: milioni di annunci di decine di migliaia di aziende, da cercare per ruolo, azienda, paese o città su career-ops.org/map. Ogni risultato rimanda all’annuncio originale. Un annuncio può essere stato chiuso da quando è stato letto, quindi controlla l’originale. Nella CLI, anche il tuo scan può cercarci se dici di sì; vengono inviati solo i tuoi filtri di ricerca, mai il tuo CV.",
+    },
+    {
       question: "Che differenza c'è tra scan e scan:full?",
       answer:
         "npm run scan legge le aziende che hai configurato in portals.yml e recupera gli annunci di ciascuna tramite il provider che la riconosce (per esempio Greenhouse, Ashby, Lever), consumando zero token LLM: è la tua normale scansione giornaliera o settimanale. npm run scan:full inverte la direzione: percorre le directory pubbliche di aziende sugli ATS e fa emergere gli annunci recenti che corrispondono ai tuoi title_filter / location_filter, così intercetti posizioni di aziende che non hai aggiunto a mano.",
@@ -380,6 +405,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "Com quais CLIs de IA o career-ops funciona?",
       answer:
         "O career-ops tem suporte de primeira classe a onze CLIs de programação com IA: Claude Code, Cursor, Codex, OpenCode, Pi, Antigravity CLI, Grok Build CLI, Qwen, Kimi, Hermes Agent e GitHub Copilot CLI (a Gemini CLI permanece apenas como wrapper legado). O career-ops é agnóstico em relação à IA: ele inclui arquivos de prompt que a CLI executa, então você também pode apontá-lo para qualquer endpoint compatível com a OpenAI ou para um modelo local sem alterar uma linha de código. Veja em CLIs de IA compatíveis a lista atual e como invocar cada uma.",
+    },
+    {
+      question: "O que é o Map do career-ops?",
+      answer:
+        "O Map do career-ops é uma busca gratuita e compartilhada de vagas lidas das páginas de carreira públicas dos empregadores: milhões de vagas de dezenas de milhares de empresas, para buscar por cargo, empresa, país ou cidade em career-ops.org/map. Cada resultado leva à vaga original. Uma vaga pode ter sido encerrada desde que foi lida, então confira a original. Na CLI, seu scan também pode buscar nele se você disser que sim; só seus filtros de busca são enviados, nunca seu currículo.",
     },
     {
       question: "Qual é a diferença entre scan e scan:full?",
@@ -449,6 +479,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
         "npm run scan, portals.yml içinde yapılandırdığın şirketleri okur ve her birinin ilanlarını ilgili sağlayıcı üzerinden getirir (örneğin Greenhouse, Ashby, Lever); hiç LLM token'ı harcamaz. Düzenli günlük veya haftalık keşif taraman budur. npm run scan:full ise yönü tersine çevirir: herkese açık ATS şirket dizinlerini gezer ve title_filter / location_filter filtrelerine uyan yeni ilanları öne çıkarır, böylece elle eklemediğin şirketlerdeki pozisyonları da yakalarsın.",
     },
     {
+      question: "career-ops Map nedir?",
+      answer:
+        "career-ops Map, işverenlerin herkese açık kariyer sayfalarından okunan iş ilanlarında ücretsiz ve ortak bir aramadır: on binlerce şirketten milyonlarca iş ilanı, career-ops.org/map adresinde role, şirkete, ülkeye veya şehre göre aranabilir. Her sonuç orijinal ilana bağlanır. Bir ilan okunduktan sonra kapanmış olabilir, bu yüzden orijinalini kontrol et. CLI’da evet dersen taraman da onda arama yapabilir; yalnızca arama filtrelerin gönderilir, CV’n asla gönderilmez.",
+    },
+    {
       question: "Toplu çalıştırmada token veya hız limitlerine takılmamak için ne yapmalıyım?",
       answer:
         "career-ops'ta toplu çalıştırma sırasında token veya hız limitlerine takılmamak için, daha fazla ilanı toplu olarak işlemeden önce çıktı kalitesini incelemek üzere çalıştırmayı ./batch/batch-runner.sh --limit 5 ile sınırla. Bir çalıştırma hız limiti veya ağ hatası yüzünden kesilirse baştan başlama: zaten tamamlanmış işleri atlamak için --resume-paused kullan, böylece biten işe token harcanmaz. needs_confirmation durumundaki bir iş rapor, CV, başvuru taslağı veya tracker satırı üretmez; --resume-paused onu sürdürmez. Sorusunu üst etkileşimli oturumda açıkça yanıtla.",
@@ -514,6 +549,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "career-ops 支持哪些 AI 编程 CLI？",
       answer:
         "career-ops 原生支持 11 款 AI 编程 CLI：Claude Code、Cursor、Codex、OpenCode、Pi、Antigravity CLI、Grok Build CLI、Qwen、Kimi、Hermes Agent 和 GitHub Copilot CLI（Gemini CLI 仅作为旧版封装保留）。career-ops 不绑定任何模型：它提供由 CLI 执行的提示词文件，所以你也可以把它接到任何兼容 OpenAI 的端点或本地模型上，无需改动任何代码。当前的完整列表以及每款 CLI 的调用方式，参见支持的 AI CLI。",
+    },
+    {
+      question: "什么是 career-ops Map？",
+      answer:
+        "career-ops Map 是一个免费、共享的职位搜索，职位读取自雇主公开的招聘页面：来自数万家公司的数百万个职位，可以在 career-ops.org/map 按职位、公司、国家或城市搜索。每个结果都链接到原始职位。职位在读取后可能已经关闭，请查看原始职位。在 CLI 中，只要你同意，你的 scan 也可以搜索它；发送的只有你的搜索条件，从不发送你的简历。",
     },
     {
       question: "scan 和 scan:full 有什么区别？",
