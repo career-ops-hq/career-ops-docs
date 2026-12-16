@@ -686,7 +686,7 @@
         },
         {
           "name": "Job board coverage",
-          "careerOps": "Greenhouse, Ashby, Lever via public APIs (zero-token). 100+ pre-configured company portals shipping in the repo templates.",
+          "careerOps": "Comes with a registry of 50,000+ companies: the career-ops Map (opt-in) searches job postings from them, and your own list starts with 180+ pre-configured companies, read through their public job board APIs (zero-token).",
           "competitor": "20+ job boards aggregated centrally. Broader surface area but mostly LinkedIn/Indeed-style listings."
         },
         {
