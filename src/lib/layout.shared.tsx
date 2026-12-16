@@ -4,6 +4,7 @@ import { CoMark } from '@/components/co-mark';
 import { LanguageBar } from '@/components/language-bar';
 import { instrumentSerifRegular } from './fonts';
 import { GitHubIconLink } from '@/components/github-icon-link';
+import { MapNavLink } from '@/components/map-nav-link';
 
 type Options = {
   // Drops the brand suffix — used by the docs layout where Fumadocs
@@ -57,7 +58,9 @@ export function baseOptions({ compact = false, locale = 'en' }: Options = {}): B
     // carry rel="noreferrer". The "Star on GitHub" button lives in the hero
     // and at the end of the Quick Start, not here. The docs layouts are
     // compact and draw the icon in the sidebar row instead.
+    // "Map" with a "New" chip first (16 Dec 2026, launch of career-ops.org/map).
     links: [
+      { type: 'custom', on: 'nav', children: <MapNavLink locale={locale} /> },
       { type: 'custom', secondary: true, children: <LanguageBar compact={compact} /> },
       ...(compact
         ? []
