@@ -313,6 +313,14 @@ export const homeFr: HomeDict = {
         </>
       ),
     },
+    {
+      q: 'Qu’est-ce que le Map de career-ops ?',
+      a: (
+        <>
+          Le Map de career-ops est une recherche gratuite et partagée d’offres lues sur les pages carrières publiques des employeurs : des millions d’offres de dizaines de milliers d’entreprises, à chercher par poste, entreprise, pays ou ville sur <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a>. Chaque résultat renvoie à l’offre d’origine. Dans la CLI, votre scan peut aussi y chercher si vous dites oui ; seuls vos filtres de recherche sont envoyés, jamais votre CV.
+        </>
+      ),
+    },
   ],
   finalCta: 'C’est vous qui filtrez les offres, ou vous laissez-vous filtrer ?',
   yourTurn: 'À vous de jouer',

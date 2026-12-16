@@ -60,6 +60,10 @@ career-ops, on bir yapay zeka kodlama CLI'ını doğrudan destekler: Claude Code
 
 `npm run scan`, `portals.yml` içinde yapılandırdığın şirketleri okur ve her birinin ilanlarını ilgili sağlayıcı üzerinden getirir (örneğin [Greenhouse](/tr/docs/reference/portals/greenhouse), [Ashby](/tr/docs/reference/portals/ashby), [Lever](/tr/docs/reference/portals/lever)); hiç LLM token'ı harcamaz. Düzenli günlük veya haftalık keşif taraman budur. `npm run scan:full` ise yönü tersine çevirir: herkese açık ATS şirket dizinlerini gezer ve `title_filter` / `location_filter` filtrelerine uyan yeni ilanları öne çıkarır, böylece elle eklemediğin şirketlerdeki pozisyonları da yakalarsın.
 
+## career-ops Map nedir?
+
+career-ops Map, işverenlerin herkese açık kariyer sayfalarından okunan iş ilanlarında ücretsiz ve ortak bir aramadır: on binlerce şirketten milyonlarca iş ilanı, [career-ops.org/map](/map) adresinde role, şirkete, ülkeye veya şehre göre aranabilir. Her sonuç orijinal ilana bağlanır. CLI’da evet dersen taraman da onda arama yapabilir; yalnızca arama filtrelerin gönderilir, CV’n asla gönderilmez.
+
 ## Toplu çalıştırmada token veya hız limitlerine takılmamak için ne yapmalıyım?
 
 career-ops'ta toplu çalıştırma sırasında token veya hız limitlerine takılmamak için, daha fazla ilanı toplu olarak işlemeden önce çıktı kalitesini incelemek üzere çalıştırmayı `./batch/batch-runner.sh --limit 5` ile sınırla. Bir çalıştırma hız limiti veya ağ hatası yüzünden kesilirse baştan başlama: zaten tamamlanmış işleri atlamak için `--resume-paused` kullan, böylece biten işe token harcanmaz. `needs_confirmation` durumundaki bir iş rapor, CV, başvuru taslağı veya tracker satırı üretmez; `--resume-paused` onu sürdürmez. Sorusunu üst etkileşimli oturumda açıkça yanıtla.

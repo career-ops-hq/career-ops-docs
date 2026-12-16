@@ -60,6 +60,10 @@ Per fornire a career-ops il tuo curriculum, incolla il testo del curriculum nell
 
 career-ops supporta pienamente undici CLI AI per programmare: Claude Code, Cursor, Codex, OpenCode, Pi, Antigravity CLI, Grok Build CLI, Qwen, Kimi, Hermes Agent e GitHub Copilot CLI (Gemini CLI resta solo come wrapper legacy). career-ops è indipendente dal modello AI: distribuisce file di prompt che la CLI esegue, quindi puoi puntarlo anche a qualsiasi endpoint compatibile con OpenAI o a un modello locale senza cambiare una riga di codice. Vedi [CLI AI supportate](/it/docs/supported-clis) per l'elenco aggiornato e per come avviare ciascuna.
 
+## Che cos’è la Map di career-ops?
+
+La Map di career-ops è una ricerca gratuita e condivisa di annunci letti dalle pagine carriere pubbliche dei datori di lavoro: milioni di annunci di decine di migliaia di aziende, da cercare per ruolo, azienda, paese o città su [career-ops.org/map](/map). Ogni risultato rimanda all’annuncio originale. Nella CLI, anche il tuo scan può cercarci se dici di sì; vengono inviati solo i tuoi filtri di ricerca, mai il tuo CV.
+
 ## Che differenza c'è tra `scan` e `scan:full`?
 
 `npm run scan` legge le aziende che hai configurato in `portals.yml` e recupera gli annunci di ciascuna tramite il provider che la riconosce (per esempio [Greenhouse](/it/docs/reference/portals/greenhouse), [Ashby](/it/docs/reference/portals/ashby), [Lever](/it/docs/reference/portals/lever)), consumando zero token LLM: è la tua normale scansione giornaliera o settimanale. `npm run scan:full` inverte la direzione: percorre le directory pubbliche di aziende sugli ATS e fa emergere gli annunci recenti che corrispondono ai tuoi `title_filter` / `location_filter`, così intercetti posizioni di aziende che non hai aggiunto a mano.
