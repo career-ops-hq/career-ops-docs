@@ -59,8 +59,7 @@ export const homeFr: HomeDict = {
       évalue les offres face à votre CV avec une grille de cinq dimensions plus
       une note globale, de 1 à 5, génère des CV PDF optimisés pour les ATS et
       adaptés à chaque poste, rédige les réponses aux questions ouvertes des
-      formulaires Greenhouse, Ashby et Lever, parcourt plus de 150 sources
-      d’emploi sans consommer de jetons et suit votre pipeline dans un
+      formulaires Greenhouse, Ashby et Lever, cherche parmi des millions d’offres avec le Map de career-ops et suit votre pipeline dans un
       tableau de bord en terminal écrit en Go. Tout vit sur votre machine :{' '}
       {brand('sans cloud')}, {brand('sans télémétrie')}, {brand('sans compte')}.
       Sous licence MIT et gratuit pour toujours ; la seule chose que vous pourriez
@@ -119,12 +118,13 @@ export const homeFr: HomeDict = {
   featApplyBody2:
     'Vous éditez, vous envoyez. L’assistant ne clique jamais à votre place.',
   featApplyCta: 'Voir comment fonctionne apply',
-  featScanTitle: '150+ sources d’emploi. Zéro recherche manuelle.',
+  featScanTitle: 'Des millions d’offres. Zéro recherche manuelle.',
   featScanBody: (
     <>
-      Des scrapers préconfigurés parcourent{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">plus de 150 sources d’emploi</a> à la demande, dont
-      Greenhouse, Ashby et Lever — zéro jeton d’API. Lancez{' '}
+      Votre scan peut chercher dans le{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">Map de career-ops</a> : des millions d’offres de dizaines
+      de milliers d’entreprises. Les offres du Map vous arrivent par le script de scan,
+      pas par votre agent qui cherche sur le web. Lancez{' '}
       <code className="font-mono text-brand">/career-ops scan</code> et recevez
       une liste priorisée en quelques minutes.
     </>

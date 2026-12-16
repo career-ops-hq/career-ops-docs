@@ -59,8 +59,7 @@ export const homeDe: HomeDict = {
       deines Lebenslaufs mit einem Raster aus fünf Dimensionen plus einer
       ganzheitlichen Gesamtnote von 1 bis 5, erstellt ATS-optimierte
       PDF-Lebensläufe für jede Stelle, entwirft Antworten auf die offenen Fragen
-      in Formularen von Greenhouse, Ashby und Lever, durchsucht über 150
-      Jobquellen ohne Token-Verbrauch und verfolgt deine Pipeline in einem
+      in Formularen von Greenhouse, Ashby und Lever, durchsucht Millionen Stellenanzeigen über die career-ops Map und verfolgt deine Pipeline in einem
       Terminal-Dashboard, geschrieben in Go. Alles bleibt auf deinem Rechner:{' '}
       {brand('keine Cloud')}, {brand('keine Telemetrie')}, {brand('kein Konto')}.
       MIT-lizenziert und für immer kostenlos; bezahlen musst du höchstens die
@@ -117,14 +116,15 @@ export const homeDe: HomeDict = {
   // the FR "à votre place", "an deiner Stelle" instead of "für dich".
   featApplyBody2: 'Du bearbeitest, du schickst ab. Der Assistent klickt nie an deiner Stelle.',
   featApplyCta: 'So funktioniert apply',
-  featScanTitle: '150+ Jobquellen. Null manuelle Suche.',
+  featScanTitle: 'Millionen Stellen. Null manuelle Suche.',
   featScanBody: (
     <>
-      Vorkonfigurierte Scraper prüfen auf Abruf{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">über 150 Jobquellen</a>, darunter
-      Greenhouse, Ashby und Lever, ohne einen einzigen API-Token zu verbrauchen.
-      Starte <code className="font-mono text-brand">/career-ops scan</code> und
-      du bekommst in wenigen Minuten eine sortierte Liste.
+      Dein Scan kann die{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">career-ops Map</a> durchsuchen: Millionen Stellenanzeigen
+      von Zehntausenden Unternehmen. Die Stellen der Map kommen über das Scan-Skript zu dir,
+      nicht über deinen Agenten, der im Web sucht. Starte{' '}
+      <code className="font-mono text-brand">/career-ops scan</code> und du
+      bekommst in wenigen Minuten eine sortierte Liste.
     </>
   ),
   featScanCta: 'Alle Portale ansehen',

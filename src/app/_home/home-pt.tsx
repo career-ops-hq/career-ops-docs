@@ -63,7 +63,7 @@ export const homePt: HomeDict = {
       rubrica de cinco dimensões mais uma nota global holística de 1 a 5, gera
       currículos em PDF otimizados para ATS e adaptados a cada vaga, redige
       respostas para as perguntas abertas dos formulários do Greenhouse, do
-      Ashby e do Lever, varre mais de 150 fontes de vagas sem gastar tokens e
+      Ashby e do Lever, busca em milhões de vagas com o Map do career-ops e
       acompanha o funil em um painel no terminal escrito em Go. Tudo fica no seu
       computador: {brand('sem nuvem')}, {brand('sem telemetria')},{' '}
       {brand('sem conta')}. Licença MIT e gratuito para sempre; a única coisa que você talvez pague é o
@@ -124,12 +124,13 @@ export const homePt: HomeDict = {
   // hero copy is ratified by venture-ops.
   featApplyBody2: 'Você edita, você envia. O assistente nunca clica no seu lugar.',
   featApplyCta: 'Veja como o apply funciona',
-  featScanTitle: 'Mais de 150 fontes de vagas. Zero busca manual.',
+  featScanTitle: 'Milhões de vagas. Zero busca manual.',
   featScanBody: (
     <>
-      Scrapers pré-configurados verificam, quando você quiser,{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">mais de 150 fontes de vagas</a>, entre elas
-      Greenhouse, Ashby e Lever, sem gastar nenhum token de API. Rode{' '}
+      Seu scan pode buscar no{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">Map do career-ops</a>: milhões de vagas de dezenas de
+      milhares de empresas. As vagas do Map chegam pelo script de scan, não pelo seu
+      agente buscando na web. Rode{' '}
       <code className="font-mono text-brand">/career-ops scan</code> e receba uma
       lista ordenada em poucos minutos.
     </>

@@ -61,7 +61,7 @@ export const homeZh: HomeDict = {
       编程 CLI：Claude Code、OpenCode、Codex、GitHub Copilot 等。career-ops
       从不替你提交申请。由你点击提交。它采用一套含五个维度及一项整体综合评分（1-5
       分）的评分标准，对照你的简历评估职位，为每个职位生成针对 ATS 优化的定制 PDF 简历，为
-      Greenhouse、Ashby 和 Lever 表单中的开放式问题起草答案，零 token 扫描 150 多个职位来源，并在一个用
+      Greenhouse、Ashby 和 Lever 表单中的开放式问题起草答案，通过 career-ops Map 搜索数百万个职位，并在一个用
       Go 编写的终端仪表板里跟踪整个求职流程。你的文件默认保存在你的电脑上：{brand('没有云端')}、
       {brand('没有遥测')}、{brand('不用注册账号')}。采用 MIT 许可证，永久免费；你唯一可能需要付费的是你选择的 AI
       引擎，而且免费模型和本地模型也能用。由 Santiago Fernández de Valderrama Aparicio 在 2026 年一次真实的求职之后打造：740
@@ -115,12 +115,12 @@ export const homeZh: HomeDict = {
   // ratified by venture-ops (15 Oct 2026).
   featApplyBody2: '你修改，你提交。助手从不替你点击。',
   featApplyCta: '看看 apply 怎么用',
-  featScanTitle: '150 多个职位来源。无需手动搜索。',
+  featScanTitle: '数百万个职位。无需手动搜索。',
   featScanBody: (
     <>
-      预先配置好的抓取器会在你需要时检查{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">150 多个职位来源</a>，包括
-      Greenhouse、Ashby 和 Lever，不消耗任何 API token。运行{' '}
+      你的 scan 可以搜索{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">career-ops Map</a>：来自数万家公司的数百万个职位。
+      Map 的职位通过 scan 脚本送到你手上，而不是让你的智能体去网上搜索。运行{' '}
       <code className="font-mono text-brand">/career-ops scan</code>
       ，几分钟内就能拿到一份排好序的列表。
     </>
