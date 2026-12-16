@@ -3,7 +3,7 @@ title: "Utiliser le Map de career-ops dans votre agent IA"
 description: "Connectez votre agent IA au Map de career-ops par MCP et cherchez des offres d'emploi dans un chat : une seule adresse, sans compte. Testé avec Claude Code et Codex."
 seoTitle: "Le Map de career-ops dans votre agent IA (MCP), sans compte"
 icon: Bot
-translationHash: abc1293008b623f3
+translationHash: bc013065e007b6fa
 localized: true
 translatedFrom: /docs/introduction/guides/use-the-career-ops-map-in-your-ai-agent
 ---
@@ -49,6 +49,6 @@ Les résultats arrivent du plus récent au plus ancien ; cet ordre n'est pas un 
 
 ## Ce qui est envoyé [#ce-qui-est-envoye]
 
-Votre agent envoie vos filtres de recherche au serveur du Map, jamais votre CV : le serveur n'a besoin de rien sur vous, ni profil ni compte. L'agent peut aussi ajouter une courte note sur l'objectif de la recherche, comme le type de poste, le niveau ou les compétences ; le serveur demande aux agents de ne jamais y écrire quoi que ce soit sur qui vous êtes, et il met cette note de côté sans l'utiliser ni la conserver. Le serveur ne garde aucune trace de vos recherches ni de votre adresse réseau. Pour répondre plus vite, il conserve chaque réponse jusqu'à une heure, sous un hash des filtres de recherche, sans rien sur la personne qui a demandé. Pour faire respecter les limites d'utilisation, il compte les requêtes sous une empreinte conservée en mémoire et supprimée à la fin de chaque jour. Le fournisseur réseau du serveur, Cloudflare, voit votre adresse réseau, comme pour tout site web qu'il dessert.
+Votre agent envoie vos filtres de recherche au serveur du Map, jamais votre CV : le serveur n'a besoin de rien sur vous, ni profil ni compte. L'agent peut aussi ajouter une courte note sur l'objectif de la recherche, comme le type de poste, le niveau ou les compétences ; le serveur demande aux agents de ne jamais y écrire quoi que ce soit sur qui vous êtes, et il met cette note de côté sans l'utiliser ni la conserver. Le serveur ne garde aucune trace de vos recherches ni de votre adresse réseau. Pour répondre plus vite, il conserve chaque réponse jusqu'à une heure, sous un hash des filtres de recherche, sans rien sur la personne qui a demandé. Pour faire respecter les limites d'utilisation, il compte les requêtes sous une empreinte créée avec un sel qui change chaque jour et n'est jamais conservé ; les décomptes sont supprimés une fois la journée terminée. Le fournisseur réseau du serveur, Cloudflare, voit votre adresse réseau, comme pour tout site web qu'il dessert.
 
 Ce que votre agent IA fait des résultats, et ce qu'il envoie à son propre fournisseur d'IA, dépend de cet agent et de ce fournisseur. Les détails figurent dans la [politique de confidentialité](/privacy#index-server). Pour vérifier si le serveur est en ligne, ouvrez [mcp.career-ops.org/status](https://mcp.career-ops.org/status).

@@ -3,7 +3,7 @@ title: "在你的 AI 代理中使用 career-ops Map"
 description: "通过 MCP 把你的 AI 代理连接到 career-ops Map，在聊天中搜索职位：只需一个地址，无需账号。已在 Claude Code 和 Codex 中测试。"
 seoTitle: "在 AI 代理中使用 career-ops Map（MCP），无需账号"
 icon: Bot
-translationHash: abc1293008b623f3
+translationHash: bc013065e007b6fa
 localized: true
 translatedFrom: /docs/introduction/guides/use-the-career-ops-map-in-your-ai-agent
 ---
@@ -49,6 +49,6 @@ codex mcp add career-ops-map --url https://mcp.career-ops.org/mcp
 
 ## 发送了什么 [#what-is-sent]
 
-你的代理会把你的搜索条件发送到 Map 的服务器，从不发送你的简历：服务器不需要任何关于你的信息，不需要个人资料，也不需要账号。代理还可能附上一段简短说明，介绍搜索的目标，例如职位类型、级别或技能；服务器要求代理绝不在其中写入任何关于你是谁的内容，并且会把这段说明放在一边，既不使用也不保留。服务器不保留你的搜索记录或你的网络地址。为了更快地回答，它会把每个回答保留最多一小时，以搜索条件的哈希值为索引，不含任何关于提问者的信息。为了执行使用限制，它会以一个指纹为单位统计请求次数，该指纹保存在内存中，并在每天结束时丢弃。服务器的网络服务商 Cloudflare 会看到你的网络地址，就像它对所服务的任何网站一样。
+你的代理会把你的搜索条件发送到 Map 的服务器，从不发送你的简历：服务器不需要任何关于你的信息，不需要个人资料，也不需要账号。代理还可能附上一段简短说明，介绍搜索的目标，例如职位类型、级别或技能；服务器要求代理绝不在其中写入任何关于你是谁的内容，并且会把这段说明放在一边，既不使用也不保留。服务器不保留你的搜索记录或你的网络地址。为了更快地回答，它会把每个回答保留最多一小时，以搜索条件的哈希值为索引，不含任何关于提问者的信息。为了执行使用限制，它会以一个指纹为单位统计请求次数，该指纹由每天更换且从不保存的盐值生成；当天结束后，计数即被删除。服务器的网络服务商 Cloudflare 会看到你的网络地址，就像它对所服务的任何网站一样。
 
 你的 AI 代理如何处理这些结果，以及它向自己的 AI 服务商发送什么，取决于该代理和服务商。详情见[隐私声明](/privacy#index-server)。要查看服务器是否正常运行，请打开 [mcp.career-ops.org/status](https://mcp.career-ops.org/status)。
