@@ -157,7 +157,7 @@ When a posting has versions in those languages, the scan keeps the one in the la
 
 ## Search the career-ops Map (optional)
 
-The [career-ops Map](/map) is a shared search of job postings read from employers' public job boards: millions of postings from tens of thousands of companies. With the Map, your scan looks beyond the companies on your list, and the Map's jobs reach you through the scan script, not through your agent searching the web, so they cost no AI tokens.
+The [career-ops Map](/map) is a shared search of job postings read from employers' public job boards: millions of postings from tens of thousands of companies. With the Map, your scan looks beyond the companies on your list, and the Map's jobs reach you through the scan script, not through your agent searching the web. The scan script itself uses no AI tokens.
 
 The Map is off until you say yes. The first time you scan, career-ops asks:
 
@@ -184,7 +184,7 @@ Sent to the Map: 24 searches by job title, each with the date to search from. Yo
 
 **At most 5 new Map jobs per company.** Copies of the same job are joined. The rest are kept in `data/career-ops-map-held.jsonl`: `node scan.mjs --index-held` lists them and `--index-held-add` adds them to your pipeline. Change the number with `index_per_company` in `portals.yml`.
 
-**Share the boards the Map does not have (optional).** After a scan with the Map, career-ops may ask whether to share the job boards you track that the registry does not have yet, at most once a month. Only after a yes, each board's address is sent to career-ops.org, and nothing else. You can also [add a company](/docs/introduction/guides/add-your-company) yourself.
+**Share the boards the Map does not have (optional).** After a scan with the Map, career-ops may ask whether to share the job boards you track that the registry does not have yet, at most once a month. If you say yes, only each board's address is sent to career-ops.org: not your name, your CV or your search. You can also [add a company](/docs/introduction/guides/add-your-company) yourself.
 
 ## Run a scan
 

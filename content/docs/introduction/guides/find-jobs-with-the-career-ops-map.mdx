@@ -21,7 +21,7 @@ You can save a search on your device and share a link to it. The page shows the 
 
 ## Search from your career-ops scan
 
-In career-ops 2.0, your scan can search the Map too, next to the companies on your own list. The Map's jobs reach you through the scan script, not through your agent searching the web, so they cost no AI tokens.
+In career-ops 2.0, your scan can search the Map too, next to the companies on your own list. The Map's jobs reach you through the scan script, not through your agent searching the web. The scan script itself uses no AI tokens.
 
 The Map is off until you say yes. The first time you scan, career-ops asks:
 
@@ -35,14 +35,14 @@ When the scan is done, run `/career-ops pipeline` to score each new job against 
 
 ## What is sent
 
-- **From your browser:** the search you make on the page, like any website search. The page keeps your saved searches, the country you chose and the date of your last visit in your browser's storage, on your device.
+- **From your browser:** the search you make on the page, like any website search. The page keeps your last search, selected country, saved searches and followed companies in your browser's storage, on your device.
 - **From your career-ops scan, only if you say yes:** your search filters (the words in your title filter and, where you set them, workplace type, job type and country, plus the date to search from). Never your CV, your profile or your applications.
 
-The details, including what the server keeps and for how long, are in [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) and the [privacy notice](/privacy#map).
+The details, including what the server keeps and for how long, are in [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) and the privacy notice: [the Map's page](/privacy#map) and [the scan](/privacy#index-server).
 
 ## Where the jobs come from
 
-The Map is built from an open registry of employers and their job boards, which comes with career-ops in `employers/`. It holds pointers to job boards, not job postings: the postings are read from each employer's own job board.
+The Map is built from an open registry of employers and their job boards, which comes with career-ops in `employers/`. It holds pointers to job boards, not job postings: the postings are read from each employer's job board.
 
 Anyone can add a company: from the box on [the Map's page](/map), or by pull request, as [Add a company to the career-ops Map](/docs/introduction/guides/add-your-company) explains. Each one is reviewed before it goes in.
 
