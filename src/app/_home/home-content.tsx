@@ -4,6 +4,7 @@ import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/cn';
 import { TerminalIcon, Trophy } from 'lucide-react';
 import { Hero, CreateAppAnimation, AgnosticBackground } from './page.client';
+import { MapSection } from './map-section';
 import { instrumentSerif, instrumentSerifRegular } from '@/lib/fonts';
 import { SubscribeForm } from '@/components/subscribe-form';
 import { CopyableCommand } from '@/components/copyable-command';
@@ -143,6 +144,8 @@ export async function HomeContent({ dict }: { dict: HomeDict }) {
           </p>
         </div>
       </div>
+
+      <MapSection locale={dict.locale} />
 
       {/* Press coverage and program membership: one line on wide screens,
           stacked by group below lg. Press (editorial coverage) and the Vercel
