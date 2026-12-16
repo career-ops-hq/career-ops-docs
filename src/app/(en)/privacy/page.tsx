@@ -378,6 +378,12 @@ export default function PrivacyPage() {
             this site&rsquo;s data in your browser deletes them. The Map sets no cookies.
           </p>
           <p className="mt-3">
+            &ldquo;Find my city&rdquo; asks your browser for your location only when you press it,
+            and your browser asks for your permission first. Your coordinates are used in your
+            browser to pick the nearest country and city with jobs, and are never sent to us. The
+            country and city it picks then work like ones you chose yourself.
+          </p>
+          <p className="mt-3">
             To learn what people search for and where the Map has no results, the server counts
             searches, not people, in weekly groups (from Monday, UTC): by profession or technology
             it recognizes, company, country, city and work arrangement, whether the search found
