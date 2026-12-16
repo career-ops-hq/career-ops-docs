@@ -1,0 +1,51 @@
+---
+title: "Use the career-ops Map in your AI agent"
+description: "Connect your AI agent to the career-ops Map over MCP and search job postings in a chat: one address, no account. Tested with Claude Code and Codex."
+seoTitle: "Use the career-ops Map in your AI agent (MCP): job search, no account"
+icon: Bot
+---
+
+Your AI agent can search the career-ops Map directly: the Map has an MCP server at `https://mcp.career-ops.org/mcp`. You add that one address to your agent, with no account and no key, and then ask in plain words, for example "find data engineer jobs in Madrid posted this week". The agent gets back short job cards, each with the link to the original posting. A posting may have closed since it was read, so check the original.
+
+**On this page:** [Add it to Claude Code](#add-it-to-claude-code) · [Add it to Codex](#add-it-to-codex) · [What you can ask](#what-you-can-ask) · [What is sent](#what-is-sent)
+
+<Callout title="You do not need this to use career-ops">
+  In career-ops 2.0, your scan can already search the Map, with your yes: see [Find jobs with the career-ops Map](/docs/introduction/guides/find-jobs-with-the-career-ops-map). The MCP server is for asking an agent directly, in any chat, with or without career-ops installed.
+</Callout>
+
+## Add it to Claude Code
+
+Run this once in a terminal:
+
+```bash title="Terminal"
+claude mcp add --transport http career-ops-map https://mcp.career-ops.org/mcp
+```
+
+Then open Claude Code and ask for jobs. The first time it uses the Map, Claude Code asks for your permission to run the tool.
+
+## Add it to Codex
+
+Run this once in a terminal:
+
+```bash title="Terminal"
+codex mcp add career-ops-map --url https://mcp.career-ops.org/mcp
+```
+
+Then open Codex and ask for jobs.
+
+We have tested the Map with these two agents. Other agents that support remote MCP servers over HTTP may work with the same address; their own documentation explains how to add one.
+
+## What you can ask
+
+The server has two tools:
+
+- **`search_postings`** finds postings by words in the title, employer or location, by country, workplace (remote, hybrid or on site), employment type and date posted, and by the country you would work from, including remote jobs open to it.
+- **`get_postings`** checks postings you saved earlier by their id, to see whether they are still listed at their source.
+
+You do not need to know the tool names: describe what you are looking for, and the agent picks the tool. To score a posting against your CV, use career-ops: run `/career-ops` with the link.
+
+## What is sent
+
+Your agent sends your search filters to the Map's server, never your CV: the server needs nothing about you, no profile and no account. The agent may also add a short note on the goal of the search, such as the kind of role, level or skills; the server asks agents never to write anything about who you are in it, and it never keeps that text: at most, which words from a public list it contained. The server does not store your search or your network address. To enforce usage limits, it counts requests under a fingerprint that is kept in memory and discarded at the end of each day. The server's network provider, Cloudflare, sees your network address, as it does for any website it serves.
+
+What your AI agent does with the results, and what it sends to its own AI provider, depends on that agent and provider. Details in the [privacy notice](/privacy#index-server). To check whether the server is up, open [mcp.career-ops.org/status](https://mcp.career-ops.org/status).
