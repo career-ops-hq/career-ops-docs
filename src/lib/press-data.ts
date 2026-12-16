@@ -144,7 +144,7 @@ export function pressFacts(stats: ProjectStats, hired: number | null): PressFact
     {
       label: 'Job sources',
       value:
-        'The career-ops Map, millions of job postings from tens of thousands of companies’ job boards, plus the user’s own list, which starts with 180+ pre-configured companies.',
+        'The career-ops Map (opt-in in the CLI), millions of job postings from tens of thousands of companies’ job boards, plus the user’s own list, which starts with 180+ pre-configured companies.',
       href: `https://${SITE}/map`,
     },
     {

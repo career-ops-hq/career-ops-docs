@@ -275,7 +275,7 @@ export const homeZh: HomeDict = {
       q: '什么是 career-ops Map？',
       a: (
         <>
-          career-ops Map 是一个免费、共享的职位搜索，职位读取自雇主公开的招聘页面：来自数万家公司的数百万个职位，可以在 <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a> 按职位、公司、国家或城市搜索。每个结果都链接到原始职位。在 CLI 中，只要你同意，你的 scan 也可以搜索它；发送的只有你的搜索条件，从不发送你的简历。
+          career-ops Map 是一个免费、共享的职位搜索，职位读取自雇主公开的招聘页面：来自数万家公司的数百万个职位，可以在 <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a> 按职位、公司、国家或城市搜索。每个结果都链接到原始职位。职位在读取后可能已经关闭，请查看原始职位。在 CLI 中，只要你同意，你的 scan 也可以搜索它；发送的只有你的搜索条件，从不发送你的简历。
         </>
       ),
     },

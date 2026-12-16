@@ -318,7 +318,7 @@ export const homeDe: HomeDict = {
       q: 'Was ist die career-ops Map?',
       a: (
         <>
-          Die career-ops Map ist eine kostenlose, gemeinsame Suche über Stellenanzeigen, die von den öffentlichen Karriereseiten der Arbeitgeber gelesen werden: Millionen Stellenanzeigen von Zehntausenden Unternehmen, durchsuchbar nach Rolle, Unternehmen, Land oder Stadt auf <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a>. Jedes Ergebnis verlinkt auf die Originalanzeige. In der CLI kann dein Scan sie ebenfalls durchsuchen, wenn du zustimmst; gesendet werden nur deine Suchfilter, nie dein Lebenslauf.
+          Die career-ops Map ist eine kostenlose, gemeinsame Suche über Stellenanzeigen, die von den öffentlichen Karriereseiten der Arbeitgeber gelesen werden: Millionen Stellenanzeigen von Zehntausenden Unternehmen, durchsuchbar nach Rolle, Unternehmen, Land oder Stadt auf <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a>. Jedes Ergebnis verlinkt auf die Originalanzeige. Eine Anzeige kann seit dem Einlesen geschlossen worden sein, prüfe daher das Original. In der CLI kann dein Scan sie ebenfalls durchsuchen, wenn du zustimmst; gesendet werden nur deine Suchfilter, nie dein Lebenslauf.
         </>
       ),
     },

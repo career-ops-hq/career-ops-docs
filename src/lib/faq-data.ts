@@ -49,7 +49,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "What is the career-ops Map?",
       answer:
-        "The career-ops Map is a free, shared search of job postings read from employers' public job boards: millions of postings from tens of thousands of companies, searchable by role, company, country or city at career-ops.org/map. Every result links to the original posting. In the CLI, your scan can search it too if you say yes; only your search filters are sent, never your CV.",
+        "The career-ops Map is a free, shared search of job postings read from employers' public job boards: millions of postings from tens of thousands of companies, searchable by role, company, country or city at career-ops.org/map. Every result links to the original posting. A posting may have closed since it was read, so check the original. In the CLI, your scan can search it too if you say yes; only your search filters are sent, never your CV.",
     },
     {
       question: "How do I avoid hitting token or rate limits during a batch run?",
@@ -121,7 +121,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Was ist die career-ops Map?",
       answer:
-        "Die career-ops Map ist eine kostenlose, gemeinsame Suche über Stellenanzeigen, die von den öffentlichen Karriereseiten der Arbeitgeber gelesen werden: Millionen Stellenanzeigen von Zehntausenden Unternehmen, durchsuchbar nach Rolle, Unternehmen, Land oder Stadt auf career-ops.org/map. Jedes Ergebnis verlinkt auf die Originalanzeige. In der CLI kann dein Scan sie ebenfalls durchsuchen, wenn du zustimmst; gesendet werden nur deine Suchfilter, nie dein Lebenslauf.",
+        "Die career-ops Map ist eine kostenlose, gemeinsame Suche über Stellenanzeigen, die von den öffentlichen Karriereseiten der Arbeitgeber gelesen werden: Millionen Stellenanzeigen von Zehntausenden Unternehmen, durchsuchbar nach Rolle, Unternehmen, Land oder Stadt auf career-ops.org/map. Jedes Ergebnis verlinkt auf die Originalanzeige. Eine Anzeige kann seit dem Einlesen geschlossen worden sein, prüfe daher das Original. In der CLI kann dein Scan sie ebenfalls durchsuchen, wenn du zustimmst; gesendet werden nur deine Suchfilter, nie dein Lebenslauf.",
     },
     {
       question: "Wie vermeide ich Token- oder Rate-Limits bei einem Batch-Lauf?",
@@ -193,7 +193,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "¿Qué es el Map de career-ops?",
       answer:
-        "El Map de career-ops es una búsqueda gratuita y compartida de ofertas leídas de las páginas de empleo públicas de las empresas: millones de ofertas de decenas de miles de empresas, que puedes buscar por puesto, empresa, país o ciudad en career-ops.org/map. Cada resultado enlaza a la oferta original. En la CLI, tu scan también puede buscar en él si dices que sí; solo se envían tus filtros de búsqueda, nunca tu CV.",
+        "El Map de career-ops es una búsqueda gratuita y compartida de ofertas leídas de las páginas de empleo públicas de las empresas: millones de ofertas de decenas de miles de empresas, que puedes buscar por puesto, empresa, país o ciudad en career-ops.org/map. Cada resultado enlaza a la oferta original. Una oferta puede haberse cerrado desde que se leyó, así que comprueba la original. En la CLI, tu scan también puede buscar en él si dices que sí; solo se envían tus filtros de búsqueda, nunca tu CV.",
     },
     {
       question: "¿Cómo evito toparme con límites de tokens o rate limits durante una ejecución en batch?",
@@ -265,7 +265,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Qu’est-ce que le Map de career-ops ?",
       answer:
-        "Le Map de career-ops est une recherche gratuite et partagée d’offres lues sur les pages carrières publiques des employeurs : des millions d’offres de dizaines de milliers d’entreprises, à chercher par poste, entreprise, pays ou ville sur career-ops.org/map. Chaque résultat renvoie à l’offre d’origine. Dans la CLI, votre scan peut aussi y chercher si vous dites oui ; seuls vos filtres de recherche sont envoyés, jamais votre CV.",
+        "Le Map de career-ops est une recherche gratuite et partagée d’offres lues sur les pages carrières publiques des employeurs : des millions d’offres de dizaines de milliers d’entreprises, à chercher par poste, entreprise, pays ou ville sur career-ops.org/map. Chaque résultat renvoie à l’offre d’origine. Une offre a pu être fermée depuis sa lecture : vérifiez l’offre d’origine. Dans la CLI, votre scan peut aussi y chercher si vous dites oui ; seuls vos filtres de recherche sont envoyés, jamais votre CV.",
     },
     {
       question: "Comment éviter d'atteindre les limites de tokens ou de débit pendant un run en batch ?",
@@ -337,7 +337,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Che cos’è la Map di career-ops?",
       answer:
-        "La Map di career-ops è una ricerca gratuita e condivisa di annunci letti dalle pagine carriere pubbliche dei datori di lavoro: milioni di annunci di decine di migliaia di aziende, da cercare per ruolo, azienda, paese o città su career-ops.org/map. Ogni risultato rimanda all’annuncio originale. Nella CLI, anche il tuo scan può cercarci se dici di sì; vengono inviati solo i tuoi filtri di ricerca, mai il tuo CV.",
+        "La Map di career-ops è una ricerca gratuita e condivisa di annunci letti dalle pagine carriere pubbliche dei datori di lavoro: milioni di annunci di decine di migliaia di aziende, da cercare per ruolo, azienda, paese o città su career-ops.org/map. Ogni risultato rimanda all’annuncio originale. Un annuncio può essere stato chiuso da quando è stato letto, quindi controlla l’originale. Nella CLI, anche il tuo scan può cercarci se dici di sì; vengono inviati solo i tuoi filtri di ricerca, mai il tuo CV.",
     },
     {
       question: "Che differenza c'è tra scan e scan:full?",
@@ -409,7 +409,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "O que é o Map do career-ops?",
       answer:
-        "O Map do career-ops é uma busca gratuita e compartilhada de vagas lidas das páginas de carreira públicas dos empregadores: milhões de vagas de dezenas de milhares de empresas, para buscar por cargo, empresa, país ou cidade em career-ops.org/map. Cada resultado leva à vaga original. Na CLI, seu scan também pode buscar nele se você disser que sim; só seus filtros de busca são enviados, nunca seu currículo.",
+        "O Map do career-ops é uma busca gratuita e compartilhada de vagas lidas das páginas de carreira públicas dos empregadores: milhões de vagas de dezenas de milhares de empresas, para buscar por cargo, empresa, país ou cidade em career-ops.org/map. Cada resultado leva à vaga original. Uma vaga pode ter sido encerrada desde que foi lida, então confira a original. Na CLI, seu scan também pode buscar nele se você disser que sim; só seus filtros de busca são enviados, nunca seu currículo.",
     },
     {
       question: "Qual é a diferença entre scan e scan:full?",
@@ -481,7 +481,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "career-ops Map nedir?",
       answer:
-        "career-ops Map, işverenlerin herkese açık kariyer sayfalarından okunan iş ilanlarında ücretsiz ve ortak bir aramadır: on binlerce şirketten milyonlarca iş ilanı, career-ops.org/map adresinde role, şirkete, ülkeye veya şehre göre aranabilir. Her sonuç orijinal ilana bağlanır. CLI’da evet dersen taraman da onda arama yapabilir; yalnızca arama filtrelerin gönderilir, CV’n asla gönderilmez.",
+        "career-ops Map, işverenlerin herkese açık kariyer sayfalarından okunan iş ilanlarında ücretsiz ve ortak bir aramadır: on binlerce şirketten milyonlarca iş ilanı, career-ops.org/map adresinde role, şirkete, ülkeye veya şehre göre aranabilir. Her sonuç orijinal ilana bağlanır. Bir ilan okunduktan sonra kapanmış olabilir, bu yüzden orijinalini kontrol et. CLI’da evet dersen taraman da onda arama yapabilir; yalnızca arama filtrelerin gönderilir, CV’n asla gönderilmez.",
     },
     {
       question: "Toplu çalıştırmada token veya hız limitlerine takılmamak için ne yapmalıyım?",
@@ -553,7 +553,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "什么是 career-ops Map？",
       answer:
-        "career-ops Map 是一个免费、共享的职位搜索，职位读取自雇主公开的招聘页面：来自数万家公司的数百万个职位，可以在 career-ops.org/map 按职位、公司、国家或城市搜索。每个结果都链接到原始职位。在 CLI 中，只要你同意，你的 scan 也可以搜索它；发送的只有你的搜索条件，从不发送你的简历。",
+        "career-ops Map 是一个免费、共享的职位搜索，职位读取自雇主公开的招聘页面：来自数万家公司的数百万个职位，可以在 career-ops.org/map 按职位、公司、国家或城市搜索。每个结果都链接到原始职位。职位在读取后可能已经关闭，请查看原始职位。在 CLI 中，只要你同意，你的 scan 也可以搜索它；发送的只有你的搜索条件，从不发送你的简历。",
     },
     {
       question: "scan 和 scan:full 有什么区别？",

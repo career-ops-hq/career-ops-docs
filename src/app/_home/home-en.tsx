@@ -291,7 +291,7 @@ export const homeEn: HomeDict = {
       q: 'What is the career-ops Map?',
       a: (
         <>
-          The career-ops Map is a free, shared search of job postings read from employers&apos; public job boards: millions of postings from tens of thousands of companies, searchable by role, company, country or city at <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a>. Every result links to the original posting. In the CLI, your scan can search it too if you say yes; only your search filters are sent, never your CV.
+          The career-ops Map is a free, shared search of job postings read from employers&apos; public job boards: millions of postings from tens of thousands of companies, searchable by role, company, country or city at <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a>. Every result links to the original posting. A posting may have closed since it was read, so check the original. In the CLI, your scan can search it too if you say yes; only your search filters are sent, never your CV.
         </>
       ),
     },
