@@ -1,0 +1,52 @@
+---
+title: "Stellen finden mit der career-ops Map"
+description: "Die career-ops Map ist eine kostenlose, gemeinsame Suche über Stellenanzeigen, die von den öffentlichen Jobbörsen der Arbeitgeber gelesen werden. Durchsuche sie im Browser oder lass deinen career-ops Scan sie durchsuchen, und sieh, was gesendet wird."
+seoTitle: "Stellen finden mit der career-ops Map: Millionen Stellenanzeigen durchsuchen, kostenlos"
+icon: Globe
+translationHash: b5689b83d824838b
+localized: true
+translatedFrom: /docs/introduction/guides/find-jobs-with-the-career-ops-map
+---
+
+Die career-ops Map ist eine kostenlose, gemeinsame Suche über Stellenanzeigen, die von den öffentlichen Jobbörsen der Arbeitgeber gelesen werden: Millionen Stellenanzeigen von Zehntausenden Unternehmen. Du kannst sie im Browser unter [career-ops.org/map](/map) durchsuchen, ohne Konto, oder deinen career-ops Scan das für dich erledigen lassen. Jedes Ergebnis verlinkt auf die ursprüngliche Stellenanzeige. Eine Anzeige kann geschlossen worden sein, seit sie gelesen wurde, also prüf das Original.
+
+**Auf dieser Seite:** [Im Browser suchen](#im-browser-suchen) · [Aus deinem career-ops Scan suchen](#aus-deinem-career-ops-scan-suchen) · [Was gesendet wird](#was-gesendet-wird) · [Woher die Stellen kommen](#woher-die-stellen-kommen)
+
+## Im Browser suchen [#im-browser-suchen]
+
+Öffne [career-ops.org/map](/map) und gib ein, was du machst: eine Rolle, eine Fähigkeit oder einen Beruf. Dann grenz die Ergebnisse ein:
+
+- **Wo:** Wähl ein Land oder eine Stadt, oder drück **Find my city**. Dein Browser fragt dich zuerst um Erlaubnis, und deine Koordinaten bleiben in deinem Browser.
+- **Wie:** nur Remote, in den letzten 7 Tagen veröffentlicht oder nur nach Jobtitel.
+- **Städte vergleichen:** dieselbe Suche in zwei Märkten, nebeneinander.
+
+Du kannst eine Suche auf deinem Gerät speichern und einen Link dazu teilen. Die Seite zeigt das Datum des Katalogs und wie viele Stellenanzeigen er enthält.
+
+## Aus deinem career-ops Scan suchen [#aus-deinem-career-ops-scan-suchen]
+
+In career-ops 2.0 kann dein Scan auch die Map durchsuchen, zusätzlich zu den Unternehmen auf deiner eigenen Liste. Die Stellen aus der Map erreichen dich über das Scan-Script, nicht über deinen Agenten, der im Web sucht. Das Scan-Script selbst verbraucht keine KI-Tokens.
+
+Die Map bleibt aus, bis du Ja sagst. Beim ersten Scan fragt career-ops:
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+Nach jedem Scan zeigt eine Quittung, was gesendet wurde. Der Scan fügt höchstens 5 neue Stellen aus der Map pro Unternehmen hinzu; der Rest wird aufbewahrt, damit du ihn später hinzufügen kannst. Die [Scan-Anleitung](/de/docs/introduction/guides/scan-job-portals#in-der-career-ops-map-suchen-optional) zeigt, wie du die Map ein- oder ausschaltest und wie du diese Zahl änderst.
+
+Wenn der Scan fertig ist, führ `/career-ops pipeline` aus, um jede neue Stelle gegen deinen Lebenslauf zu bewerten, wie jede andere Stelle in deiner Pipeline.
+
+## Was gesendet wird [#was-gesendet-wird]
+
+- **Aus deinem Browser:** die Suche, die du auf der Seite machst, wie bei jeder Website-Suche. Die Seite speichert deine letzte Suche, das gewählte Land, gespeicherte Suchen und Unternehmen, denen du folgst, im Speicher deines Browsers, auf deinem Gerät.
+- **Aus deinem career-ops Scan, nur wenn du Ja sagst:** deine Suchfilter (die Wörter in deinem Titelfilter und, wo du sie festgelegt hast, Arbeitsort-Modell, Anstellungsart und Land, dazu das Datum, ab dem gesucht wird). Niemals dein Lebenslauf, dein Profil oder deine Bewerbungen.
+
+Die Details, auch was der Server speichert und wie lange, stehen in [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) und in der Datenschutzerklärung: [die Seite der Map](/privacy#map) und [der Scan](/privacy#index-server).
+
+## Woher die Stellen kommen [#woher-die-stellen-kommen]
+
+Die Map basiert auf einem offenen Register von Arbeitgebern und ihren Jobbörsen, das mit career-ops in `employers/` mitkommt. Es enthält Verweise auf Jobbörsen, keine Stellenanzeigen: Die Stellenanzeigen werden von der Jobbörse jedes Arbeitgebers gelesen.
+
+Jeder kann ein Unternehmen hinzufügen: über das Feld auf [der Seite der Map](/map) oder per Pull Request, wie [Add a company to the career-ops Map](/docs/introduction/guides/add-your-company) erklärt. Jedes wird geprüft, bevor es aufgenommen wird.
+
+Um Unternehmen aus dem Register zu deiner eigenen Scan-Liste hinzuzufügen, führ `node employers-pick.mjs --name <company>` aus und häng `--write` an, um sie in deine `portals.yml` einzutragen.

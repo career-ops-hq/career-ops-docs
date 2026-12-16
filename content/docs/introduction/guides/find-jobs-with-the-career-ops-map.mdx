@@ -1,0 +1,49 @@
+---
+title: "Find jobs with the career-ops Map"
+description: "The career-ops Map is a free, shared search of job postings read from employers' public job boards. Search it in your browser or let your career-ops scan search it, and see what is sent."
+seoTitle: "Find jobs with the career-ops Map: millions of postings, free"
+icon: Globe
+---
+
+The career-ops Map is a free, shared search of job postings read from employers' public job boards: millions of postings from tens of thousands of companies. You can search it in your browser at [career-ops.org/map](/map), with no account, or let your career-ops scan search it for you. Every result links to the original posting. A posting may have closed since it was read, so check the original.
+
+**On this page:** [Search in your browser](#search-in-your-browser) · [Search from your career-ops scan](#search-from-your-career-ops-scan) · [What is sent](#what-is-sent) · [Where the jobs come from](#where-the-jobs-come-from)
+
+## Search in your browser
+
+Open [career-ops.org/map](/map) and type what you do: a role, a skill or a profession. Then narrow the results:
+
+- **Where:** pick a country or a city, or press **Find my city**. Your browser asks for your permission first, and your coordinates stay in your browser.
+- **How:** remote only, posted in the last 7 days, or matching the job title only.
+- **Compare cities:** the same search in two markets, side by side.
+
+You can save a search on your device and share a link to it. The page shows the date of the catalog and how many postings it holds.
+
+## Search from your career-ops scan
+
+In career-ops 2.0, your scan can search the Map too, next to the companies on your own list. The Map's jobs reach you through the scan script, not through your agent searching the web. The scan script itself uses no AI tokens.
+
+The Map is off until you say yes. The first time you scan, career-ops asks:
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+After each scan, a receipt says what was sent. The scan adds at most 5 new Map jobs per company; the rest are kept so you can add them later. The [scan guide](/docs/introduction/guides/scan-job-portals#search-the-career-ops-map-optional) shows how to turn the Map on or off and how to change that number.
+
+When the scan is done, run `/career-ops pipeline` to score each new job against your CV, like any other job in your pipeline.
+
+## What is sent
+
+- **From your browser:** the search you make on the page, like any website search. The page keeps your last search, selected country, saved searches and followed companies in your browser's storage, on your device.
+- **From your career-ops scan, only if you say yes:** your search filters (the words in your title filter and, where you set them, workplace type, job type and country, plus the date to search from). Never your CV, your profile or your applications.
+
+The details, including what the server keeps and for how long, are in [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) and the privacy notice: [the Map's page](/privacy#map) and [the scan](/privacy#index-server).
+
+## Where the jobs come from
+
+The Map is built from an open registry of employers and their job boards, which comes with career-ops in `employers/`. It holds pointers to job boards, not job postings: the postings are read from each employer's job board.
+
+Anyone can add a company: from the box on [the Map's page](/map), or by pull request, as [Add a company to the career-ops Map](/docs/introduction/guides/add-your-company) explains. Each one is reviewed before it goes in.
+
+To add companies from the registry to your own scan list, run `node employers-pick.mjs --name <company>`, and add `--write` to put them in your `portals.yml`.

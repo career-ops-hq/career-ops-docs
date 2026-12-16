@@ -1,0 +1,52 @@
+---
+title: "career-ops Map ile iş bul"
+description: "career-ops Map, işverenlerin herkese açık kariyer sayfalarından okunan iş ilanlarında ücretsiz ve ortak bir aramadır. Tarayıcında ara ya da career-ops taramanın senin için aramasına izin ver ve neyin gönderildiğini gör."
+seoTitle: "career-ops Map ile iş bul: milyonlarca iş ilanında ücretsiz arama"
+icon: Globe
+translationHash: b5689b83d824838b
+localized: true
+translatedFrom: /docs/introduction/guides/find-jobs-with-the-career-ops-map
+---
+
+career-ops Map, işverenlerin herkese açık kariyer sayfalarından okunan iş ilanlarında ücretsiz ve ortak bir aramadır: on binlerce şirketten milyonlarca iş ilanı. Tarayıcında [career-ops.org/map](/map) adresinden hesap açmadan arayabilir ya da career-ops taramanın senin için aramasına izin verebilirsin. Her sonuç orijinal ilana bağlanır. Bir ilan okunduktan sonra kapanmış olabilir, bu yüzden orijinalini kontrol et.
+
+**Bu sayfada:** [Tarayıcında ara](#tarayıcında-ara) · [career-ops taramandan ara](#career-ops-taramandan-ara) · [Neler gönderilir](#neler-gönderilir) · [İlanlar nereden gelir](#bu-ilanlar-nereden-gelir)
+
+## Tarayıcında ara [#tarayıcında-ara]
+
+[career-ops.org/map](/map) adresini aç ve ne iş yaptığını yaz: bir rol, bir beceri ya da bir meslek. Sonra sonuçları daralt:
+
+- **Nerede:** bir ülke ya da şehir seç veya **Find my city** düğmesine bas. Tarayıcın önce senden izin ister ve koordinatların tarayıcında kalır.
+- **Nasıl:** yalnızca uzaktan çalışma, son 7 günde yayınlananlar ya da yalnızca iş unvanıyla eşleşenler.
+- **Şehirleri karşılaştır:** aynı arama iki pazarda, yan yana.
+
+Bir aramayı cihazına kaydedebilir ve bağlantısını paylaşabilirsin. Sayfa, kataloğun tarihini ve kaç ilan içerdiğini gösterir.
+
+## career-ops taramandan ara [#career-ops-taramandan-ara]
+
+career-ops 2.0'da taraman, kendi listendeki şirketlerin yanında Map'te de arama yapabilir. Map'in ilanları sana, ajanının web'de araması yoluyla değil, tarama script'i üzerinden gelir. Tarama script'inin kendisi hiç AI token'ı harcamaz.
+
+Sen evet diyene kadar Map kapalıdır. İlk taramanda career-ops şunu sorar:
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+Her taramadan sonra bir makbuz neyin gönderildiğini söyler. Tarama, şirket başına en fazla 5 yeni Map ilanı ekler; geri kalanlar daha sonra ekleyebilmen için saklanır. [Tarama rehberi](/tr/docs/introduction/guides/scan-job-portals#career-ops-mapte-ara-isteğe-bağlı), Map'i nasıl açıp kapatacağını ve bu sayıyı nasıl değiştireceğini gösterir.
+
+Tarama bittiğinde, pipeline'ındaki diğer ilanlar gibi her yeni ilanı CV'ne göre puanlamak için `/career-ops pipeline` çalıştır.
+
+## Neler gönderilir [#neler-gönderilir]
+
+- **Tarayıcından:** sayfada yaptığın arama, herhangi bir web sitesindeki arama gibi. Sayfa son aramanı, seçtiğin ülkeyi, kaydettiğin aramaları ve takip ettiğin şirketleri tarayıcının depolama alanında, yani cihazında tutar.
+- **career-ops taramandan, yalnızca evet dersen:** arama filtrelerin (başlık filtrendeki kelimeler ve ayarladıysan çalışma yeri türü, iş türü ve ülke, ayrıca aramanın başlayacağı tarih). CV'n, profilin ya da başvuruların asla gönderilmez.
+
+Sunucunun neyi ve ne kadar süre tuttuğu dahil ayrıntılar [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) bölümünde ve gizlilik bildiriminde: [Map'in sayfası](/privacy#map) ve [tarama](/privacy#index-server).
+
+## Bu ilanlar nereden gelir [#bu-ilanlar-nereden-gelir]
+
+Map, işverenlerin ve kariyer sayfalarının açık bir kaydından oluşturulur; bu kayıt career-ops ile birlikte `employers/` klasöründe gelir. Kayıtta iş ilanları değil, kariyer sayfalarına işaret eden adresler bulunur: ilanlar her işverenin kendi kariyer sayfasından okunur.
+
+Herkes şirket ekleyebilir: [Map'in sayfasındaki](/map) kutudan ya da pull request ile, [Add a company to the career-ops Map](/docs/introduction/guides/add-your-company) rehberinde anlatıldığı gibi. Her şirket eklenmeden önce incelenir.
+
+Kayıttaki şirketleri kendi tarama listene eklemek için `node employers-pick.mjs --name <company>` çalıştır; onları `portals.yml` dosyana yazmak için `--write` ekle.

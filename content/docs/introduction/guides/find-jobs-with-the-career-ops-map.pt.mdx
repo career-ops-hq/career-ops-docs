@@ -1,0 +1,50 @@
+---
+title: "Encontre vagas com o Map do career-ops"
+description: "O Map do career-ops é uma busca gratuita e compartilhada de vagas lidas dos portais de vagas públicos das empresas. Pesquise no seu navegador ou deixe a sua varredura do career-ops pesquisar nele, e veja o que é enviado."
+seoTitle: "Encontre vagas com o Map do career-ops: pesquise entre milhões de vagas, grátis"
+icon: Globe
+translationHash: b5689b83d824838b
+---
+
+O Map do career-ops é uma busca gratuita e compartilhada de vagas lidas dos portais de vagas públicos das empresas: milhões de vagas de dezenas de milhares de empresas. Você pode pesquisar no seu navegador em [career-ops.org/map](/map), sem conta, ou deixar a sua varredura do career-ops pesquisar por você. Cada resultado leva à vaga original. Uma vaga pode ter sido encerrada desde que foi lida, então confira a original.
+
+**Nesta página:** [Pesquise no seu navegador](#pesquise-no-seu-navegador) · [Pesquise pela sua varredura do career-ops](#pesquise-pela-sua-varredura-do-career-ops) · [O que é enviado](#o-que-e-enviado) · [De onde vêm as vagas](#de-onde-vem-as-vagas)
+
+## Pesquise no seu navegador [#pesquise-no-seu-navegador]
+
+Abra [career-ops.org/map](/map) e digite o que você faz: um cargo, uma habilidade ou uma profissão. Depois refine os resultados:
+
+- **Onde:** escolha um país ou uma cidade, ou clique em **Find my city**. Seu navegador pede a sua permissão primeiro, e as suas coordenadas ficam no seu navegador.
+- **Como:** só remoto, publicadas nos últimos 7 dias ou que correspondam só ao título da vaga.
+- **Comparar cidades:** a mesma busca em dois mercados, lado a lado.
+
+Você pode salvar uma busca no seu dispositivo e compartilhar um link para ela. A página mostra a data do catálogo e quantas vagas ele contém.
+
+## Pesquise pela sua varredura do career-ops [#pesquise-pela-sua-varredura-do-career-ops]
+
+No career-ops 2.0, a sua varredura também pode pesquisar no Map, junto com as empresas da sua própria lista. As vagas do Map chegam até você pelo script de varredura, e não pelo seu agente pesquisando na web. O script de varredura não consome tokens de IA.
+
+O Map fica desativado até você dizer sim. Na primeira varredura, o career-ops pergunta:
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+Depois de cada varredura, um recibo mostra o que foi enviado. A varredura adiciona no máximo 5 vagas novas do Map por empresa; o restante fica guardado para você adicionar depois. O [guia de varredura](/pt/docs/introduction/guides/scan-job-portals#pesquise-no-map-do-career-ops-opcional) mostra como ativar ou desativar o Map e como mudar esse número.
+
+Quando a varredura terminar, execute `/career-ops pipeline` para dar nota a cada vaga nova em relação ao seu CV, como qualquer outra vaga do seu pipeline.
+
+## O que é enviado [#o-que-e-enviado]
+
+- **Do seu navegador:** a busca que você faz na página, como em qualquer busca de um site. A página guarda a sua última busca, o país selecionado, as buscas salvas e as empresas que você segue no armazenamento do seu navegador, no seu dispositivo.
+- **Da sua varredura do career-ops, só se você disser sim:** os seus filtros de busca (as palavras do seu filtro de títulos e, quando você os define, o tipo de local de trabalho, o tipo de contratação e o país, além da data a partir da qual pesquisar). Nunca o seu CV, o seu perfil ou as suas candidaturas.
+
+Os detalhes, inclusive o que o servidor guarda e por quanto tempo, estão em [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) e no aviso de privacidade: [a página do Map](/privacy#map) e [a varredura](/privacy#index-server).
+
+## De onde vêm as vagas [#de-onde-vem-as-vagas]
+
+O Map é construído a partir de um registro aberto de empresas e dos seus portais de vagas, que vem com o career-ops em `employers/`. Ele contém indicações de portais de vagas, não vagas: as vagas são lidas do portal de vagas de cada empresa.
+
+Qualquer pessoa pode adicionar uma empresa: pela caixa na [página do Map](/map) ou por pull request, como explica [Add a company to the career-ops Map](/docs/introduction/guides/add-your-company). Cada uma é revisada antes de entrar.
+
+Para adicionar empresas do registro à sua própria lista de varredura, execute `node employers-pick.mjs --name <company>` e adicione `--write` para colocá-las no seu `portals.yml`.
