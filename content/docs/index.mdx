@@ -123,7 +123,9 @@ From inside the `career-ops` folder, launch the AI coding CLI you installed.
 </Tabs>
 
 <Callout title="Onboarding starts when you need your profile">
-  Before your first job evaluation or another workflow that needs your profile, the career-ops agent checks your setup and runs a short onboarding conversation if needed. You can also ask it to run onboarding directly. It asks for your CV, the kinds of roles you are targeting, your compensation range, and your location preference. You reply in plain language and the agent writes the config files for you. The session takes about two to three minutes. Exploring the workspace, reviewing code, or diagnosing your setup does not start onboarding or create profile files.
+  Before your first job evaluation or another workflow that needs your profile, the career-ops agent checks your setup and runs a short onboarding conversation if needed. You can also ask it to run onboarding directly. It asks for your CV, the kinds of roles you are targeting, your compensation range, and where you can work. You reply in plain language and the agent writes the config files for you.
+
+  Where you can work: since career-ops 2.0, it asks which country (or cities) you can work in and whether you would take remote roles open to people in your region. Your answer becomes a location filter for your scans, saved in `portals.yml`. If you can work anywhere, no filter is written. A posting that only says "Remote", with no country, does not pass a filter by country. The session takes about two to three minutes. Exploring the workspace, reviewing code, or diagnosing your setup does not start onboarding or create profile files.
 
   For developers: the setup check is `node doctor.mjs --json`, which only reads. Onboarding creates the missing personalization files (`modes/_profile.md`, `modes/_custom.md`, `modes/_brief.md` and `voice-dna.md`) from their templates with `node doctor.mjs --json --init-templates`, and never overwrites one you already have.
 </Callout>
@@ -266,7 +268,7 @@ Now that your first evaluation is done, here are a few things you can explore:
     The first few evaluations are rough — the system does not know you well yet. After each evaluation, tell your AI assistant what it got wrong. For example: *"That score is too high — I have no experience with Kubernetes."* It will learn and adjust.
   </Accordion>
   <Accordion title="Something else is broken">
-    Ask your AI assistant directly: *"What is wrong with my setup?"* If it cannot diagnose it, run `npm run doctor` for a full health check.
+    Ask your AI assistant directly: *"What is wrong with my setup?"* If it cannot diagnose it, run `npm run doctor` for a full health check. To check your own data, such as applications you sent that have no archived job posting, run `node doctor.mjs --check-data`: it only reads.
   </Accordion>
 </Accordions>
 
