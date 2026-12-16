@@ -92,6 +92,7 @@ The shared map of who's hiring, built by the people looking: millions of job pos
 
 - https://career-ops.org/map: search the Map in your browser. The page carries the dated figures (job postings, job boards, catalog date).
 - https://career-ops.org/map/companies: directory of company pages on the Map.
+- https://career-ops.org/docs/introduction/guides/find-jobs-with-the-career-ops-map: how to search the Map in the browser and from the career-ops scan, and what is sent.
 - https://career-ops.org/docs/introduction/guides/add-your-company: add a company to the open registry the Map is built from.
 - In the CLI, the first scan asks whether to search the Map too. Only the search filters are sent, never the CV.
 
