@@ -54,9 +54,9 @@ export function baseOptions({ compact = false, locale = 'en' }: Options = {}): B
       // Below 640px Fumadocs hides the main links, so the Map chip would vanish
       // on phones, where most launch traffic lands. Repeat it here, next to
       // the logo, for small screens only (the tagline is hidden there anyway).
-      children: compact ? undefined : (
-        <MapNavLink locale={locale} tight className="ms-auto -me-2 sm:hidden" />
-      ),
+      // The docs layouts (compact) get it too: on phones their header is the
+      // only chrome in view, and the sidebar copy hides behind the menu button.
+      children: <MapNavLink locale={locale} tight className="ms-auto -me-2 sm:hidden" />,
     },
     // Language button + browser-detection suggestion, both in the header.
     // Then the GitHub icon to the FLAGSHIP repo, where Fumadocs' `githubUrl`
