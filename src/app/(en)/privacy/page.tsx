@@ -379,9 +379,9 @@ export default function PrivacyPage() {
           </p>
           <p className="mt-3">
             &ldquo;Find my city&rdquo; asks your browser for your location only when you press it,
-            and your browser asks for your permission first. Your coordinates are used in your
-            browser to pick the nearest country and city with jobs, and are never sent to us. The
-            country and city it picks then work like ones you chose yourself.
+            and your browser asks for your permission first. Your browser uses your coordinates to
+            find your country and the nearest city there with matching jobs. We never receive those
+            coordinates. The country and city it finds then work like ones you chose yourself.
           </p>
           <p className="mt-3">
             To learn what people search for and where the Map has no results, the server counts
