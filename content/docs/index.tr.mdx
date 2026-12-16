@@ -3,7 +3,7 @@ title: Hızlı Başlangıç
 description: "career-ops'u yaklaşık on beş dakikada kullanmaya başla: açık kaynaklı yapay zeka iş arama ajanını kur, yapay zeka CLI'ını aç ve ilk iş ilanını değerlendir. Kod bilmen gerekmez."
 seoTitle: "career-ops kurulumu: hızlı başlangıç ve dakikalar içinde ilk yapay zeka iş taraması"
 icon: Rocket
-translationHash: a1ac86db5bf5c50e
+translationHash: 11bc3de14308df07
 localized: true
 translatedFrom: /docs
 ---
@@ -124,7 +124,9 @@ npx playwright install chromium
 </Tabs>
 
 <Callout title="Onboarding, profiline ihtiyaç duyulduğunda başlar">
-  İlk iş değerlendirmenden veya profilini gerektiren başka bir iş akışından önce career-ops ajanı kurulumunu kontrol eder ve gerekirse kısa bir onboarding görüşmesi yapar. Onboarding'i doğrudan başlatmasını da isteyebilirsin. Senden CV'ni, hedeflediğin rol türlerini, ücret aralığını ve konum tercihini ister. Sen günlük dille yanıt verirsin, ajan da yapılandırma dosyalarını senin için yazar. Görüşme yaklaşık iki üç dakika sürer. Çalışma alanını keşfetmek, kodu incelemek veya kurulumunu teşhis etmek onboarding'i başlatmaz ve profil dosyası oluşturmaz.
+  İlk iş değerlendirmenden veya profilini gerektiren başka bir iş akışından önce career-ops ajanı kurulumunu kontrol eder ve gerekirse kısa bir onboarding görüşmesi yapar. Onboarding'i doğrudan başlatmasını da isteyebilirsin. Senden CV'ni, hedeflediğin rol türlerini, ücret aralığını ve nerede çalışabileceğini ister. Sen günlük dille yanıt verirsin, ajan da yapılandırma dosyalarını senin için yazar.
+
+  Nerede çalışabileceğin: career-ops 2.0'dan beri hangi ülkede (veya hangi şehirlerde) çalışabileceğini ve bölgendeki kişilere açık uzaktan rolleri kabul edip etmeyeceğini sorar. Yanıtın, taramaların için bir konum filtresine dönüşür ve `portals.yml` dosyasına kaydedilir. Her yerde çalışabiliyorsan filtre yazılmaz. Ülke belirtmeden yalnızca "Remote" diyen bir ilan, ülkeye göre bir filtreden geçmez. Görüşme yaklaşık iki üç dakika sürer. Çalışma alanını keşfetmek, kodu incelemek veya kurulumunu teşhis etmek onboarding'i başlatmaz ve profil dosyası oluşturmaz.
 
   Geliştiriciler için: kurulum kontrolü `node doctor.mjs --json` komutudur ve yalnızca okuma yapar. Onboarding, eksik kişiselleştirme dosyalarını (`modes/_profile.md`, `modes/_custom.md`, `modes/_brief.md` ve `voice-dna.md`) `node doctor.mjs --json --init-templates` ile şablonlarından oluşturur ve var olan bir dosyanın üzerine asla yazmaz.
 </Callout>
@@ -267,7 +269,7 @@ G Bloğu'nun hemen ardından gelen **Verdict**, kararı kalın harflerle (Apply,
     İlk birkaç değerlendirme kabataslak olur, çünkü sistem seni henüz iyi tanımıyor. Her değerlendirmeden sonra yapay zeka asistanına neyi yanlış yaptığını söyle. Örneğin: *"Bu puan fazla yüksek, Kubernetes deneyimim yok."* Öğrenir ve kendini ayarlar.
   </Accordion>
   <Accordion title="Başka bir şey bozuk">
-    Yapay zeka asistanına doğrudan sor: *"Kurulumumda sorun ne?"* Teşhis edemezse tam bir sağlık kontrolü için `npm run doctor` komutunu çalıştır.
+    Yapay zeka asistanına doğrudan sor: *"Kurulumumda sorun ne?"* Teşhis edemezse tam bir sağlık kontrolü için `npm run doctor` komutunu çalıştır. Kendi verilerini kontrol etmek için (örneğin gönderdiğin ama arşivlenmiş iş ilanı olmayan başvurular) `node doctor.mjs --check-data` komutunu çalıştır: yalnızca okuma yapar.
   </Accordion>
 </Accordions>
 

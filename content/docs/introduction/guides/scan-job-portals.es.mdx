@@ -3,7 +3,7 @@ title: Escanea portales de empleo
 description: Configura y ejecuta el escáner de portales para encontrar nuevas ofertas de empleo automáticamente.
 seoTitle: "Escanea portales de empleo con career-ops — Greenhouse, Ashby, Lever, cero tokens"
 icon: ScanEye
-translationHash: 5449595fb0cb4ba1
+translationHash: eface7c7e46ad671
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -187,7 +187,7 @@ Sent to the Map: 24 searches by job title, each with the date to search from. Yo
 
 **Como máximo 5 ofertas nuevas del Map por empresa.** Las copias de la misma oferta se unen. El resto se guarda en `data/career-ops-map-held.jsonl`: `node scan.mjs --index-held` las lista y `--index-held-add` las añade a tu pipeline. Cambia el número con `index_per_company` en `portals.yml`.
 
-**Comparte los portales que el Map no tiene (opcional).** Después de un escaneo con el Map, career-ops puede preguntarte si quieres compartir los portales de empleo que sigues y que el registro todavía no tiene, como mucho una vez al mes. Si dices que sí, solo se envía a career-ops.org la dirección de cada portal: ni tu nombre, ni tu CV, ni tu búsqueda. También puedes [añadir una empresa](/docs/introduction/guides/add-your-company) tú mismo.
+**Comparte los portales que el Map no tiene (opcional).** Después de un escaneo con el Map, career-ops puede preguntarte si quieres compartir los portales de empleo que sigues y que el registro todavía no tiene, como mucho una vez al mes. Si dices que sí, primero lee una página de cada portal para comprobar que publica ofertas y después envía a career-ops.org la dirección de cada portal, y nada más: ni tu nombre, ni tu CV, ni tu búsqueda. Como cualquier sitio web, career-ops.org ve tu dirección IP cuando te conectas. Si dices que no, no se envía nada; la pregunta puede volver pasado un mes si sigues portales nuevos. También puedes [añadir una empresa](/docs/introduction/guides/add-your-company) tú mismo.
 
 ## Ejecuta un escaneo
 

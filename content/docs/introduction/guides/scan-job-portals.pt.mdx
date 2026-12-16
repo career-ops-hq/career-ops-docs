@@ -3,7 +3,7 @@ title: Varredura de portais de vagas
 description: Configure e execute o scanner de portais para encontrar novas vagas automaticamente.
 seoTitle: "Varredura de portais de vagas com o career-ops — Greenhouse, Ashby, Lever, zero tokens"
 icon: ScanEye
-translationHash: 5449595fb0cb4ba1
+translationHash: eface7c7e46ad671
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -187,7 +187,7 @@ Sent to the Map: 24 searches by job title, each with the date to search from. Yo
 
 **No máximo 5 vagas novas do Map por empresa.** Cópias da mesma vaga são unificadas. O restante fica guardado em `data/career-ops-map-held.jsonl`: `node scan.mjs --index-held` lista essas vagas e `--index-held-add` as adiciona ao seu pipeline. Mude o número com `index_per_company` no `portals.yml`.
 
-**Compartilhe os portais que o Map não tem (opcional).** Depois de uma varredura com o Map, o career-ops pode perguntar se você quer compartilhar os portais de vagas que você acompanha e que o registro ainda não tem, no máximo uma vez por mês. Se você disser sim, só o endereço de cada portal é enviado ao career-ops.org: nem o seu nome, nem o seu CV, nem a sua busca. Você também pode [adicionar uma empresa](/docs/introduction/guides/add-your-company) por conta própria.
+**Compartilhe os portais que o Map não tem (opcional).** Depois de uma varredura com o Map, o career-ops pode perguntar se você quer compartilhar os portais de vagas que você acompanha e que o registro ainda não tem, no máximo uma vez por mês. Se você disser sim, ele primeiro lê uma página de cada portal para verificar se ele lista vagas e depois envia ao career-ops.org o endereço de cada portal, e nada mais: nem o seu nome, nem o seu CV, nem a sua busca. Como qualquer site, o career-ops.org vê o seu endereço IP quando você se conecta. Se você disser não, nada é enviado; a pergunta pode voltar depois de um mês se você acompanhar portais novos. Você também pode [adicionar uma empresa](/docs/introduction/guides/add-your-company) por conta própria.
 
 ## Execute uma varredura
 

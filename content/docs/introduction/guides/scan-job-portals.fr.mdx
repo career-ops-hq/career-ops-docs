@@ -3,7 +3,7 @@ title: Scanner les portails d'emploi
 description: Configurez et lancez le scanner de portails pour trouver automatiquement de nouvelles offres d'emploi.
 seoTitle: "Scanner les portails d'emploi avec career-ops — Greenhouse, Ashby, Lever, zéro token"
 icon: ScanEye
-translationHash: 5449595fb0cb4ba1
+translationHash: eface7c7e46ad671
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -187,7 +187,7 @@ Sent to the Map: 24 searches by job title, each with the date to search from. Yo
 
 **Au plus 5 nouvelles offres du Map par entreprise.** Les copies d'une même offre sont regroupées. Les autres sont conservées dans `data/career-ops-map-held.jsonl` : `node scan.mjs --index-held` les liste et `--index-held-add` les ajoute à votre pipeline. Modifiez ce nombre avec `index_per_company` dans `portals.yml`.
 
-**Partager les sites carrières que le Map n'a pas (facultatif).** Après un scan avec le Map, career-ops peut vous demander, au plus une fois par mois, si vous souhaitez partager les sites carrières que vous suivez et que le registre n'a pas encore. Si vous dites oui, seule l'adresse de chaque site est envoyée à career-ops.org : ni votre nom, ni votre CV, ni votre recherche. Vous pouvez aussi [ajouter une entreprise](/docs/introduction/guides/add-your-company) vous-même.
+**Partager les sites carrières que le Map n'a pas (facultatif).** Après un scan avec le Map, career-ops peut vous demander, au plus une fois par mois, si vous souhaitez partager les sites carrières que vous suivez et que le registre n'a pas encore. Si vous dites oui, il lit d'abord une page de chaque site pour vérifier qu'il publie des offres, puis envoie à career-ops.org l'adresse de chaque site, et rien d'autre : ni votre nom, ni votre CV, ni votre recherche. Comme n'importe quel site web, career-ops.org voit votre adresse IP quand vous vous connectez. Si vous dites non, rien n'est envoyé ; la question peut revenir au bout d'un mois si vous suivez de nouveaux sites. Vous pouvez aussi [ajouter une entreprise](/docs/introduction/guides/add-your-company) vous-même.
 
 ## Lancer un scan
 

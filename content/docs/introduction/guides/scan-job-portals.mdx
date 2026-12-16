@@ -184,7 +184,7 @@ Sent to the Map: 24 searches by job title, each with the date to search from. Yo
 
 **At most 5 new Map jobs per company.** Copies of the same job are joined. The rest are kept in `data/career-ops-map-held.jsonl`: `node scan.mjs --index-held` lists them and `--index-held-add` adds them to your pipeline. Change the number with `index_per_company` in `portals.yml`.
 
-**Share the boards the Map does not have (optional).** After a scan with the Map, career-ops may ask whether to share the job boards you track that the registry does not have yet, at most once a month. If you say yes, only each board's address is sent to career-ops.org: not your name, your CV or your search. You can also [add a company](/docs/introduction/guides/add-your-company) yourself.
+**Share the boards the Map does not have (optional).** After a scan with the Map, career-ops may ask whether to share the job boards you track that the registry does not have yet, at most once a month. If you say yes, it first reads one page of each board to check it lists jobs, then sends each board's address to career-ops.org, and nothing else: not your name, your CV or your search. Like any website, career-ops.org sees your IP address when you connect. If you say no, nothing is sent; the question can come back after a month if you track new boards. You can also [add a company](/docs/introduction/guides/add-your-company) yourself.
 
 ## Run a scan
 
