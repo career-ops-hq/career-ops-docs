@@ -108,6 +108,14 @@ tracked_companies:
 
 **To find a company's `careers_url`**, go to the company's website, click Careers or Jobs, and copy the URL of the page that lists open roles. That is the URL to use.
 
+**To add companies from the registry**, career-ops comes with a registry of 50,000+ companies in `employers/`. Look a company up by name:
+
+```bash title="Terminal"
+node employers-pick.mjs --name telefonica
+```
+
+It shows the matching job boards. Add `--write` to put them in your `portals.yml`. It uses no network and no AI.
+
 **To disable a company without deleting it**, set `enabled: false`:
 
 ```yaml title="portals.yml"
@@ -146,6 +154,37 @@ preferred_languages: [en]
 ```
 
 When a posting has versions in those languages, the scan keeps the one in the language that comes first in your list; otherwise it keeps the posting's default version. It is an order of preference, not a filter: no posting is dropped, and you still get one row per posting. Regional variants count as one language, so `en-GB` is `en`. To set the language for one company only, add the board's own parameter to its `careers_url`: `?language=xx` on Personio, `?lang=xx` on Recruitee.
+
+## Search the career-ops Map (optional)
+
+The [career-ops Map](/map) is a shared search of job postings read from employers' public job boards: millions of postings from tens of thousands of companies. With the Map, your scan looks beyond the companies on your list, and the Map's jobs reach you through the scan script, not through your agent searching the web, so they cost no AI tokens.
+
+The Map is off until you say yes. The first time you scan, career-ops asks:
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+**What is sent.** Each scan with the Map sends your search filters: the words in your title filter and, where you set them, workplace type, job type and country, plus the date to search from. Never your CV, your profile or your applications. See [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) and the [privacy notice](/privacy#index-server).
+
+**Turn it on or off later:**
+
+```bash title="Terminal"
+node scan.mjs --index-consent yes   # search the Map
+node scan.mjs --index-consent no    # stop searching it
+```
+
+To keep it off for good, set `index: off` in `portals.yml`. To see the exact requests without sending anything, run `node scan.mjs --index-debug`.
+
+**A receipt after each scan.** The scan says what it sent, for example:
+
+```text title="Terminal"
+Sent to the Map: 24 searches by job title, each with the date to search from. Your CV is never sent to the Map.
+```
+
+**At most 5 new Map jobs per company.** Copies of the same job are joined. The rest are kept in `data/career-ops-map-held.jsonl`: `node scan.mjs --index-held` lists them and `--index-held-add` adds them to your pipeline. Change the number with `index_per_company` in `portals.yml`.
+
+**Share the boards the Map does not have (optional).** After a scan with the Map, career-ops may ask whether to share the job boards you track that the registry does not have yet, at most once a month. Only after a yes, each board's address is sent to career-ops.org, and nothing else. You can also [add a company](/docs/introduction/guides/add-your-company) yourself.
 
 ## Run a scan
 
