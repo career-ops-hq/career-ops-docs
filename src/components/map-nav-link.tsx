@@ -17,17 +17,27 @@ const NEW = {
 
 export type MapNavLocale = keyof typeof NEW;
 
-export function MapNavLink({ locale = 'en', className }: { locale?: MapNavLocale; className?: string }) {
+// `tight`: the phone header copy. Below 380px it keeps only "Map" so the
+// logo and the menu button still fit on one row (the chip's "Nouveau" did not).
+export function MapNavLink({
+  locale = 'en',
+  className,
+  tight = false,
+}: {
+  locale?: MapNavLocale;
+  className?: string;
+  tight?: boolean;
+}) {
   return (
     <a
       href="/map"
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground',
+        'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground',
         className,
       )}
     >
       Map
-      <span className="rounded-full bg-brand/15 px-1.5 py-px text-[0.6875rem] font-semibold leading-4 text-brand">
+      <span className={cn('rounded-full bg-brand/15 px-1.5 py-px text-[0.6875rem] font-semibold leading-4 text-brand', tight && 'max-[379px]:hidden')}>
         {NEW[locale]}
       </span>
     </a>

@@ -36,7 +36,7 @@ export function baseOptions({ compact = false, locale = 'en' }: Options = {}): B
       title: (
         <span className="inline-flex items-center gap-2.5">
           <CoMark size={32} />
-          <span className={`${instrumentSerifRegular.className} font-normal text-2xl tracking-tight relative -top-[1px]`}>
+          <span className={`${instrumentSerifRegular.className} font-normal text-2xl tracking-tight relative -top-[1px] whitespace-nowrap`}>
             {appName}
             {!compact && (
               <span className="hidden md:inline text-brand">
@@ -51,6 +51,12 @@ export function baseOptions({ compact = false, locale = 'en' }: Options = {}): B
       url: locale === 'en' ? '/' : `/${locale}`,
       transparentMode: 'top',
       enabled: true,
+      // Below 640px Fumadocs hides the main links, so the Map chip would vanish
+      // on phones, where most launch traffic lands. Repeat it here, next to
+      // the logo, for small screens only (the tagline is hidden there anyway).
+      children: compact ? undefined : (
+        <MapNavLink locale={locale} tight className="ms-auto -me-2 sm:hidden" />
+      ),
     },
     // Language button + browser-detection suggestion, both in the header.
     // Then the GitHub icon to the FLAGSHIP repo, where Fumadocs' `githubUrl`
@@ -61,6 +67,8 @@ export function baseOptions({ compact = false, locale = 'en' }: Options = {}): B
     // "Map" with a "New" chip first (16 Dec 2026, launch of career-ops.org/map).
     links: [
       { type: 'custom', on: 'nav', children: <MapNavLink locale={locale} /> },
+      // Also first in the phone dropdown.
+      { type: 'custom', on: 'menu', children: <MapNavLink locale={locale} className="-ms-2 mb-2" /> },
       { type: 'custom', secondary: true, children: <LanguageBar compact={compact} /> },
       ...(compact
         ? []
