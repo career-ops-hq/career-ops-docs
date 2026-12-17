@@ -376,10 +376,14 @@ export default function PrivacyPage() {
             browser&rsquo;s storage,
             on your device, so the page can show them next time. They are not sent to us. Clearing
             this site&rsquo;s data in your browser deletes them. The Map sets no cookies.
-            To count visits, the page uses this site&rsquo;s Vercel Analytics (section 10): it
-            reports one view of career-ops.org/map, never what you search, your filters or your
-            list, and it is not linked to the Map&rsquo;s search counts. If your browser sends Do
-            Not Track or Global Privacy Control, it reports nothing.
+          </p>
+          <p className="mt-3">
+            When you open the Map or a shared search, the Map can send Vercel Analytics (section 10)
+            one page view for career-ops.org/map. This view excludes your search terms, filters and
+            shortlist. We keep it separate from search counts. Before loading Analytics, the Map
+            checks your privacy settings. It skips the page view if it detects Do Not Track or
+            Global Privacy Control, or if you opt out under &ldquo;Search privacy and this
+            device&rdquo; on the Map.
           </p>
           <p className="mt-3">
             &ldquo;Find my city&rdquo; asks your browser for your location only when you press it,
