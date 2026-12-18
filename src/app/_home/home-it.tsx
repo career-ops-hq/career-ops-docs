@@ -63,9 +63,10 @@ export const homeIt: HomeDict = {
       genera curriculum in PDF ottimizzati per gli ATS e adattati a ogni
       annuncio, scrive le risposte alle domande aperte dei moduli di Greenhouse,
       Ashby e Lever, cerca tra milioni di annunci con la Map di career-ops e
-      segue il funnel in una dashboard da terminale scritta in Go. Tutto resta sul
-      tuo computer: {brand('niente cloud')}, {brand('niente telemetria')},{' '}
-      {brand('niente account')}. Licenza MIT e gratis per sempre; l&rsquo;unica
+      segue il funnel in una dashboard da terminale scritta in Go. Il tuo curriculum
+      resta sul tuo computer. {brand('Niente account')} e{' '}
+      {brand('nessun tracciamento dell’uso nell’app')}. La Map condivisa, solo se
+      dici di sì, riceve i tuoi filtri di ricerca, mai il tuo curriculum. Licenza MIT e gratis per sempre; l&rsquo;unica
       cosa che potresti pagare è il motore AI che scegli, e funzionano anche i modelli
       gratuiti e locali. Creato da Santiago
       Fernández de Valderrama Aparicio dopo una vera ricerca di lavoro nel 2026:
@@ -216,7 +217,7 @@ export const homeIt: HomeDict = {
         <>
           career-ops è gratis per sempre, ha licenza MIT ed è finanziato dalla
           community. Non c&rsquo;è nessun piano a pagamento,
-          account, telemetria né funzionalità premium. Cloni il repository, configuri il
+          account né funzionalità premium. Cloni il repository, configuri il
           tuo profilo e fai girare il sistema in locale con la CLI di
           programmazione AI che usi già. La sostenibilità viene dai contributi
           della community e dalle sponsorizzazioni di aziende tramite il collettivo
@@ -237,12 +238,12 @@ export const homeIt: HomeDict = {
         <>
           career-ops conserva i tuoi dati sul tuo computer, in file semplici che
           sono tuoi: curriculum, profilo, funnel e report sono file locali in
-          Markdown e YAML. career-ops gira interamente sul tuo computer, tramite la
-          tua CLI AI: niente account, niente telemetria, niente viene inviato a un
-          server di career-ops. Gli aggiornamenti del sistema non toccano mai il
-          tuo livello dei dati; questa separazione è il Data Contract. Gli unici dati
-          che lasciano il tuo computer sono quelli che la CLI AI che hai scelto
-          invia al proprio provider.
+          Markdown e YAML. career-ops gira sul tuo computer, tramite la
+          tua CLI AI, senza account e senza tracciamento dell&rsquo;uso nell&rsquo;app.
+          Gli aggiornamenti del sistema non toccano mai il tuo livello dei dati;
+          questa separazione è il Data Contract. Il tuo curriculum va dal tuo
+          computer al provider AI che hai scelto. La Map condivisa, solo se dici di
+          sì, riceve i tuoi filtri di ricerca, mai il tuo curriculum.
         </>
       ),
     },
@@ -288,7 +289,7 @@ export const homeIt: HomeDict = {
           career-ops è open source, ha licenza MIT, gira in locale sul tuo
           computer tramite la CLI di programmazione AI che usi già e pubblica la
           griglia di valutazione completa. Una persona decide ogni candidatura;
-          career-ops non invia mai nulla da solo. Non c&rsquo;è account, telemetria né abbonamento
+          career-ops non invia mai nulla da solo. Non c&rsquo;è account né abbonamento
           di career-ops; l&rsquo;unico costo ricorrente, se c&rsquo;è, è il motore AI che scegli. Per
           confronti onesti, fianco a fianco, con strumenti specifici, vedi{' '}
           <a href="/compare" className="text-fd-foreground hover:underline underline-offset-2">

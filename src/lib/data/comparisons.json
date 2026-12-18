@@ -44,7 +44,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local-first, with no backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local-first: your CV stays on your machine and goes only to the AI provider you chose.",
           "competitor": "Uploaded to Jobscan cloud. Subject to their privacy policy."
         },
         {
@@ -97,7 +97,7 @@
         },
         {
           "q": "What happens to my resume data with career-ops?",
-          "a": "Nothing. Your CV, your evaluation history, your tracked applications — all of it stays on your machine. There is no career-ops cloud, no account, no telemetry. The only network traffic is what your AI CLI of choice generates when you invoke it."
+          "a": "It stays yours. Your CV, your evaluation history and your tracked applications stay on your machine, and there is no career-ops account. Your CV goes from your machine to the AI provider you chose. The shared Map, only if you say yes, gets your search filters, never your CV."
         },
         {
           "q": "Why is career-ops harder to set up than Jobscan?",
@@ -154,7 +154,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local-first, with no backend of ours. Resumes, applications and scoring history are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local-first: your CV stays on your machine. Resumes, applications and scoring history are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
           "competitor": "Stored on Teal servers. Subject to Teal's privacy policy and terms."
         },
         {
@@ -202,7 +202,7 @@
         },
         {
           "q": "What about my data with career-ops?",
-          "a": "Your cv.md, the listings you evaluate, your tracked applications: all of it lives in local files. There is no career-ops account, no telemetry, no cloud sync, and no backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else."
+          "a": "Your cv.md, the listings you evaluate, your tracked applications: all of it lives in local files. There is no career-ops account. Your CV goes from your machine to the AI provider you chose, and nowhere else. The shared Map, only if you say yes, gets your search filters, never your CV."
         },
         {
           "q": "Does career-ops have a Chrome extension like Teal?",
@@ -269,7 +269,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local files, with no backend of ours. Applications, resumes and contacts are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local files: your CV stays on your machine. Applications, resumes and contacts are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
           "competitor": "Stored on Huntr servers. Standard SaaS data-processing terms."
         },
         {
@@ -506,7 +506,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local-first, with no backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local-first: your CV stays on your machine and goes only to the AI provider you chose.",
           "competitor": "Cloud-hosted, plus desktop app that processes live audio. Interview transcripts and resumes on Final Round servers."
         },
         {
