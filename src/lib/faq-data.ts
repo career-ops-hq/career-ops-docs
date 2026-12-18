@@ -29,7 +29,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Where does my data live?",
       answer:
-        "career-ops keeps your data on your machine, in plain files you own — your CV, profile, pipeline and reports are local Markdown/YAML. Nothing runs on career-ops servers. System updates never touch your data layer (cv.md, config/, data/, reports/, output/): that separation is the Data Contract, and every update honors it.",
+        "career-ops keeps your data on your machine, in plain files you own — your CV, profile, pipeline and reports are local Markdown/YAML. The shared Map, only if you say yes, gets your search filters, never your CV. System updates never touch your data layer (cv.md, config/, data/, reports/, output/): that separation is the Data Contract, and every update honors it.",
     },
     {
       question: "How do I give career-ops my CV?",
@@ -101,7 +101,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Wo liegen meine Daten?",
       answer:
-        "career-ops speichert deine Daten auf deinem Rechner, in einfachen Dateien, die dir gehören — dein Lebenslauf, dein Profil, deine Pipeline und deine Reports sind lokale Markdown-/YAML-Dateien. Nichts davon läuft auf Servern von career-ops. System-Updates rühren deine Datenschicht (cv.md, config/, data/, reports/, output/) nie an: Diese Trennung ist der Data Contract, und jedes Update hält sich daran.",
+        "career-ops speichert deine Daten auf deinem Rechner, in einfachen Dateien, die dir gehören — dein Lebenslauf, dein Profil, deine Pipeline und deine Reports sind lokale Markdown-/YAML-Dateien. Die gemeinsame Map bekommt deine Suchfilter nur, wenn du zustimmst, nie deinen Lebenslauf. System-Updates rühren deine Datenschicht (cv.md, config/, data/, reports/, output/) nie an: Diese Trennung ist der Data Contract, und jedes Update hält sich daran.",
     },
     {
       question: "Wie gebe ich career-ops meinen Lebenslauf?",
@@ -173,7 +173,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "¿Dónde se guardan mis datos? ¿career-ops es privado?",
       answer:
-        "career-ops guarda tus datos en tu máquina, en archivos planos que son tuyos — tu CV, tu perfil, tu pipeline y tus informes son Markdown/YAML locales. Nada corre en servidores de career-ops. Las actualizaciones del sistema nunca tocan tu capa de datos (cv.md, config/, data/, reports/, output/): esa separación es el Data Contract, y todas las actualizaciones lo respetan.",
+        "career-ops guarda tus datos en tu máquina, en archivos planos que son tuyos — tu CV, tu perfil, tu pipeline y tus informes son Markdown/YAML locales. El Map compartido, solo si dices que sí, recibe tus filtros de búsqueda, nunca tu CV. Las actualizaciones del sistema nunca tocan tu capa de datos (cv.md, config/, data/, reports/, output/): esa separación es el Data Contract, y todas las actualizaciones lo respetan.",
     },
     {
       question: "¿Cómo le doy mi CV a career-ops?",
@@ -245,7 +245,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Mes données restent-elles sur mon ordinateur ? career-ops est-il privé ?",
       answer:
-        "career-ops conserve vos données sur votre machine, dans des fichiers en clair qui vous appartiennent — votre CV, votre profil, votre pipeline et vos rapports sont des fichiers Markdown/YAML locaux. Rien ne s'exécute sur des serveurs career-ops. Les mises à jour du système ne touchent jamais votre couche de données (cv.md, config/, data/, reports/, output/) : cette séparation est le Data Contract, et chaque mise à jour la respecte.",
+        "career-ops conserve vos données sur votre machine, dans des fichiers en clair qui vous appartiennent — votre CV, votre profil, votre pipeline et vos rapports sont des fichiers Markdown/YAML locaux. Le Map partagé, seulement si vous dites oui, reçoit vos filtres de recherche, jamais votre CV. Les mises à jour du système ne touchent jamais votre couche de données (cv.md, config/, data/, reports/, output/) : cette séparation est le Data Contract, et chaque mise à jour la respecte.",
     },
     {
       question: "Comment importer mon CV dans career-ops ?",
@@ -322,7 +322,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Dove vengono salvati i miei dati?",
       answer:
-        "career-ops conserva i tuoi dati sulla tua macchina, in semplici file che ti appartengono: il tuo curriculum, il profilo, la pipeline e i report sono file Markdown/YAML locali. Niente gira sui server di career-ops. Gli aggiornamenti di sistema non toccano mai il tuo livello dati (cv.md, config/, data/, reports/, output/): questa separazione è il Data Contract, e ogni aggiornamento lo rispetta.",
+        "career-ops conserva i tuoi dati sulla tua macchina, in semplici file che ti appartengono: il tuo curriculum, il profilo, la pipeline e i report sono file Markdown/YAML locali. La Map condivisa, solo se dici di sì, riceve i tuoi filtri di ricerca, mai il tuo curriculum. Gli aggiornamenti di sistema non toccano mai il tuo livello dati (cv.md, config/, data/, reports/, output/): questa separazione è il Data Contract, e ogni aggiornamento lo rispetta.",
     },
     {
       question: "Come carico il mio curriculum in career-ops?",
@@ -394,7 +394,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Onde ficam os meus dados?",
       answer:
-        "O career-ops mantém os seus dados na sua máquina, em arquivos de texto simples que pertencem a você — seu currículo, seu perfil, seu pipeline e seus relatórios são arquivos Markdown/YAML locais. Nada roda em servidores do career-ops. As atualizações do sistema nunca tocam na sua camada de dados (cv.md, config/, data/, reports/, output/): essa separação é o Data Contract, e toda atualização o respeita.",
+        "O career-ops mantém os seus dados na sua máquina, em arquivos de texto simples que pertencem a você — seu currículo, seu perfil, seu pipeline e seus relatórios são arquivos Markdown/YAML locais. O Map compartilhado, só se você disser sim, recebe seus filtros de busca, nunca o seu currículo. As atualizações do sistema nunca tocam na sua camada de dados (cv.md, config/, data/, reports/, output/): essa separação é o Data Contract, e toda atualização o respeita.",
     },
     {
       question: "Como envio meu currículo para o career-ops?",
@@ -461,7 +461,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Verilerim nerede saklanıyor?",
       answer:
-        "career-ops verilerini kendi bilgisayarında, sana ait düz dosyalarda tutar: CV'n, profilin, pipeline'ın ve raporların yerel Markdown/YAML dosyalarıdır. career-ops sunucularında hiçbir şey çalışmaz. Sistem güncellemeleri veri katmanına (cv.md, config/, data/, reports/, output/) asla dokunmaz: bu ayrım Data Contract (veri sözleşmesi) olarak adlandırılır ve her güncelleme ona uyar.",
+        "career-ops verilerini kendi bilgisayarında, sana ait düz dosyalarda tutar: CV'n, profilin, pipeline'ın ve raporların yerel Markdown/YAML dosyalarıdır. Paylaşılan Map, yalnızca sen onay verirsen arama filtrelerini alır, CV'ni asla almaz. Sistem güncellemeleri veri katmanına (cv.md, config/, data/, reports/, output/) asla dokunmaz: bu ayrım Data Contract (veri sözleşmesi) olarak adlandırılır ve her güncelleme ona uyar.",
     },
     {
       question: "career-ops'a CV'mi nasıl veririm?",
@@ -538,7 +538,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "我的数据保存在哪里？",
       answer:
-        "career-ops 把你的数据保存在你自己的电脑上，所有数据都是归你所有的纯文本文件。你的简历、个人资料、pipeline 和报告都是 Markdown/YAML 文件，默认保存在本地。没有任何东西运行在 career-ops 的服务器上。系统更新从不触碰你的数据层（cv.md、config/、data/、reports/、output/）：这种分离就是数据契约（Data Contract），每一次更新都会遵守它。",
+        "career-ops 把你的数据保存在你自己的电脑上，所有数据都是归你所有的纯文本文件。你的简历、个人资料、pipeline 和报告都是 Markdown/YAML 文件，默认保存在本地。共享的 Map 只有在你同意时才会收到你的搜索筛选条件，绝不会收到你的简历。系统更新从不触碰你的数据层（cv.md、config/、data/、reports/、output/）：这种分离就是数据契约（Data Contract），每一次更新都会遵守它。",
     },
     {
       question: "怎么把简历导入 career-ops？",

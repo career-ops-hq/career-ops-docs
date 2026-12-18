@@ -64,9 +64,10 @@ export const homePt: HomeDict = {
       currículos em PDF otimizados para ATS e adaptados a cada vaga, redige
       respostas para as perguntas abertas dos formulários do Greenhouse, do
       Ashby e do Lever, busca em milhões de vagas com o Map do career-ops e
-      acompanha o funil em um painel no terminal escrito em Go. Tudo fica no seu
-      computador: {brand('sem nuvem')}, {brand('sem telemetria')},{' '}
-      {brand('sem conta')}. Licença MIT e gratuito para sempre; a única coisa que você talvez pague é o
+      acompanha o funil em um painel no terminal escrito em Go. Seu currículo fica no
+      seu computador. {brand('Sem conta')} e{' '}
+      {brand('sem rastreamento de uso no app')}. O Map compartilhado, só se você
+      disser sim, recebe seus filtros de busca, nunca o seu currículo. Licença MIT e gratuito para sempre; a única coisa que você talvez pague é o
       motor de IA que escolher, e modelos gratuitos e locais também funcionam. Criado por Santiago Fernández
       de Valderrama Aparicio depois de uma busca de emprego real em 2026: 740
       vagas, 68 candidaturas, 12 entrevistas e uma proposta.
@@ -215,7 +216,7 @@ export const homePt: HomeDict = {
       a: (
         <>
           O career-ops é gratuito para sempre, tem licença MIT e é financiado pela
-          comunidade. Não há plano pago, conta, telemetria nem
+          comunidade. Não há plano pago, conta nem
           recursos premium. Você clona o repositório, configura o seu perfil e
           roda o sistema localmente com a CLI de programação com IA que já usa. A
           sustentabilidade vem de contribuições da comunidade e de patrocínio de
@@ -237,12 +238,12 @@ export const homePt: HomeDict = {
         <>
           O career-ops guarda os seus dados no seu próprio computador, em arquivos
           simples que são seus: currículo, perfil, funil e relatórios são
-          arquivos locais em Markdown e YAML. O career-ops roda inteiramente no
-          seu computador, pela sua CLI de IA: sem conta, sem telemetria, nada é
-          enviado a um servidor do career-ops. As atualizações do sistema nunca
-          tocam na sua camada de dados; essa separação é o Data Contract. Os
-          únicos dados que saem do seu computador são os que a CLI de IA que você
-          escolheu envia ao próprio provedor.
+          arquivos locais em Markdown e YAML. O career-ops roda no seu
+          computador, pela sua CLI de IA, sem conta e sem rastreamento de uso no
+          app. As atualizações do sistema nunca tocam na sua camada de dados; essa
+          separação é o Data Contract. Seu currículo vai do seu computador para o
+          provedor de IA que você escolheu. O Map compartilhado, só se você disser
+          sim, recebe seus filtros de busca, nunca o seu currículo.
         </>
       ),
     },
@@ -288,7 +289,7 @@ export const homePt: HomeDict = {
           O career-ops é de código aberto, tem licença MIT, roda localmente no
           seu computador pela CLI de programação com IA que você já usa e publica
           a rubrica de avaliação completa. Uma pessoa decide cada candidatura;
-          ele nunca envia nada sozinho. Não há conta, telemetria nem assinatura do
+          ele nunca envia nada sozinho. Não há conta nem assinatura do
           próprio career-ops; o único custo recorrente, se houver, é o motor de IA que
           você escolher. Para comparações honestas, lado a lado, com ferramentas
           específicas, veja{' '}

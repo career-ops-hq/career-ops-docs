@@ -97,7 +97,7 @@
         },
         {
           "q": "What happens to my resume data with career-ops?",
-          "a": "Nothing. Your CV, your evaluation history, your tracked applications — all of it stays on your machine. There is no career-ops cloud, no account, no telemetry. The only network traffic is what your AI CLI of choice generates when you invoke it."
+          "a": "Nothing. Your CV, your evaluation history, your tracked applications — all of it stays on your machine. There is no career-ops account. Your CV goes from your machine to the AI provider you chose. The shared Map, only if you say yes, gets your search filters, never your CV."
         },
         {
           "q": "Why is career-ops harder to set up than Jobscan?",
@@ -202,7 +202,7 @@
         },
         {
           "q": "What about my data with career-ops?",
-          "a": "Your cv.md, the listings you evaluate, your tracked applications: all of it lives in local files. There is no career-ops account, no telemetry, no cloud sync, and no backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else."
+          "a": "Your cv.md, the listings you evaluate, your tracked applications: all of it lives in local files. There is no career-ops account. Your CV goes from your machine to the AI provider you chose, and nowhere else. The shared Map, only if you say yes, gets your search filters, never your CV."
         },
         {
           "q": "Does career-ops have a Chrome extension like Teal?",
