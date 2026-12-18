@@ -77,6 +77,9 @@ export const homeFr: HomeDict = {
     </>
   ),
   tryItOut: 'Essayez',
+  waitlistPrompt: 'Vous préférez éviter le terminal\u00a0?',
+  waitlistLabel: 'Inscrivez-vous à la liste d’attente pour une version web →',
+  waitlistHref: '/fr/waitlist?ref=home-fr',
   runsCommand: (
     <>
       Il lui faut un CLI d’IA comme moteur — vous n’en avez pas encore configuré ?{' '}

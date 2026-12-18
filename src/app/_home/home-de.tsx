@@ -75,6 +75,9 @@ export const homeDe: HomeDict = {
     </>
   ),
   tryItOut: 'Probier es aus',
+  waitlistPrompt: 'Lieber ohne Terminal arbeiten?',
+  waitlistLabel: 'Trag dich in die Warteliste für eine Webversion ein →',
+  waitlistHref: '/de/waitlist?ref=home-de',
   runsCommand: (
     <>
       Braucht eine KI-Coding-CLI als Motor. Noch keine KI eingerichtet?{' '}

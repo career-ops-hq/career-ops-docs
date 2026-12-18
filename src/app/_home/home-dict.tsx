@@ -70,6 +70,12 @@ export type HomeDict = {
   statsComment: string; // after "// {N} " — "stars · Open source · MIT"
   commandCenter: ReactNode;
   tryItOut: string;
+  // One line under the install command, for visitors who don't use a terminal.
+  // The web version it names is the hosted one, not out yet; the href carries
+  // ref=home-<locale> so its signups count apart from the READMEs'.
+  waitlistPrompt: string;
+  waitlistLabel: string;
+  waitlistHref: string;
   runsCommand: ReactNode; // "Needs an AI coding CLI… Get one free."
   mechanism: string;
   analogy: ReactNode;

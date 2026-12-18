@@ -69,6 +69,9 @@ export const homeEn: HomeDict = {
     </>
   ),
   tryItOut: 'Try it out',
+  waitlistPrompt: 'Prefer not to use a terminal?',
+  waitlistLabel: 'Join the waitlist for a web version →',
+  waitlistHref: '/waitlist?ref=home-en',
   runsCommand: (
     <>
       Needs an AI coding CLI as its engine — no AI set up yet?{' '}
