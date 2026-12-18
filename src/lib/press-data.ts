@@ -79,7 +79,7 @@ export const WRITING_RULES: { label: string; value: string }[] = [
   {
     label: 'Where your CV goes',
     value:
-      'No backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else.',
+      'No backend that sees your CV: it goes from your machine to the AI provider you chose, and nowhere else.',
   },
   {
     label: 'Press mentions',

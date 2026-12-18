@@ -44,7 +44,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local-first, with no backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local-first: your CV stays on your machine and goes only to the AI provider you chose.",
           "competitor": "Uploaded to Jobscan cloud. Subject to their privacy policy."
         },
         {
@@ -97,7 +97,7 @@
         },
         {
           "q": "What happens to my resume data with career-ops?",
-          "a": "Nothing. Your CV, your evaluation history, your tracked applications — all of it stays on your machine. There is no career-ops account. Your CV goes from your machine to the AI provider you chose. The shared Map, only if you say yes, gets your search filters, never your CV."
+          "a": "It stays yours. Your CV, your evaluation history and your tracked applications stay on your machine, and there is no career-ops account. Your CV goes from your machine to the AI provider you chose. The shared Map, only if you say yes, gets your search filters, never your CV."
         },
         {
           "q": "Why is career-ops harder to set up than Jobscan?",
@@ -154,7 +154,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local-first, with no backend of ours. Resumes, applications and scoring history are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local-first: your CV stays on your machine. Resumes, applications and scoring history are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
           "competitor": "Stored on Teal servers. Subject to Teal's privacy policy and terms."
         },
         {
@@ -269,7 +269,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local files, with no backend of ours. Applications, resumes and contacts are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local files: your CV stays on your machine. Applications, resumes and contacts are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
           "competitor": "Stored on Huntr servers. Standard SaaS data-processing terms."
         },
         {
@@ -506,7 +506,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local-first, with no backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local-first: your CV stays on your machine and goes only to the AI provider you chose.",
           "competitor": "Cloud-hosted, plus desktop app that processes live audio. Interview transcripts and resumes on Final Round servers."
         },
         {
