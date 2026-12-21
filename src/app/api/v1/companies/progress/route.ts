@@ -1,5 +1,6 @@
 // Read-only receipt lookup. Never put the ticket in a query string, log,
 // cache, cookie or analytics event. Each browser only knows its own ticket.
+import { createHash } from 'node:crypto';
 import { intakeBridge } from '@/lib/board-intake/bridge.mjs';
 
 export const runtime = 'nodejs';
@@ -20,6 +21,20 @@ function allowed(req: Request) {
     return true;
   }
   return ++bucket.count <= 90;
+}
+
+// Reject duplicate polls from concurrent tabs and rapid refreshes. Only store
+// a digest and its time. Never reuse results or cache a response with a ticket.
+const lastPoll = new Map<string, number>();
+function admitTicket(ticket: string) {
+  const key = createHash('sha256').update(ticket).digest('hex');
+  const now = Date.now();
+  const prior = lastPoll.get(key);
+  if (prior !== undefined && now - prior < 800) return false;
+  lastPoll.delete(key);
+  if (lastPoll.size >= 4096) lastPoll.delete(lastPoll.keys().next().value!);
+  lastPoll.set(key, now);
+  return true;
 }
 
 async function ticketOf(req: Request): Promise<string | null> {
@@ -52,6 +67,7 @@ export async function POST(req: Request) {
   if (!allowed(req)) return unavailable(429);
   const ticket = await ticketOf(req);
   if (!ticket) return unavailable(400);
+  if (!admitTicket(ticket)) return unavailable(429);
   try {
     const progress = await bridge.progress(ticket);
     return progress ? Response.json({ progress }, { headers: { 'Cache-Control': 'private, no-store' } })

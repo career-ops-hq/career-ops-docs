@@ -5,12 +5,13 @@ import { intakeBridge } from '../src/lib/board-intake/bridge.mjs';
 
 const origin = 'https://career-ops-map-bridge-v1.fixture.workers.dev';
 const settings = { VERCEL_ENV: 'production', COMPANY_INTAKE: 'on', COMPANY_INTAKE_BRIDGE_URL: origin,
-  COMPANY_INTAKE_BRIDGE_GATE: 'a'.repeat(64) };
+  COMPANY_INTAKE_BRIDGE_GATE: 'a'.repeat(64), COMPANY_INTAKE_RECEIPT_KEY: 'c'.repeat(64) };
 const hash = v => createHash('sha256').update(v).digest('hex');
 const lead = 'https://jobs.example.org/careers';
 
 test('previews, paused intake and untrusted endpoints have no bridge', () => {
   for (const change of [{ VERCEL_ENV: 'preview' }, { COMPANY_INTAKE: 'off' },
+    { COMPANY_INTAKE_RECEIPT_KEY: '' }, { COMPANY_INTAKE_RECEIPT_KEY: settings.COMPANY_INTAKE_BRIDGE_GATE },
     { COMPANY_INTAKE_BRIDGE_GATE: '' }, { COMPANY_INTAKE_BRIDGE_URL: origin + '/foo' },
     { COMPANY_INTAKE_BRIDGE_URL: 'https://example.org' }]) {
     assert.equal(intakeBridge({ ...settings, ...change }), null);
@@ -63,8 +64,15 @@ test('200 distinct CLI entries use four bounded requests, one failed chunk does 
 test('a failed notification cannot turn a stored link into a failed submission', async () => {
   const reader = intakeBridge(settings, async () => { throw Error('offline'); });
   assert.equal(await reader.receipt(lead), null);
-  const missing = intakeBridge(settings, async () => new Response('', { status: 404 }));
-  assert.equal(await missing.progress('b'.repeat(32)), null);
+  const issuer = intakeBridge(settings, async () => Response.json({ ok: true, progress: { state: 'queued' } }));
+  const issued = await issuer.receipt(lead);
+  let lookups = 0;
+  const missing = intakeBridge({ ...settings, COMPANY_INTAKE_BRIDGE_GATE: 'b'.repeat(64) }, async () => {
+    lookups++;
+    return new Response('', { status: 404 });
+  });
+  assert.equal(await missing.progress(issued.ticket), null);
+  assert.equal(lookups, 1);
 });
 
 test('the delivery must be served by the current origin and only public fields can leave', async () => {

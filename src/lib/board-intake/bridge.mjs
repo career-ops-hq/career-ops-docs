@@ -11,16 +11,19 @@ const liveVersion = 'https://career-ops-map.vercel.app/map-version.json';
 export function intakeBridge(env = process.env, request = fetch) {
   const origin = env.COMPANY_INTAKE_BRIDGE_URL;
   const gate = env.COMPANY_INTAKE_BRIDGE_GATE;
+  const receiptKey = env.COMPANY_INTAKE_RECEIPT_KEY;
   // No preview or local link may wake up the production reader.
   if (env.VERCEL_ENV !== 'production' || env.COMPANY_INTAKE !== 'on' ||
       !/^https:\/\/career-ops-map-bridge-v1\.[a-z0-9-]+\.workers\.dev$/.test(origin || '') ||
-      !/^[a-f0-9]{64}$/.test(gate || '')) return null;
+      !/^[a-f0-9]{64}$/.test(gate || '') ||
+      !/^[a-f0-9]{64}$/.test(receiptKey || '') || receiptKey === gate) return null;
 
   // Reject invented handles here before a poll can consume Worker or D1
   // capacity. The 32-character receipt fits the original browser contract.
   // Its two fixed-size fields are a random nonce and an authentication tag.
   // The Worker still decides whether the receipt exists and has expired.
-  const ticketKey = createHmac('sha256', gate).update('map/company-receipts/v1').digest();
+  // Keep receipt validity independent of Worker bearer rotations.
+  const ticketKey = createHmac('sha256', receiptKey).update('map/company-receipts/v1').digest();
   const tag = nonce => createHmac('sha256', ticketKey).update(nonce).digest().subarray(0, 12);
   function issued(ticket) {
     if (typeof ticket !== 'string' || !/^[\w-]{32}$/.test(ticket)) return false;
