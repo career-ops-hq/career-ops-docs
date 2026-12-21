@@ -1,7 +1,7 @@
 // The inbox owns the URL. The Worker receives only a digest of a stored
 // URL and a digest of a new, unlinkable receipt. Never send request headers,
 // addresses, browser identity or the caller's raw JSON to the Worker.
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 const stages = new Set(['queued', 'finding', 'checking', 'branding', 'mapping', 'indexing',
@@ -15,6 +15,18 @@ export function intakeBridge(env = process.env, request = fetch) {
   if (env.VERCEL_ENV !== 'production' || env.COMPANY_INTAKE !== 'on' ||
       !/^https:\/\/career-ops-map-bridge-v1\.[a-z0-9-]+\.workers\.dev$/.test(origin || '') ||
       !/^[a-f0-9]{64}$/.test(gate || '')) return null;
+
+  // Reject invented handles here before a poll can consume Worker or D1
+  // capacity. The 32-character receipt fits the original browser contract.
+  // Its two fixed-size fields are a random nonce and an authentication tag.
+  // The Worker still decides whether the receipt exists and has expired.
+  const ticketKey = createHmac('sha256', gate).update('map/company-receipts/v1').digest();
+  const tag = nonce => createHmac('sha256', ticketKey).update(nonce).digest().subarray(0, 12);
+  function issued(ticket) {
+    if (typeof ticket !== 'string' || !/^[\w-]{32}$/.test(ticket)) return false;
+    const bytes = Buffer.from(ticket, 'base64url');
+    return bytes.length === 24 && timingSafeEqual(bytes.subarray(12), tag(bytes.subarray(0, 12)));
+  }
 
   async function send(operation, data, signal) {
     const response = await request(origin + '/v1/' + operation, {
@@ -59,7 +71,8 @@ export function intakeBridge(env = process.env, request = fetch) {
   }
 
   async function notify(url, signal) {
-    const ticket = randomBytes(24).toString('base64url');
+    const nonce = randomBytes(12);
+    const ticket = Buffer.concat([nonce, tag(nonce)]).toString('base64url');
     const result = await send('receive', { ref: digest(url), digest: digest(ticket), channel: 'web' }, signal);
     if (!result?.ok) return null;
     // Leave unsupported careers pages as candidates. A second check in the
@@ -88,7 +101,7 @@ export function intakeBridge(env = process.env, request = fetch) {
       }
     },
     async progress(ticket) {
-      if (typeof ticket !== 'string' || !/^[\w-]{32}$/.test(ticket)) return null;
+      if (!issued(ticket)) return null;
       const signal = AbortSignal.timeout(3500);
       return project(ticket, await send('progress', { digest: digest(ticket) }, signal), signal);
     },

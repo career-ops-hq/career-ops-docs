@@ -31,6 +31,10 @@ test('a web submission signals the same durable lead with independent receipts',
   assert.deepEqual(await reader.progress(a.ticket), { state: 'mapping', ticket: a.ticket });
   assert.deepEqual(calls[2].data, { digest: hash(a.ticket) });
   assert.equal(await reader.progress('invalid'), null);
+  const tampered = (a.ticket.startsWith('A') ? 'B' : 'A') + a.ticket.slice(1);
+  assert.equal(await reader.progress(tampered), null);
+  assert.equal(await reader.progress('x'.repeat(32)), null);
+  assert.equal(calls.length, 3);
   assert.equal(calls.length, 3);
   for (const { url, opts } of calls) {
     assert.ok(url === origin + '/v1/receive' || url === origin + '/v1/progress');
@@ -64,7 +68,8 @@ test('a failed notification cannot turn a stored link into a failed submission',
 });
 
 test('the delivery must be served by the current origin and only public fields can leave', async () => {
-  const ticket = 'x'.repeat(32);
+  const issuer = intakeBridge(settings, async () => Response.json({ ok: true, progress: { state: 'queued' } }));
+  const { ticket } = await issuer.receipt(lead);
   const proof = { state: 'ready', name: 'Example Group', matches: 8, countries: 1, org: 'a'.repeat(20),
     version: 'a-r123', profile: { index: '/map-assets/' + 'b'.repeat(24) + '-companies.json',
       path: '/map/company/example-group' } };
