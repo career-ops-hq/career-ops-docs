@@ -268,19 +268,20 @@ const config = {
           },
         ],
       })),
-      // Let Vercel cache the Map's reusable answers on this domain, under the
-      // container's own Cache-Control (an external rewrite is not cached
-      // otherwise). Free searches, filters and the country stay uncached.
+      // Only the Map origin caches HTML and the current edition. Explicitly
+      // opt out here because this project caches external rewrites by default.
+      // A second cache can extend the life of a document with expired job IDs.
+      ...['/map', '/map/companies', '/map/company/:slug', '/map-version.json'].map((source) => ({
+        source,
+        headers: [{ key: 'x-vercel-enable-rewrite-caching', value: '0' }],
+      })),
+      // Keep reusable files cached at both edges. Searches stay uncached.
       // Audio is left out: the rewrite cache stored a 206 range answer and
       // served those 64 bytes as the whole file, so the music never played.
       ...[
-        '/map',
-        '/map/companies',
-        '/map/company/:slug',
         '/map/:role/:area/:image(preview\\.png|story\\.png)',
         '/map-assets/:file((?!.*\\.(?:webm|m4a)$).*)',
         '/map-icons/:file',
-        '/map-version.json',
         '/map-sitemap.xml',
       ].map((source) => ({
         source,
