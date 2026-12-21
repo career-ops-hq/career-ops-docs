@@ -60,8 +60,9 @@ export const homeDe: HomeDict = {
       ganzheitlichen Gesamtnote von 1 bis 5, erstellt ATS-optimierte
       PDF-Lebensläufe für jede Stelle, entwirft Antworten auf die offenen Fragen
       in Formularen von Greenhouse, Ashby und Lever, durchsucht Millionen Stellenanzeigen über die career-ops Map und verfolgt deine Pipeline in einem
-      Terminal-Dashboard, geschrieben in Go. Alles bleibt auf deinem Rechner:{' '}
-      {brand('keine Cloud')}, {brand('keine Telemetrie')}, {brand('kein Konto')}.
+      Terminal-Dashboard, geschrieben in Go. Dein Lebenslauf bleibt auf deinem Rechner.{' '}
+      {brand('Kein Konto')} und {brand('kein Nutzungstracking in der App')}. Die
+      gemeinsame Map bekommt deine Suchfilter nur, wenn du zustimmst, nie deinen Lebenslauf.
       MIT-lizenziert und für immer kostenlos; bezahlen musst du höchstens die
       KI-Engine, die du wählst, und kostenlose und lokale Modelle funktionieren auch. Entwickelt von Santiago Fernández de Valderrama
       Aparicio nach einer echten Jobsuche im Jahr 2026: 740 Stellenanzeigen, 68
@@ -216,7 +217,7 @@ export const homeDe: HomeDict = {
         <>
           career-ops ist dauerhaft kostenlos, MIT-lizenziert und von der
           Community finanziert. Es gibt keinen kostenpflichtigen Tarif, kein
-          Konto, keine Telemetrie und keine Premium-Funktionen.
+          Konto und keine Premium-Funktionen.
           Du klonst das Repo, richtest dein Profil ein und startest das System
           lokal mit der KI-Coding-CLI, die du ohnehin nutzt. Getragen wird das
           Projekt von Beiträgen der Community und von Unternehmens-Sponsoring
@@ -239,11 +240,11 @@ export const homeDe: HomeDict = {
           career-ops speichert deine Daten auf deinem eigenen Rechner, in
           einfachen Dateien, die dir gehören: Lebenslauf, Profil, Pipeline und
           Berichte sind lokale Markdown- und YAML-Dateien. career-ops läuft
-          komplett lokal über deine KI-CLI: kein Konto, keine Telemetrie, nichts
-          wird auf einen career-ops-Server hochgeladen. System-Updates fassen
-          deine Datenebene nie an; diese Trennung ist der Data Contract. Die
-          einzigen Daten, die deinen Rechner verlassen, sind die, die deine
-          gewählte KI-CLI an ihren eigenen Anbieter schickt.
+          lokal über deine KI-CLI, ohne Konto und ohne Nutzungstracking in der App.
+          System-Updates fassen deine Datenebene nie an; diese Trennung ist der
+          Data Contract. Dein Lebenslauf geht von deinem Rechner an den KI-Anbieter,
+          den du gewählt hast. Die gemeinsame Map bekommt deine Suchfilter nur,
+          wenn du zustimmst, nie deinen Lebenslauf.
         </>
       ),
     },
@@ -290,7 +291,7 @@ export const homeDe: HomeDict = {
           eigenen Rechner über die KI-Coding-CLI, die du schon nutzt, und
           veröffentlicht sein vollständiges Bewertungsraster. Bei jeder
           Bewerbung entscheidet ein Mensch; es verschickt nie etwas von selbst.
-          Kein Konto, keine Telemetrie und kein Abo für career-ops selbst; die
+          Kein Konto und kein Abo für career-ops selbst; die
           einzigen laufenden Kosten, falls überhaupt, sind die der KI-Engine, die du wählst. Ehrliche
           Vergleiche mit konkreten Tools, Seite an Seite, findest du unter{' '}
           <a href="/compare" className="text-fd-foreground hover:underline underline-offset-2">

@@ -59,8 +59,9 @@ export const homeEs: HomeDict = {
       nota global holística, puntuando de 1 a 5, genera PDFs de CV
       optimizados para ATS y adaptados a cada puesto, redacta las respuestas
       abiertas de los formularios de Greenhouse, Ashby y Lever, busca en millones de ofertas con el Map de career-ops y hace el seguimiento del
-      pipeline en un panel de terminal escrito en Go. Todo vive en tu máquina:{' '}
-      {brand('sin nube')}, {brand('sin telemetría')}, {brand('sin cuenta')}. Con
+      pipeline en un panel de terminal escrito en Go. Tu CV se queda en tu máquina.{' '}
+      {brand('Sin cuenta')} y {brand('sin seguimiento de uso en la app')}. El Map
+      compartido, solo si dices que sí, recibe tus filtros de búsqueda, nunca tu CV. Con
       licencia MIT y gratis para siempre; lo único que podrías pagar es el motor de
       IA que elijas, y los modelos gratuitos y locales también funcionan. Lo creó Santiago Fernández de Valderrama Aparicio tras una búsqueda
       de empleo real en 2026: 740 vacantes evaluadas, 68 candidaturas, 12
@@ -196,7 +197,7 @@ export const homeEs: HomeDict = {
         <>
           career-ops es gratis para siempre, con licencia MIT y financiado por la
           comunidad. No hay plan de pago, ni cuenta, ni
-          telemetría, ni funciones premium. Clonas el repositorio, configuras tu
+          funciones premium. Clonas el repositorio, configuras tu
           perfil y ejecutas el sistema en local con el CLI de IA que ya uses. La
           sostenibilidad viene de las aportaciones de la comunidad y del patrocinio de
           empresas, a través del colectivo del proyecto en Open Collective, no de
@@ -217,11 +218,11 @@ export const homeEs: HomeDict = {
         <>
           career-ops guarda tus datos en tu propia máquina, en archivos planos que son tuyos: tu CV, tu
           perfil, tu pipeline y tus informes son Markdown y YAML locales. career-ops
-          corre por completo en local a través de tu CLI de IA: sin cuenta, sin
-          telemetría, sin nada subido a un servidor de career-ops. Las
-          actualizaciones del sistema nunca tocan tu capa de datos; esa separación
-          es el Data Contract. Lo único que sale de tu máquina es lo que tu CLI de
-          IA envíe a su propio proveedor.
+          corre en local a través de tu CLI de IA, sin cuenta y sin seguimiento de
+          uso en la app. Las actualizaciones del sistema nunca tocan tu capa de
+          datos; esa separación es el Data Contract. Tu CV va de tu máquina al
+          proveedor de IA que elegiste. El Map compartido, solo si dices que sí,
+          recibe tus filtros de búsqueda, nunca tu CV.
         </>
       ),
     },
@@ -265,7 +266,7 @@ export const homeEs: HomeDict = {
           career-ops es open source y con licencia MIT, se ejecuta en local en tu
           propia máquina a través del CLI de IA que ya uses, y publica su rúbrica de
           evaluación completa. Un humano decide en cada candidatura; nunca envía
-          solo. No hay cuenta, ni telemetría, ni suscripción al propio career-ops;
+          solo. No hay cuenta ni suscripción al propio career-ops;
           el único coste recurrente, si lo hay, es el motor de IA que elijas. Para comparativas
           honestas y lado a lado con herramientas concretas, mira{' '}
           <a href="/compare" className="text-fd-foreground hover:underline underline-offset-2">

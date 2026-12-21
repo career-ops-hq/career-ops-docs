@@ -36,7 +36,7 @@ export const PRESS_SUMMARY =
 // Boilerplate at three lengths, the standard press-kit format. Factual, no hype
 // verbs, no superlatives. The labels count the words, so they cannot go stale.
 const OPENING =
-  'career-ops is an open-source (MIT) AI job search agent, free for candidates, that puts hiring leverage on the candidate’s side. Today it runs on your own machine, inside the AI coding CLI you already use: no account, no telemetry, no backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else. It drafts and fills; it never submits. You press Submit.';
+  'career-ops is an open-source (MIT) AI job search agent, free for candidates, that puts hiring leverage on the candidate’s side. Today it runs on your own machine, inside the AI coding CLI you already use, with no account and no usage tracking in the app. Your CV goes from your machine to the AI provider you chose, and nowhere else. The shared Map, only if you say yes, gets your search filters, never your CV. It drafts and fills; it never submits. You press Submit.';
 
 export const BOILERPLATE = {
   short: `career-ops is an open-source AI job search agent, free for candidates, that puts hiring leverage on the candidate’s side. ${REPO_URL}`,
@@ -74,12 +74,12 @@ export const WRITING_RULES: { label: string; value: string }[] = [
   {
     label: 'Adoption',
     value:
-      'career-ops has no telemetry, so there is no user count. Public signals are GitHub stars, contributors and the hired stories. Stars are not users, the hired stories are not a success rate, and any number needs its date.',
+      'The career-ops app does not track usage, so there is no user count. Public signals are GitHub stars, contributors and the hired stories. Stars are not users, the hired stories are not a success rate, and any number needs its date.',
   },
   {
     label: 'Where your CV goes',
     value:
-      'No backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else.',
+      'No backend that sees your CV: it goes from your machine to the AI provider you chose, and nowhere else.',
   },
   {
     label: 'Press mentions',
@@ -131,7 +131,7 @@ export function pressFacts(stats: ProjectStats, hired: number | null): PressFact
     {
       label: 'Model',
       value:
-        'Local-first. No account, no telemetry, no backend of ours: your CV goes from your machine to the AI provider you chose, and nowhere else.',
+        'Local-first. No account and no usage tracking in the app: your CV goes from your machine to the AI provider you chose, and nowhere else. The shared Map, only if you say yes, gets your search filters, never your CV.',
     },
     { label: 'Inception', value: '17 March 2026' },
     ...(stats.live.latestRelease
