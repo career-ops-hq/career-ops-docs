@@ -2,6 +2,8 @@
 // boards the registry lacks. Each address gets one answer. What is kept is only the address,
 // the hour it first arrived and its status: no network address, no user agent, no origin.
 // Contract: product-ops spec of 2026-12-15 (punto de entrada de empresas).
+import { after } from 'next/server';
+import { intakeBridge } from '@/lib/board-intake/bridge.mjs';
 import { createHash } from 'node:crypto';
 import { head, put } from '@vercel/blob';
 import { classify } from '@/lib/board-intake/classify.mjs';
@@ -91,15 +93,33 @@ export async function POST(req: Request) {
     await Promise.all(Array.from({ length: Math.min(16, queue.length) }, async () => {
       for (let next = queue.shift(); next; next = queue.shift()) await keep(next[0], next[1], firstAdded);
     }));
-  } catch (err) {
-    console.error('company intake: could not save', err);
+  } catch {
+    console.error('company intake: could not save');
     return bad(502, 'Could not save');
   }
+
+  // Acknowledge durable storage first. Only the interactive Map asks for a
+  // ticket. CLI clients keep their response shape, including for a single URL.
+  const bridge = intakeBridge();
+  const signals = [...toKeep].filter(([, status]) => status === 'saved' || status === 'unreadable')
+    .map(([url]) => url);
+  const interactive = results.length === 1 && req.headers.get('x-career-ops-receipt') === '1';
+  const progress = bridge && interactive && signals.length === 1
+    ? await bridge.receipt(signals[0]) : null;
+  if (bridge && !interactive && signals.length) after(() => bridge.signalBatch(signals));
 
   const counts = { saved: 0, known: 0, unreadable: 0, not_accepted: 0 };
   for (const r of results) counts[r.status]++;
   return Response.json({
-    results: results.map(({ board, status, name }) => (name ? { board, status, name } : { board, status })),
+    results: results.map(({ board, status, name }) => {
+      if (progress && status === 'saved') return { board, status, progress };
+      if (progress && status === 'unreadable') {
+        // The link is stored. Its board is still being identified. Keep
+        // the HTTP status and original counts consistent with the CLI.
+        return { board: signals[0], status, progress };
+      }
+      return name ? { board, status, name } : { board, status };
+    }),
     ...counts,
-  });
+  }, { headers: { 'Cache-Control': 'private, no-store' } });
 }
