@@ -5,15 +5,10 @@
 // unauthenticated-API failure can NEVER render "0 stars" into llms.txt or
 // zero out the schema counters — that was the single highest-severity
 // finding of the 2026-06-30 SEO audit.
+import { fetchReleases } from './releases';
 import { STATS_FLOOR, LATEST_RELEASE_FALLBACK } from './shared';
 
 const REPO_API = 'https://api.github.com/repos/career-ops-hq/career-ops';
-// The LIST, not /releases/latest. The repo ships two trains from one feed
-// (`career-ops-*` for the tool, `web-*` for the dashboard) and /releases/latest
-// can hand back either — it just happens to return the tool's today. Fetching
-// the list lets us pick the tool's train instead of hoping.
-const RELEASES_API =
-  'https://api.github.com/repos/career-ops-hq/career-ops/releases?per_page=30';
 // Discord's public invite endpoint returns approximate_member_count with
 // no bot and no auth — the invite code is the public one on the site.
 const DISCORD_INVITE_API =
@@ -128,7 +123,11 @@ export async function getProjectStats(): Promise<ProjectStats> {
   let releaseLive = false;
 
   try {
-    const res = await fetch(RELEASES_API, { next: { revalidate: 3600 } });
+    // The LIST, not /releases/latest. The repo ships two trains from one feed
+    // (`career-ops-*` for the tool, `web-*` for the dashboard) and /releases/latest
+    // can hand back either — it just happens to return the tool's today. Fetching
+    // the list lets us pick the tool's train instead of hoping.
+    const res = await fetchReleases();
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data)) {
