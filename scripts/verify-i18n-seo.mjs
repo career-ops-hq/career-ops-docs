@@ -85,7 +85,7 @@ const ENGLISH_CARDS = [
   /^https:\/\/career-ops\.org\/opengraph-image/,
   /\/og\/docs\/(?:.*\/)?image\.png$/,
 ];
-const STABLE_IMAGE_URLS = ['/opengraph-image-12gd74.jpg', '/manifesto/s/santifer/opengraph-image'];
+const STABLE_IMAGE_URLS = ['/opengraph-image-12gd74.jpg', '/opengraph-image-12gd74', '/manifesto/s/santifer/opengraph-image'];
 
 // ---------------------------------------------------------------- parsing
 

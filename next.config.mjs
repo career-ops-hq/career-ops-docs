@@ -115,6 +115,11 @@ const config = {
           '/api/related',
           '/api/places',
         ].map((source) => ({ source, destination: `${MAP_ORIGIN}${source}` })),
+        // Icons at the well-known paths. The pages declare /icon and /apple-icon,
+        // but iOS, link previews and feed readers ask for these names without
+        // reading the HTML, and got a 404 page.
+        { source: '/favicon.ico', destination: '/icon' },
+        { source: '/apple-touch-icon:variant(.*).png', destination: '/apple-icon' },
         // Homepage content negotiation. NOT done in src/proxy.ts: verified
         // 2026-08-10 that the proxy does not run for `/` at all (a debug
         // header set unconditionally on the root never appeared), the same
@@ -216,6 +221,9 @@ const config = {
       // social networks and saved links keep working. If the home's route moves
       // again, the hash changes and this target must follow it.
       { source: '/opengraph-image-12gd74.jpg', destination: '/opengraph-image-czrkkh.jpg', permanent: true },
+      // The same card from before it had an extension. Mail, Slack and Facebook
+      // still fetch it for messages that were sent back then.
+      { source: '/opengraph-image-12gd74', destination: '/opengraph-image-czrkkh.jpg', permanent: true },
       // Same for every signatory's wide card: it is linked from cards already
       // shared on X, LinkedIn and Discord, from the example card on /manifesto
       // and /es/manifesto, and from the "Download your card: wide" link, all of

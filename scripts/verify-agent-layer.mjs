@@ -38,6 +38,15 @@ async function get(path, headers = {}) {
   return { res, body, ct: res.headers.get('content-type') || '' };
 }
 
+/** `<url>.md` must answer markdown whatever markdown-friendly Accept comes with it. */
+async function agentMd(path) {
+  for (const accept of ['text/markdown', 'text/markdown, text/html, */*']) {
+    const { res, ct } = await get(path, { Accept: accept });
+    if (res.status !== 200 || !ct.includes('text/markdown'))
+      fail(`${path} with "Accept: ${accept}" returned ${res.status} "${ct}" (want 200 text/markdown)`);
+  }
+}
+
 /** Collapse a markdown/HTML fragment to comparable plain text. */
 function normalize(t) {
   return t
@@ -176,6 +185,7 @@ async function main() {
       if (!md.ct.includes('text/markdown')) fail(`${url}.md content-type "${md.ct}"`);
       if ((md.res.headers.get('x-robots-tag') || '') !== 'noindex')
         fail(`${url}.md missing X-Robots-Tag: noindex`);
+      await agentMd(`${url}.md`);
 
       const acc = await get(url, { Accept: 'text/markdown' });
       if (!acc.ct.includes('text/markdown'))
@@ -262,6 +272,13 @@ async function main() {
     if (/Disallow:\s*\/llms\.mdx\//.test(body)) fail('robots.txt disallows /llms.mdx/ (agents need it)');
   }
 
+  // 4b. Icons at the well-known paths, asked for without reading the HTML.
+  for (const path of ['/favicon.ico', '/apple-touch-icon.png', '/apple-touch-icon-precomposed.png']) {
+    const { res, ct } = await get(path);
+    if (res.status !== 200 || !ct.startsWith('image/'))
+      fail(`${path} returned ${res.status} "${ct}" (want 200 image/*)`);
+  }
+
   // 5. Per-doc invariants: .md rewrite, Accept negotiation, browser intact,
   //    and a clean mirror (no escaped entities, no leaked JSX, no relative links).
   for (const slug of DOC_SAMPLE) {
@@ -271,6 +288,10 @@ async function main() {
     if (!md.ct.includes('text/markdown')) fail(`/${slug}.md content-type "${md.ct}"`);
     if ((md.res.headers.get('x-robots-tag') || '') !== 'noindex')
       fail(`/${slug}.md missing X-Robots-Tag: noindex`);
+
+    // 5a-bis. The same URL from an agent that also asks for markdown in Accept,
+    //         as Claude Code does. The proxy used to rewrite it to a 404.
+    await agentMd(`/${slug}.md`);
 
     // 5b. Accept: text/markdown on the human URL → markdown (the proxy).
     const acc = await get(`/${slug}`, { Accept: 'text/markdown' });
@@ -304,6 +325,7 @@ async function main() {
       if (!md.ct.includes('text/markdown')) fail(`${url}.md content-type "${md.ct}"`);
       if ((md.res.headers.get('x-robots-tag') || '') !== 'noindex')
         fail(`${url}.md missing X-Robots-Tag: noindex`);
+      await agentMd(`${url}.md`);
 
       const acc = await get(url, { Accept: 'text/markdown' });
       if (!acc.ct.includes('text/markdown'))
