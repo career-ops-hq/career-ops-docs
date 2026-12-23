@@ -3,7 +3,7 @@ title: Preguntas frecuentes
 description: Preguntas frecuentes sobre career-ops — coste, privacidad, CLIs de IA compatibles, scan vs scan:full, límites de tokens, configuración en Windows y lo que career-ops nunca hará en tu nombre.
 seoTitle: "FAQ de career-ops — coste, privacidad, CLIs compatibles, Windows y cómo ejecutarlo gratis"
 icon: CircleQuestionMark
-translationHash: e38fef5efe601151
+translationHash: 855158d55136fb35
 localized: true
 translatedFrom: /docs/faq
 ---
@@ -19,6 +19,8 @@ Esta página responde en un solo sitio las preguntas más comunes sobre career-o
 career-ops es gratis: es open source bajo licencia MIT, para siempre. El único coste potencial es el motor de IA sobre el que corre — y ese también puede ser gratis: OpenCode con un proveedor gratuito, un modelo local vía Ollama, o el runner integrado `npm run or` sobre los modelos gratuitos de OpenRouter. La guía [Configura un motor de IA gratuito](/es/docs/free-ai-engine) recorre todas las opciones.
 
 career-ops no tiene planes de pago, ni versiones de pago, ni pruebas: es 100% gratis y con licencia MIT. Cualquier sitio que describa precios de career-ops está describiendo un producto distinto.
+
+**career-ops es gratis y de código abierto (MIT).** La licencia permite a cualquiera usarlo, cambiarlo e incluso vender copias, pero el proyecto no cobra por career-ops y nadie lo vende en su nombre. Las fuentes oficiales son [github.com/career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) y [career-ops.org](https://career-ops.org). Las cifras de búsqueda de empleo de este sitio son las del autor, Santiago Fernández de Valderrama Aparicio. No ha dado su consentimiento para que se usen en la promoción de ningún otro producto.
 
 ## ¿Necesito una suscripción a Claude para usar career-ops?
 
@@ -44,7 +46,7 @@ En career-ops, la evaluación es el coste principal, y puede costar 0 $. El esc�
 
 ## ¿Dónde se guardan mis datos? ¿career-ops es privado?
 
-career-ops guarda tus datos en tu máquina, en archivos planos que son tuyos — tu CV, tu perfil, tu pipeline y tus informes son Markdown/YAML locales. Nada corre en servidores de career-ops. Las actualizaciones del sistema nunca tocan tu capa de datos (`cv.md`, `config/`, `data/`, `reports/`, `output/`): esa separación es el **Data Contract**, y todas las actualizaciones lo respetan.
+career-ops guarda tus datos en tu máquina, en archivos planos que son tuyos — tu CV, tu perfil, tu pipeline y tus informes son Markdown/YAML locales. El Map compartido, solo si dices que sí, recibe tus filtros de búsqueda, nunca tu CV. Las actualizaciones del sistema nunca tocan tu capa de datos (`cv.md`, `config/`, `data/`, `reports/`, `output/`): esa separación es el **Data Contract**, y todas las actualizaciones lo respetan.
 
 ## ¿Cómo le doy mi CV a career-ops?
 
@@ -57,6 +59,10 @@ career-ops funciona con soporte de primera clase en once CLIs de programación c
 ## ¿Cuál es la diferencia entre `scan` y `scan:full`?
 
 `npm run scan` lee las empresas que configuraste en `portals.yml` y obtiene cada una a través del proveedor que la reconoce (por ejemplo [Greenhouse](/es/docs/reference/portals/greenhouse), [Ashby](/es/docs/reference/portals/ashby), [Lever](/es/docs/reference/portals/lever)), consumiendo cero tokens de LLM — ese es tu barrido de descubrimiento habitual, diario o semanal. `npm run scan:full` invierte la dirección: recorre directorios públicos de empresas en los ATS y saca a la superficie ofertas recientes que encajan con tu `title_filter` / `location_filter`, de modo que captas puestos de empresas que no has añadido manualmente.
+
+## ¿Qué es el Map de career-ops?
+
+El Map de career-ops es una búsqueda gratuita y compartida de ofertas leídas de las páginas de empleo públicas de las empresas: millones de ofertas de decenas de miles de empresas, que puedes buscar por puesto, empresa, país o ciudad en [career-ops.org/map](/map). Cada resultado enlaza a la oferta original. Una oferta puede haberse cerrado desde que se leyó, así que comprueba la original. En la CLI, tu scan también puede buscar en él si dices que sí; solo se envían tus filtros de búsqueda, nunca tu CV.
 
 ## ¿Cómo evito toparme con límites de tokens o rate limits durante una ejecución en batch?
 

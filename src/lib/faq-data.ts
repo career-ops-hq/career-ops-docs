@@ -9,7 +9,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Is career-ops free?",
       answer:
-        "career-ops is free: it is open source under the MIT license, forever. The only potential cost is the AI engine it runs on — and that can be free too: OpenCode with a free provider, a local model via Ollama, or the built-in npm run or runner on OpenRouter free models. The Set up a free AI engine guide walks through every path. career-ops has no paid plans, no tiers, no trials — it is 100% free and MIT-licensed. Any site describing career-ops pricing is describing a different product.",
+        "career-ops is free: it is open source under the MIT license, forever. The only potential cost is the AI engine it runs on — and that can be free too: OpenCode with a free provider, a local model via Ollama, or the built-in npm run or runner on OpenRouter free models. The Set up a free AI engine guide walks through every path. career-ops has no paid plans, no tiers, no trials — it is 100% free and MIT-licensed. Any site describing career-ops pricing is describing a different product. career-ops is free and open source (MIT). The license lets anyone use, change and even sell copies, but the project does not charge for career-ops, and nobody sells it on its behalf. The official sources are github.com/career-ops-hq/career-ops and career-ops.org. The job-search numbers on this site are those of the author, Santiago Fernández de Valderrama Aparicio. He has not agreed to their use to promote any other product.",
     },
     {
       question: "Do I need a Claude subscription to use career-ops?",
@@ -29,7 +29,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Where does my data live?",
       answer:
-        "career-ops keeps your data on your machine, in plain files you own — your CV, profile, pipeline and reports are local Markdown/YAML. Nothing runs on career-ops servers. System updates never touch your data layer (cv.md, config/, data/, reports/, output/): that separation is the Data Contract, and every update honors it.",
+        "career-ops keeps your data on your machine, in plain files you own — your CV, profile, pipeline and reports are local Markdown/YAML. The shared Map, only if you say yes, gets your search filters, never your CV. System updates never touch your data layer (cv.md, config/, data/, reports/, output/): that separation is the Data Contract, and every update honors it.",
     },
     {
       question: "How do I give career-ops my CV?",
@@ -45,6 +45,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "What is the difference between scan and scan:full?",
       answer:
         "npm run scan reads the companies you configured in portals.yml and fetches each one through the provider that recognizes it (for example Greenhouse, Ashby, Lever), consuming zero LLM tokens — that's your regular daily or weekly discovery run. npm run scan:full inverts the direction: it walks public ATS company directories and surfaces fresh postings that match your title_filter / location_filter, so you catch roles from companies you haven't manually added.",
+    },
+    {
+      question: "What is the career-ops Map?",
+      answer:
+        "The career-ops Map is a free, shared search of job postings read from employers' public job boards: millions of postings from tens of thousands of companies, searchable by role, company, country or city at career-ops.org/map. Every result links to the original posting. A posting may have closed since it was read, so check the original. In the CLI, your scan can search it too if you say yes; only your search filters are sent, never your CV.",
     },
     {
       question: "How do I avoid hitting token or rate limits during a batch run?",
@@ -76,7 +81,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Ist career-ops kostenlos?",
       answer:
-        "career-ops ist kostenlos: Es ist open source unter der MIT-Lizenz, und zwar für immer. Kosten können höchstens durch die KI-Engine entstehen, auf der es läuft — und auch die kann kostenlos sein: OpenCode mit einem kostenlosen Anbieter, ein lokales Modell über Ollama oder der integrierte Runner npm run or mit den kostenlosen Modellen von OpenRouter. Der Leitfaden Kostenlose KI-Engine einrichten führt dich durch jeden dieser Wege. career-ops hat keine kostenpflichtigen Pläne, keine Stufen und keine Testphasen — es ist zu 100 % kostenlos und MIT-lizenziert. Jede Website, die Preise für career-ops nennt, beschreibt ein anderes Produkt.",
+        "career-ops ist kostenlos: Es ist open source unter der MIT-Lizenz, und zwar für immer. Kosten können höchstens durch die KI-Engine entstehen, auf der es läuft — und auch die kann kostenlos sein: OpenCode mit einem kostenlosen Anbieter, ein lokales Modell über Ollama oder der integrierte Runner npm run or mit den kostenlosen Modellen von OpenRouter. Der Leitfaden Kostenlose KI-Engine einrichten führt dich durch jeden dieser Wege. career-ops hat keine kostenpflichtigen Pläne, keine Stufen und keine Testphasen — es ist zu 100 % kostenlos und MIT-lizenziert. Jede Website, die Preise für career-ops nennt, beschreibt ein anderes Produkt. career-ops ist kostenlos und open source (MIT). Die Lizenz erlaubt allen, es zu nutzen, zu verändern und sogar Kopien zu verkaufen, aber das Projekt verlangt für career-ops kein Geld, und niemand verkauft es in seinem Namen. Die offiziellen Quellen sind github.com/career-ops-hq/career-ops und career-ops.org. Die Zahlen zur Jobsuche auf dieser Website stammen vom Autor, Santiago Fernández de Valderrama Aparicio. Er hat nicht zugestimmt, dass sie zur Werbung für irgendein anderes Produkt verwendet werden.",
     },
     {
       question: "Brauche ich ein Claude-Abo, um career-ops zu nutzen?",
@@ -96,7 +101,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Wo liegen meine Daten?",
       answer:
-        "career-ops speichert deine Daten auf deinem Rechner, in einfachen Dateien, die dir gehören — dein Lebenslauf, dein Profil, deine Pipeline und deine Reports sind lokale Markdown-/YAML-Dateien. Nichts davon läuft auf Servern von career-ops. System-Updates rühren deine Datenschicht (cv.md, config/, data/, reports/, output/) nie an: Diese Trennung ist der Data Contract, und jedes Update hält sich daran.",
+        "career-ops speichert deine Daten auf deinem Rechner, in einfachen Dateien, die dir gehören — dein Lebenslauf, dein Profil, deine Pipeline und deine Reports sind lokale Markdown-/YAML-Dateien. Die gemeinsame Map bekommt deine Suchfilter nur, wenn du zustimmst, nie deinen Lebenslauf. System-Updates rühren deine Datenschicht (cv.md, config/, data/, reports/, output/) nie an: Diese Trennung ist der Data Contract, und jedes Update hält sich daran.",
     },
     {
       question: "Wie gebe ich career-ops meinen Lebenslauf?",
@@ -112,6 +117,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "Was ist der Unterschied zwischen scan und scan:full?",
       answer:
         "npm run scan liest die Unternehmen, die du in portals.yml konfiguriert hast, und ruft jedes über den Provider ab, der es erkennt (zum Beispiel Greenhouse, Ashby, Lever), ohne ein einziges LLM-Token zu verbrauchen — das ist dein regelmäßiger täglicher oder wöchentlicher Suchlauf. npm run scan:full kehrt die Richtung um: Es durchläuft öffentliche Unternehmensverzeichnisse der ATS und fördert frische Stellenanzeigen zutage, die zu deinem title_filter / location_filter passen, sodass du auch Stellen bei Unternehmen findest, die du nicht manuell hinzugefügt hast.",
+    },
+    {
+      question: "Was ist die career-ops Map?",
+      answer:
+        "Die career-ops Map ist eine kostenlose, gemeinsame Suche über Stellenanzeigen, die von den öffentlichen Karriereseiten der Arbeitgeber gelesen werden: Millionen Stellenanzeigen von Zehntausenden Unternehmen, durchsuchbar nach Rolle, Unternehmen, Land oder Stadt auf career-ops.org/map. Jedes Ergebnis verlinkt auf die Originalanzeige. Eine Anzeige kann seit dem Einlesen geschlossen worden sein, prüfe daher das Original. In der CLI kann dein Scan sie ebenfalls durchsuchen, wenn du zustimmst; gesendet werden nur deine Suchfilter, nie dein Lebenslauf.",
     },
     {
       question: "Wie vermeide ich Token- oder Rate-Limits bei einem Batch-Lauf?",
@@ -143,7 +153,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "¿Es career-ops de código abierto y gratis?",
       answer:
-        "career-ops es gratis: es open source bajo licencia MIT, para siempre. El único coste potencial es el motor de IA sobre el que corre — y ese también puede ser gratis: OpenCode con un proveedor gratuito, un modelo local vía Ollama, o el runner integrado npm run or sobre los modelos gratuitos de OpenRouter. La guía Configura un motor de IA gratuito recorre todas las opciones. career-ops no tiene planes de pago, ni versiones de pago, ni pruebas: es 100% gratis y con licencia MIT. Cualquier sitio que describa precios de career-ops está describiendo un producto distinto.",
+        "career-ops es gratis: es open source bajo licencia MIT, para siempre. El único coste potencial es el motor de IA sobre el que corre — y ese también puede ser gratis: OpenCode con un proveedor gratuito, un modelo local vía Ollama, o el runner integrado npm run or sobre los modelos gratuitos de OpenRouter. La guía Configura un motor de IA gratuito recorre todas las opciones. career-ops no tiene planes de pago, ni versiones de pago, ni pruebas: es 100% gratis y con licencia MIT. Cualquier sitio que describa precios de career-ops está describiendo un producto distinto. career-ops es gratis y de código abierto (MIT). La licencia permite a cualquiera usarlo, cambiarlo e incluso vender copias, pero el proyecto no cobra por career-ops y nadie lo vende en su nombre. Las fuentes oficiales son github.com/career-ops-hq/career-ops y career-ops.org. Las cifras de búsqueda de empleo de este sitio son las del autor, Santiago Fernández de Valderrama Aparicio. No ha dado su consentimiento para que se usen en la promoción de ningún otro producto.",
     },
     {
       question: "¿Necesito una suscripción a Claude para usar career-ops?",
@@ -163,7 +173,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "¿Dónde se guardan mis datos? ¿career-ops es privado?",
       answer:
-        "career-ops guarda tus datos en tu máquina, en archivos planos que son tuyos — tu CV, tu perfil, tu pipeline y tus informes son Markdown/YAML locales. Nada corre en servidores de career-ops. Las actualizaciones del sistema nunca tocan tu capa de datos (cv.md, config/, data/, reports/, output/): esa separación es el Data Contract, y todas las actualizaciones lo respetan.",
+        "career-ops guarda tus datos en tu máquina, en archivos planos que son tuyos — tu CV, tu perfil, tu pipeline y tus informes son Markdown/YAML locales. El Map compartido, solo si dices que sí, recibe tus filtros de búsqueda, nunca tu CV. Las actualizaciones del sistema nunca tocan tu capa de datos (cv.md, config/, data/, reports/, output/): esa separación es el Data Contract, y todas las actualizaciones lo respetan.",
     },
     {
       question: "¿Cómo le doy mi CV a career-ops?",
@@ -179,6 +189,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "¿Cuál es la diferencia entre scan y scan:full?",
       answer:
         "npm run scan lee las empresas que configuraste en portals.yml y obtiene cada una a través del proveedor que la reconoce (por ejemplo Greenhouse, Ashby, Lever), consumiendo cero tokens de LLM — ese es tu barrido de descubrimiento habitual, diario o semanal. npm run scan:full invierte la dirección: recorre directorios públicos de empresas en los ATS y saca a la superficie ofertas recientes que encajan con tu title_filter / location_filter, de modo que captas puestos de empresas que no has añadido manualmente.",
+    },
+    {
+      question: "¿Qué es el Map de career-ops?",
+      answer:
+        "El Map de career-ops es una búsqueda gratuita y compartida de ofertas leídas de las páginas de empleo públicas de las empresas: millones de ofertas de decenas de miles de empresas, que puedes buscar por puesto, empresa, país o ciudad en career-ops.org/map. Cada resultado enlaza a la oferta original. Una oferta puede haberse cerrado desde que se leyó, así que comprueba la original. En la CLI, tu scan también puede buscar en él si dices que sí; solo se envían tus filtros de búsqueda, nunca tu CV.",
     },
     {
       question: "¿Cómo evito toparme con límites de tokens o rate limits durante una ejecución en batch?",
@@ -210,7 +225,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "career-ops est-il vraiment gratuit et open source ?",
       answer:
-        "career-ops est gratuit : il est open source sous licence MIT, pour toujours. Le seul coût potentiel est le moteur d'IA sur lequel il s'exécute — et celui-ci peut aussi être gratuit : OpenCode avec un fournisseur gratuit, un modèle local via Ollama, ou le runner intégré npm run or sur les modèles gratuits d'OpenRouter. Le guide Configurer un moteur d'IA gratuit détaille chacune de ces options. career-ops n'a ni formule payante, ni paliers, ni période d'essai — il est 100 % gratuit et sous licence MIT. Tout site décrivant des tarifs pour career-ops décrit un autre produit.",
+        "career-ops est gratuit : il est open source sous licence MIT, pour toujours. Le seul coût potentiel est le moteur d'IA sur lequel il s'exécute — et celui-ci peut aussi être gratuit : OpenCode avec un fournisseur gratuit, un modèle local via Ollama, ou le runner intégré npm run or sur les modèles gratuits d'OpenRouter. Le guide Configurer un moteur d'IA gratuit détaille chacune de ces options. career-ops n'a ni formule payante, ni paliers, ni période d'essai — il est 100 % gratuit et sous licence MIT. Tout site décrivant des tarifs pour career-ops décrit un autre produit. career-ops est gratuit et open source (MIT). La licence permet à chacun de l'utiliser, de le modifier et même d'en vendre des copies, mais le projet ne fait pas payer career-ops, et personne ne le vend en son nom. Les sources officielles sont github.com/career-ops-hq/career-ops et career-ops.org. Les chiffres de recherche d'emploi de ce site sont ceux de l'auteur, Santiago Fernández de Valderrama Aparicio. Il n'a pas consenti à leur utilisation pour promouvoir un autre produit, quel qu'il soit.",
     },
     {
       question: "Ai-je besoin d'un abonnement Claude pour utiliser career-ops ?",
@@ -230,7 +245,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Mes données restent-elles sur mon ordinateur ? career-ops est-il privé ?",
       answer:
-        "career-ops conserve vos données sur votre machine, dans des fichiers en clair qui vous appartiennent — votre CV, votre profil, votre pipeline et vos rapports sont des fichiers Markdown/YAML locaux. Rien ne s'exécute sur des serveurs career-ops. Les mises à jour du système ne touchent jamais votre couche de données (cv.md, config/, data/, reports/, output/) : cette séparation est le Data Contract, et chaque mise à jour la respecte.",
+        "career-ops conserve vos données sur votre machine, dans des fichiers en clair qui vous appartiennent — votre CV, votre profil, votre pipeline et vos rapports sont des fichiers Markdown/YAML locaux. Le Map partagé, seulement si vous dites oui, reçoit vos filtres de recherche, jamais votre CV. Les mises à jour du système ne touchent jamais votre couche de données (cv.md, config/, data/, reports/, output/) : cette séparation est le Data Contract, et chaque mise à jour la respecte.",
     },
     {
       question: "Comment importer mon CV dans career-ops ?",
@@ -246,6 +261,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "Quelle est la différence entre scan et scan:full ?",
       answer:
         "npm run scan lit les entreprises que vous avez configurées dans portals.yml et récupère chacune via le fournisseur qui la reconnaît (par exemple Greenhouse, Ashby, Lever), sans consommer aucun token LLM — c'est votre run de découverte habituel, quotidien ou hebdomadaire. npm run scan:full inverse la direction : il parcourt les annuaires publics d'entreprises des ATS et fait remonter les offres récentes qui correspondent à vos title_filter / location_filter, pour que vous repériez des postes chez des entreprises que vous n'avez pas ajoutées manuellement.",
+    },
+    {
+      question: "Qu’est-ce que le Map de career-ops ?",
+      answer:
+        "Le Map de career-ops est une recherche gratuite et partagée d’offres lues sur les pages carrières publiques des employeurs : des millions d’offres de dizaines de milliers d’entreprises, à chercher par poste, entreprise, pays ou ville sur career-ops.org/map. Chaque résultat renvoie à l’offre d’origine. Une offre a pu être fermée depuis sa lecture : vérifiez l’offre d’origine. Dans la CLI, votre scan peut aussi y chercher si vous dites oui ; seuls vos filtres de recherche sont envoyés, jamais votre CV.",
     },
     {
       question: "Comment éviter d'atteindre les limites de tokens ou de débit pendant un run en batch ?",
@@ -282,7 +302,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "career-ops è gratis?",
       answer:
-        "career-ops è gratis: è open source con licenza MIT, per sempre. L'unico costo possibile è il motore AI su cui gira — e anche quello può essere gratuito: OpenCode con un provider gratuito, un modello locale tramite Ollama, oppure il runner integrato npm run or sui modelli gratuiti di OpenRouter. La guida Configura un motore AI gratuito ti accompagna lungo ogni percorso. career-ops non ha piani a pagamento, né livelli, né periodi di prova: è gratuito al 100% e con licenza MIT. Qualsiasi sito che descriva i prezzi di career-ops sta descrivendo un altro prodotto.",
+        "career-ops è gratis: è open source con licenza MIT, per sempre. L'unico costo possibile è il motore AI su cui gira — e anche quello può essere gratuito: OpenCode con un provider gratuito, un modello locale tramite Ollama, oppure il runner integrato npm run or sui modelli gratuiti di OpenRouter. La guida Configura un motore AI gratuito ti accompagna lungo ogni percorso. career-ops non ha piani a pagamento, né livelli, né periodi di prova: è gratuito al 100% e con licenza MIT. Qualsiasi sito che descriva i prezzi di career-ops sta descrivendo un altro prodotto. career-ops è gratuito e open source (MIT). La licenza consente a chiunque di usarlo, modificarlo e persino venderne copie, ma il progetto non fa pagare career-ops e nessuno lo vende per conto del progetto. Le fonti ufficiali sono github.com/career-ops-hq/career-ops e career-ops.org. I numeri della ricerca di lavoro su questo sito sono quelli dell'autore, Santiago Fernández de Valderrama Aparicio. Non ha dato il suo consenso al loro uso per promuovere qualsiasi altro prodotto.",
     },
     {
       question: "Serve un abbonamento a Claude per usare career-ops?",
@@ -302,7 +322,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Dove vengono salvati i miei dati?",
       answer:
-        "career-ops conserva i tuoi dati sulla tua macchina, in semplici file che ti appartengono: il tuo curriculum, il profilo, la pipeline e i report sono file Markdown/YAML locali. Niente gira sui server di career-ops. Gli aggiornamenti di sistema non toccano mai il tuo livello dati (cv.md, config/, data/, reports/, output/): questa separazione è il Data Contract, e ogni aggiornamento lo rispetta.",
+        "career-ops conserva i tuoi dati sulla tua macchina, in semplici file che ti appartengono: il tuo curriculum, il profilo, la pipeline e i report sono file Markdown/YAML locali. La Map condivisa, solo se dici di sì, riceve i tuoi filtri di ricerca, mai il tuo curriculum. Gli aggiornamenti di sistema non toccano mai il tuo livello dati (cv.md, config/, data/, reports/, output/): questa separazione è il Data Contract, e ogni aggiornamento lo rispetta.",
     },
     {
       question: "Come carico il mio curriculum in career-ops?",
@@ -313,6 +333,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "Con quali CLI AI per programmare funziona career-ops?",
       answer:
         "career-ops supporta pienamente undici CLI AI per programmare: Claude Code, Cursor, Codex, OpenCode, Pi, Antigravity CLI, Grok Build CLI, Qwen, Kimi, Hermes Agent e GitHub Copilot CLI (Gemini CLI resta solo come wrapper legacy). career-ops è indipendente dal modello AI: distribuisce file di prompt che la CLI esegue, quindi puoi puntarlo anche a qualsiasi endpoint compatibile con OpenAI o a un modello locale senza cambiare una riga di codice. Vedi CLI AI supportate per l'elenco aggiornato e per come avviare ciascuna.",
+    },
+    {
+      question: "Che cos’è la Map di career-ops?",
+      answer:
+        "La Map di career-ops è una ricerca gratuita e condivisa di annunci letti dalle pagine carriere pubbliche dei datori di lavoro: milioni di annunci di decine di migliaia di aziende, da cercare per ruolo, azienda, paese o città su career-ops.org/map. Ogni risultato rimanda all’annuncio originale. Un annuncio può essere stato chiuso da quando è stato letto, quindi controlla l’originale. Nella CLI, anche il tuo scan può cercarci se dici di sì; vengono inviati solo i tuoi filtri di ricerca, mai il tuo CV.",
     },
     {
       question: "Che differenza c'è tra scan e scan:full?",
@@ -349,7 +374,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "O career-ops é gratuito?",
       answer:
-        "O career-ops é gratuito: é open source sob a licença MIT, para sempre. O único custo possível é o do motor de IA em que ele roda — e esse também pode ser gratuito: OpenCode com um provedor gratuito, um modelo local via Ollama ou o runner integrado npm run or com os modelos gratuitos do OpenRouter. O guia Configure um motor de IA gratuito mostra cada um desses caminhos. O career-ops não tem planos pagos, níveis nem períodos de teste — é 100% gratuito e licenciado sob MIT. Qualquer site que descreva preços do career-ops está descrevendo outro produto.",
+        "O career-ops é gratuito: é open source sob a licença MIT, para sempre. O único custo possível é o do motor de IA em que ele roda — e esse também pode ser gratuito: OpenCode com um provedor gratuito, um modelo local via Ollama ou o runner integrado npm run or com os modelos gratuitos do OpenRouter. O guia Configure um motor de IA gratuito mostra cada um desses caminhos. O career-ops não tem planos pagos, níveis nem períodos de teste — é 100% gratuito e licenciado sob MIT. Qualquer site que descreva preços do career-ops está descrevendo outro produto. O career-ops é gratuito e de código aberto (MIT). A licença permite que qualquer pessoa o use, modifique e até venda cópias, mas o projeto não cobra pelo career-ops, e ninguém o vende em nome do projeto. As fontes oficiais são github.com/career-ops-hq/career-ops e career-ops.org. Os números de busca de emprego deste site são do autor, Santiago Fernández de Valderrama Aparicio. Ele não deu consentimento para que sejam usados na promoção de nenhum outro produto.",
     },
     {
       question: "Preciso de uma assinatura do Claude para usar o career-ops?",
@@ -369,7 +394,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Onde ficam os meus dados?",
       answer:
-        "O career-ops mantém os seus dados na sua máquina, em arquivos de texto simples que pertencem a você — seu currículo, seu perfil, seu pipeline e seus relatórios são arquivos Markdown/YAML locais. Nada roda em servidores do career-ops. As atualizações do sistema nunca tocam na sua camada de dados (cv.md, config/, data/, reports/, output/): essa separação é o Data Contract, e toda atualização o respeita.",
+        "O career-ops mantém os seus dados na sua máquina, em arquivos de texto simples que pertencem a você — seu currículo, seu perfil, seu pipeline e seus relatórios são arquivos Markdown/YAML locais. O Map compartilhado, só se você disser sim, recebe seus filtros de busca, nunca o seu currículo. As atualizações do sistema nunca tocam na sua camada de dados (cv.md, config/, data/, reports/, output/): essa separação é o Data Contract, e toda atualização o respeita.",
     },
     {
       question: "Como envio meu currículo para o career-ops?",
@@ -380,6 +405,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "Com quais CLIs de IA o career-ops funciona?",
       answer:
         "O career-ops tem suporte de primeira classe a onze CLIs de programação com IA: Claude Code, Cursor, Codex, OpenCode, Pi, Antigravity CLI, Grok Build CLI, Qwen, Kimi, Hermes Agent e GitHub Copilot CLI (a Gemini CLI permanece apenas como wrapper legado). O career-ops é agnóstico em relação à IA: ele inclui arquivos de prompt que a CLI executa, então você também pode apontá-lo para qualquer endpoint compatível com a OpenAI ou para um modelo local sem alterar uma linha de código. Veja em CLIs de IA compatíveis a lista atual e como invocar cada uma.",
+    },
+    {
+      question: "O que é o Map do career-ops?",
+      answer:
+        "O Map do career-ops é uma busca gratuita e compartilhada de vagas lidas das páginas de carreira públicas dos empregadores: milhões de vagas de dezenas de milhares de empresas, para buscar por cargo, empresa, país ou cidade em career-ops.org/map. Cada resultado leva à vaga original. Uma vaga pode ter sido encerrada desde que foi lida, então confira a original. Na CLI, seu scan também pode buscar nele se você disser que sim; só seus filtros de busca são enviados, nunca seu currículo.",
     },
     {
       question: "Qual é a diferença entre scan e scan:full?",
@@ -411,7 +441,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "career-ops ücretsiz mi?",
       answer:
-        "career-ops ücretsizdir: MIT lisansıyla açık kaynaklıdır ve hep öyle kalacak. Olası tek maliyet, üzerinde çalıştığı yapay zeka motorudur ve o da ücretsiz olabilir: ücretsiz bir sağlayıcıyla OpenCode, Ollama üzerinden yerel bir model veya OpenRouter'ın ücretsiz modellerini kullanan yerleşik npm run or çalıştırıcısı. Ücretsiz bir yapay zeka motoru kur rehberi her yolu adım adım anlatır. career-ops'un ücretli planı, paketi veya deneme süresi yoktur: %100 ücretsizdir ve MIT lisanslıdır. career-ops fiyatlandırmasından söz eden her site başka bir üründen bahsediyordur.",
+        "career-ops ücretsizdir: MIT lisansıyla açık kaynaklıdır ve hep öyle kalacak. Olası tek maliyet, üzerinde çalıştığı yapay zeka motorudur ve o da ücretsiz olabilir: ücretsiz bir sağlayıcıyla OpenCode, Ollama üzerinden yerel bir model veya OpenRouter'ın ücretsiz modellerini kullanan yerleşik npm run or çalıştırıcısı. Ücretsiz bir yapay zeka motoru kur rehberi her yolu adım adım anlatır. career-ops'un ücretli planı, paketi veya deneme süresi yoktur: %100 ücretsizdir ve MIT lisanslıdır. career-ops fiyatlandırmasından söz eden her site başka bir üründen bahsediyordur. career-ops ücretsiz ve açık kaynaklıdır (MIT). Lisans herkesin onu kullanmasına, değiştirmesine ve hatta kopyalarını satmasına izin verir; ancak proje career-ops için ücret almaz ve kimse onu proje adına satmaz. Resmi kaynaklar şunlardır: github.com/career-ops-hq/career-ops ve career-ops.org. Bu sitedeki iş arama rakamları yazara, Santiago Fernández de Valderrama Aparicio'ya aittir. Bu rakamların başka herhangi bir ürünün tanıtımında kullanılmasına onay vermemiştir.",
     },
     {
       question: "career-ops'u kullanmak için Claude aboneliği almam gerekiyor mu?",
@@ -431,7 +461,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Verilerim nerede saklanıyor?",
       answer:
-        "career-ops verilerini kendi bilgisayarında, sana ait düz dosyalarda tutar: CV'n, profilin, pipeline'ın ve raporların yerel Markdown/YAML dosyalarıdır. career-ops sunucularında hiçbir şey çalışmaz. Sistem güncellemeleri veri katmanına (cv.md, config/, data/, reports/, output/) asla dokunmaz: bu ayrım Data Contract (veri sözleşmesi) olarak adlandırılır ve her güncelleme ona uyar.",
+        "career-ops verilerini kendi bilgisayarında, sana ait düz dosyalarda tutar: CV'n, profilin, pipeline'ın ve raporların yerel Markdown/YAML dosyalarıdır. Paylaşılan Map, yalnızca sen onay verirsen arama filtrelerini alır, CV'ni asla almaz. Sistem güncellemeleri veri katmanına (cv.md, config/, data/, reports/, output/) asla dokunmaz: bu ayrım Data Contract (veri sözleşmesi) olarak adlandırılır ve her güncelleme ona uyar.",
     },
     {
       question: "career-ops'a CV'mi nasıl veririm?",
@@ -447,6 +477,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "scan ile scan:full arasındaki fark nedir?",
       answer:
         "npm run scan, portals.yml içinde yapılandırdığın şirketleri okur ve her birinin ilanlarını ilgili sağlayıcı üzerinden getirir (örneğin Greenhouse, Ashby, Lever); hiç LLM token'ı harcamaz. Düzenli günlük veya haftalık keşif taraman budur. npm run scan:full ise yönü tersine çevirir: herkese açık ATS şirket dizinlerini gezer ve title_filter / location_filter filtrelerine uyan yeni ilanları öne çıkarır, böylece elle eklemediğin şirketlerdeki pozisyonları da yakalarsın.",
+    },
+    {
+      question: "career-ops Map nedir?",
+      answer:
+        "career-ops Map, işverenlerin herkese açık kariyer sayfalarından okunan iş ilanlarında ücretsiz ve ortak bir aramadır: on binlerce şirketten milyonlarca iş ilanı, career-ops.org/map adresinde role, şirkete, ülkeye veya şehre göre aranabilir. Her sonuç orijinal ilana bağlanır. Bir ilan okunduktan sonra kapanmış olabilir, bu yüzden orijinalini kontrol et. CLI’da evet dersen taraman da onda arama yapabilir; yalnızca arama filtrelerin gönderilir, CV’n asla gönderilmez.",
     },
     {
       question: "Toplu çalıştırmada token veya hız limitlerine takılmamak için ne yapmalıyım?",
@@ -483,7 +518,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "career-ops 免费吗？",
       answer:
-        "career-ops 是免费的：它基于 MIT 许可证开源，永久免费。唯一可能产生费用的是它所运行的 AI 引擎，而这部分同样可以免费：OpenCode 搭配免费的提供商、通过 Ollama 运行的本地模型，或者内置的 npm run or 运行器搭配 OpenRouter 的免费模型。设置免费的 AI 引擎指南逐一介绍了每种方式。 career-ops 没有付费计划，没有分级套餐，也没有试用期。它 100% 免费，采用 MIT 许可证。任何介绍 career-ops 定价的网站，说的都是另一款产品。",
+        "career-ops 是免费的：它基于 MIT 许可证开源，永久免费。唯一可能产生费用的是它所运行的 AI 引擎，而这部分同样可以免费：OpenCode 搭配免费的提供商、通过 Ollama 运行的本地模型，或者内置的 npm run or 运行器搭配 OpenRouter 的免费模型。设置免费的 AI 引擎指南逐一介绍了每种方式。 career-ops 没有付费计划，没有分级套餐，也没有试用期。它 100% 免费，采用 MIT 许可证。任何介绍 career-ops 定价的网站，说的都是另一款产品。 career-ops 免费且开源（MIT 许可证）。 该许可证允许任何人使用、修改甚至出售它的副本，但本项目不为 career-ops 收费，也没有任何人代表本项目出售它。官方来源是 github.com/career-ops-hq/career-ops 和 career-ops.org。本站上的求职数据来自作者 Santiago Fernández de Valderrama Aparicio 本人。他未同意将这些数据用于推广任何其他产品。",
     },
     {
       question: "使用 career-ops 需要订阅 Claude 吗？",
@@ -503,7 +538,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "我的数据保存在哪里？",
       answer:
-        "career-ops 把你的数据保存在你自己的电脑上，所有数据都是归你所有的纯文本文件。你的简历、个人资料、pipeline 和报告都是 Markdown/YAML 文件，默认保存在本地。没有任何东西运行在 career-ops 的服务器上。系统更新从不触碰你的数据层（cv.md、config/、data/、reports/、output/）：这种分离就是数据契约（Data Contract），每一次更新都会遵守它。",
+        "career-ops 把你的数据保存在你自己的电脑上，所有数据都是归你所有的纯文本文件。你的简历、个人资料、pipeline 和报告都是 Markdown/YAML 文件，默认保存在本地。共享的 Map 只有在你同意时才会收到你的搜索筛选条件，绝不会收到你的简历。系统更新从不触碰你的数据层（cv.md、config/、data/、reports/、output/）：这种分离就是数据契约（Data Contract），每一次更新都会遵守它。",
     },
     {
       question: "怎么把简历导入 career-ops？",
@@ -514,6 +549,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
       question: "career-ops 支持哪些 AI 编程 CLI？",
       answer:
         "career-ops 原生支持 11 款 AI 编程 CLI：Claude Code、Cursor、Codex、OpenCode、Pi、Antigravity CLI、Grok Build CLI、Qwen、Kimi、Hermes Agent 和 GitHub Copilot CLI（Gemini CLI 仅作为旧版封装保留）。career-ops 不绑定任何模型：它提供由 CLI 执行的提示词文件，所以你也可以把它接到任何兼容 OpenAI 的端点或本地模型上，无需改动任何代码。当前的完整列表以及每款 CLI 的调用方式，参见支持的 AI CLI。",
+    },
+    {
+      question: "什么是 career-ops Map？",
+      answer:
+        "career-ops Map 是一个免费、共享的职位搜索，职位读取自雇主公开的招聘页面：来自数万家公司的数百万个职位，可以在 career-ops.org/map 按职位、公司、国家或城市搜索。每个结果都链接到原始职位。职位在读取后可能已经关闭，请查看原始职位。在 CLI 中，只要你同意，你的 scan 也可以搜索它；发送的只有你的搜索条件，从不发送你的简历。",
     },
     {
       question: "scan 和 scan:full 有什么区别？",

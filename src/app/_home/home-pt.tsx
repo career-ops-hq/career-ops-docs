@@ -63,10 +63,11 @@ export const homePt: HomeDict = {
       rubrica de cinco dimensões mais uma nota global holística de 1 a 5, gera
       currículos em PDF otimizados para ATS e adaptados a cada vaga, redige
       respostas para as perguntas abertas dos formulários do Greenhouse, do
-      Ashby e do Lever, varre mais de 150 fontes de vagas sem gastar tokens e
-      acompanha o funil em um painel no terminal escrito em Go. Tudo fica no seu
-      computador: {brand('sem nuvem')}, {brand('sem telemetria')},{' '}
-      {brand('sem conta')}. Licença MIT e gratuito para sempre; a única coisa que você talvez pague é o
+      Ashby e do Lever, busca em milhões de vagas com o Map do career-ops e
+      acompanha o funil em um painel no terminal escrito em Go. Seu currículo fica no
+      seu computador. {brand('Sem conta')} e{' '}
+      {brand('sem rastreamento de uso no app')}. O Map compartilhado, só se você
+      disser sim, recebe seus filtros de busca, nunca o seu currículo. Licença MIT e gratuito para sempre; a única coisa que você talvez pague é o
       motor de IA que escolher, e modelos gratuitos e locais também funcionam. Criado por Santiago Fernández
       de Valderrama Aparicio depois de uma busca de emprego real em 2026: 740
       vagas, 68 candidaturas, 12 entrevistas e uma proposta.
@@ -124,12 +125,13 @@ export const homePt: HomeDict = {
   // hero copy is ratified by venture-ops.
   featApplyBody2: 'Você edita, você envia. O assistente nunca clica no seu lugar.',
   featApplyCta: 'Veja como o apply funciona',
-  featScanTitle: 'Mais de 150 fontes de vagas. Zero busca manual.',
+  featScanTitle: 'Milhões de vagas. Zero busca manual.',
   featScanBody: (
     <>
-      Scrapers pré-configurados verificam, quando você quiser,{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">mais de 150 fontes de vagas</a>, entre elas
-      Greenhouse, Ashby e Lever, sem gastar nenhum token de API. Rode{' '}
+      Seu scan pode buscar no{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">Map do career-ops</a>: milhões de vagas de dezenas de
+      milhares de empresas. As vagas do Map chegam pelo script de scan, não pelo seu
+      agente buscando na web. Rode{' '}
       <code className="font-mono text-brand">/career-ops scan</code> e receba uma
       lista ordenada em poucos minutos.
     </>
@@ -148,6 +150,7 @@ export const homePt: HomeDict = {
   openSourceTitle: '100% código aberto.',
   starsWord: 'estrelas',
   forksWord: 'forks',
+  contributorsWord: 'contribuidores',
   repoOfDay: 'Repo do dia nº 1',
   builtByDek: (
     <>
@@ -213,7 +216,7 @@ export const homePt: HomeDict = {
       a: (
         <>
           O career-ops é gratuito para sempre, tem licença MIT e é financiado pela
-          comunidade. Não há plano pago, conta, telemetria nem
+          comunidade. Não há plano pago, conta nem
           recursos premium. Você clona o repositório, configura o seu perfil e
           roda o sistema localmente com a CLI de programação com IA que já usa. A
           sustentabilidade vem de contribuições da comunidade e de patrocínio de
@@ -235,12 +238,12 @@ export const homePt: HomeDict = {
         <>
           O career-ops guarda os seus dados no seu próprio computador, em arquivos
           simples que são seus: currículo, perfil, funil e relatórios são
-          arquivos locais em Markdown e YAML. O career-ops roda inteiramente no
-          seu computador, pela sua CLI de IA: sem conta, sem telemetria, nada é
-          enviado a um servidor do career-ops. As atualizações do sistema nunca
-          tocam na sua camada de dados; essa separação é o Data Contract. Os
-          únicos dados que saem do seu computador são os que a CLI de IA que você
-          escolheu envia ao próprio provedor.
+          arquivos locais em Markdown e YAML. O career-ops roda no seu
+          computador, pela sua CLI de IA, sem conta e sem rastreamento de uso no
+          app. As atualizações do sistema nunca tocam na sua camada de dados; essa
+          separação é o Data Contract. Seu currículo vai do seu computador para o
+          provedor de IA que você escolheu. O Map compartilhado, só se você disser
+          sim, recebe seus filtros de busca, nunca o seu currículo.
         </>
       ),
     },
@@ -286,7 +289,7 @@ export const homePt: HomeDict = {
           O career-ops é de código aberto, tem licença MIT, roda localmente no
           seu computador pela CLI de programação com IA que você já usa e publica
           a rubrica de avaliação completa. Uma pessoa decide cada candidatura;
-          ele nunca envia nada sozinho. Não há conta, telemetria nem assinatura do
+          ele nunca envia nada sozinho. Não há conta nem assinatura do
           próprio career-ops; o único custo recorrente, se houver, é o motor de IA que
           você escolher. Para comparações honestas, lado a lado, com ferramentas
           específicas, veja{' '}
@@ -309,6 +312,14 @@ export const homePt: HomeDict = {
           gastar; o career-ops nunca prende você a um único fornecedor. Uma busca
           de emprego típica roda com o Claude Pro a US$ 20 por mês, mas a escolha
           é sua.
+        </>
+      ),
+    },
+    {
+      q: 'O que é o Map do career-ops?',
+      a: (
+        <>
+          O Map do career-ops é uma busca gratuita e compartilhada de vagas lidas das páginas de carreira públicas dos empregadores: milhões de vagas de dezenas de milhares de empresas, para buscar por cargo, empresa, país ou cidade em <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a>. Cada resultado leva à vaga original. Uma vaga pode ter sido encerrada desde que foi lida, então confira a original. Na CLI, seu scan também pode buscar nele se você disser que sim; só seus filtros de busca são enviados, nunca seu currículo.
         </>
       ),
     },

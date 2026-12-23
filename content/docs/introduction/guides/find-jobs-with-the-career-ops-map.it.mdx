@@ -1,0 +1,50 @@
+---
+title: "Trovare annunci con la Map di career-ops"
+description: "La Map di career-ops è una ricerca gratuita e condivisa di annunci letti dai portali di lavoro pubblici delle aziende. Cerca nel browser o lascia che la tua scansione di career-ops cerchi lì, e guarda cosa viene inviato."
+seoTitle: "Trova annunci con la Map di career-ops: milioni, gratis"
+icon: Globe
+translationHash: b5689b83d824838b
+---
+
+La Map di career-ops è una ricerca gratuita e condivisa di annunci letti dai portali di lavoro pubblici delle aziende: milioni di annunci di decine di migliaia di aziende. Puoi cercare nel browser su [career-ops.org/map](/map), senza account, oppure lasciare che sia la tua scansione di career-ops a cercare per te. Ogni risultato rimanda all'annuncio originale. Un annuncio potrebbe essere stato chiuso dopo la lettura, quindi controlla l'originale.
+
+**In questa pagina:** [Cercare nel browser](#cercare-nel-browser) · [Cercare dalla scansione di career-ops](#cercare-dalla-scansione-di-career-ops) · [Cosa viene inviato](#cosa-viene-inviato) · [Da dove arrivano gli annunci](#da-dove-arrivano-gli-annunci)
+
+## Cercare nel browser [#cercare-nel-browser]
+
+Apri [career-ops.org/map](/map) e scrivi di cosa ti occupi: un ruolo, una competenza o una professione. Poi restringi i risultati:
+
+- **Dove:** scegli un paese o una città, oppure premi **Find my city**. Il browser ti chiede prima il permesso, e le tue coordinate restano nel browser.
+- **Come:** solo da remoto, pubblicati negli ultimi 7 giorni, oppure solo quelli che corrispondono al titolo della posizione.
+- **Confrontare città:** la stessa ricerca in due mercati, fianco a fianco.
+
+Puoi salvare una ricerca sul tuo dispositivo e condividerne il link. La pagina mostra la data del catalogo e quanti annunci contiene.
+
+## Cercare dalla scansione di career-ops [#cercare-dalla-scansione-di-career-ops]
+
+In career-ops 2.0, la tua scansione può cercare anche nella Map, oltre che tra le aziende del tuo elenco. Gli annunci della Map ti arrivano tramite lo script di scansione, non tramite il tuo agente che cerca sul web. Lo script di scansione non consuma token AI.
+
+La Map resta disattivata finché non dici di sì. La prima volta che avvii una scansione, career-ops chiede:
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+Dopo ogni scansione, una ricevuta indica cosa è stato inviato. La scansione aggiunge al massimo 5 nuovi annunci della Map per azienda; gli altri vengono conservati perché tu possa aggiungerli più avanti. La [guida alla scansione](/it/docs/introduction/guides/scan-job-portals#cercare-nella-map-di-career-ops-facoltativo) spiega come attivare o disattivare la Map e come cambiare quel numero.
+
+Quando la scansione è finita, esegui `/career-ops pipeline` per dare un punteggio a ogni nuovo annuncio rispetto al tuo CV, come per qualsiasi altro annuncio della tua pipeline.
+
+## Cosa viene inviato [#cosa-viene-inviato]
+
+- **Dal browser:** la ricerca che fai sulla pagina, come in qualsiasi ricerca su un sito. La pagina conserva l'ultima ricerca, il paese selezionato, le ricerche salvate e le aziende che segui nella memoria del browser, sul tuo dispositivo.
+- **Dalla scansione di career-ops, solo se dici di sì:** i tuoi filtri di ricerca (le parole del tuo filtro sui titoli e, se li imposti, la modalità di lavoro, il tipo di contratto e il paese, più la data da cui cercare). Mai il tuo CV, il tuo profilo o le tue candidature.
+
+I dettagli, compreso cosa conserva il server e per quanto tempo, sono in [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) e nell'informativa sulla privacy: [la pagina della Map](/privacy#map) e [la scansione](/privacy#index-server).
+
+## Da dove arrivano gli annunci [#da-dove-arrivano-gli-annunci]
+
+La Map è costruita a partire da un registro aperto di aziende e dei loro portali di lavoro, che arriva con career-ops in `employers/`. Contiene riferimenti ai portali di lavoro, non annunci: gli annunci vengono letti dal portale di lavoro di ogni azienda.
+
+Chiunque può aggiungere un'azienda: dalla casella nella [pagina della Map](/map), oppure con una pull request, come spiega [Add a company to the career-ops Map](/docs/introduction/guides/add-your-company). Ognuna viene revisionata prima di entrare.
+
+Per aggiungere aziende del registro al tuo elenco di scansione, esegui `node employers-pick.mjs --name <company>`, e aggiungi `--write` per inserirle nel tuo `portals.yml`.

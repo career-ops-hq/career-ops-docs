@@ -53,9 +53,10 @@ export const homeEn: HomeDict = {
       using a five-dimension rubric plus a holistic global score, scoring
       1-5, generates ATS-optimized PDF resumes tailored per role, drafts
       answers to open-ended application questions on Greenhouse, Ashby and Lever
-      forms, scans 150+ job sources zero-token, and tracks the pipeline in a
-      Go-based terminal dashboard. Everything lives on your machine:{' '}
-      {brand('no cloud')}, {brand('no telemetry')}, {brand('no account')}.
+      forms, searches millions of job postings through the career-ops Map, and tracks the pipeline in a
+      Go-based terminal dashboard. Your CV stays on your machine.{' '}
+      {brand('No account')}, and {brand('no usage tracking in the app')}. The
+      shared Map, only if you say yes, gets your search filters, never your CV.
       MIT-licensed and free forever; the only thing you might pay for is the AI
       engine you choose, and free and local models work too. Built by Santiago Fernández de Valderrama Aparicio after a
       real 2026 job search of 740 listings, 68 applications, 12 interviews, and
@@ -108,12 +109,13 @@ export const homeEn: HomeDict = {
   ),
   featApplyBody2: 'You edit, you submit. The assistant never clicks for you.',
   featApplyCta: 'See how apply works',
-  featScanTitle: '150+ job sources. Zero manual searching.',
+  featScanTitle: 'Millions of job postings. Zero manual searching.',
   featScanBody: (
     <>
-      Pre-configured scrapers check{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">150+ job sources</a> on demand, Greenhouse, Ashby and Lever
-      among them — zero API tokens spent. Run{' '}
+      Your scan can search the{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">career-ops Map</a>: millions of job postings from tens
+      of thousands of companies. The Map’s jobs reach you through the scan script, not
+      through your agent searching the web. Run{' '}
       <code className="font-mono text-brand">/career-ops scan</code> and get a
       ranked list back in minutes.
     </>
@@ -131,6 +133,7 @@ export const homeEn: HomeDict = {
   openSourceTitle: '100% Open-Source.',
   starsWord: 'stars',
   forksWord: 'forks',
+  contributorsWord: 'contributors',
   repoOfDay: '#1 Repo of the Day',
   builtByDek: (
     <>
@@ -193,7 +196,7 @@ export const homeEn: HomeDict = {
       a: (
         <>
           career-ops is permanently free, MIT-licensed, and community-funded.
-          There is no paid tier, no account, no telemetry, and no
+          There is no paid tier, no account, and no
           premium features. You clone the repo, configure your profile, and run
           the system locally with whichever AI coding CLI you already use.
           Sustainability comes from community contributions and corporate
@@ -215,10 +218,10 @@ export const homeEn: HomeDict = {
         <>
           career-ops keeps your data on your own machine, in plain files you own: your CV, profile,
           pipeline, and reports are local Markdown and YAML. career-ops runs
-          entirely locally through your AI CLI: no account, no telemetry, nothing
-          uploaded to a career-ops server. System updates never touch your data
-          layer; that separation is the Data Contract. The only data that leaves
-          your computer is whatever your chosen AI CLI sends to its own provider.
+          locally through your AI CLI, with no account and no usage tracking in the
+          app. System updates never touch your data layer; that separation is the
+          Data Contract. Your CV goes from your machine to the AI provider you chose.
+          The shared Map, only if you say yes, gets your search filters, never your CV.
         </>
       ),
     },
@@ -261,7 +264,7 @@ export const homeEn: HomeDict = {
           career-ops is open source and MIT-licensed, runs locally on your own
           machine through whichever AI coding CLI you already use, and publishes
           its full evaluation rubric. A human stays in the loop on every
-          application; it never auto-submits. There is no account, no telemetry,
+          application; it never auto-submits. There is no account
           and no subscription to career-ops itself; the only recurring cost, if any, is
           the AI engine you choose. For honest, side-by-side comparisons with specific
           tools, see{' '}
@@ -282,6 +285,14 @@ export const homeEn: HomeDict = {
           the CLI that fits their existing subscription and cost preferences —
           career-ops never locks you to one provider. A typical job search runs on
           Claude Pro at $20/month, but the choice is yours.
+        </>
+      ),
+    },
+    {
+      q: 'What is the career-ops Map?',
+      a: (
+        <>
+          The career-ops Map is a free, shared search of job postings read from employers&apos; public job boards: millions of postings from tens of thousands of companies, searchable by role, company, country or city at <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a>. Every result links to the original posting. A posting may have closed since it was read, so check the original. In the CLI, your scan can search it too if you say yes; only your search filters are sent, never your CV.
         </>
       ),
     },

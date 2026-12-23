@@ -3,7 +3,7 @@ title: 快速开始
 description: "大约十五分钟上手 career-ops：安装这个开源的 AI 求职系统，打开你的 AI CLI，评估你的第一个职位。无需编程。"
 seoTitle: "career-ops 快速上手：几分钟完成安装，用 AI 扫描你的第一个职位"
 icon: Rocket
-translationHash: a1ac86db5bf5c50e
+translationHash: 11bc3de14308df07
 localized: true
 translatedFrom: /docs
 ---
@@ -124,7 +124,9 @@ npx playwright install chromium
 </Tabs>
 
 <Callout title="需要用到你的个人资料时，才会开始初始引导">
-  在你第一次评估职位，或运行其他需要你个人资料的工作流之前，career-ops 智能体会检查你的设置，必要时进行一段简短的初始引导对话。你也可以直接让它开始初始引导。它会询问你的简历、你的目标职位类型、薪资范围以及工作地点偏好。你用日常语言回答，智能体会替你写好配置文件。整个过程大约需要两到三分钟。浏览工作区、审查代码或诊断你的设置，都不会触发初始引导，也不会创建个人资料文件。
+  在你第一次评估职位，或运行其他需要你个人资料的工作流之前，career-ops 智能体会检查你的设置，必要时进行一段简短的初始引导对话。你也可以直接让它开始初始引导。它会询问你的简历、你的目标职位类型、薪资范围以及你可以在哪里工作。你用日常语言回答，智能体会替你写好配置文件。
+
+  你可以在哪里工作：从 career-ops 2.0 起，它会询问你可以在哪个国家（或哪些城市）工作，以及你是否愿意接受面向你所在地区开放的远程职位。你的回答会成为扫描用的地点过滤器，保存在 `portals.yml` 中。如果你在哪里都可以工作，就不会写入过滤器。只写了“Remote”、没有注明国家的职位，无法通过按国家设置的过滤器。整个过程大约需要两到三分钟。浏览工作区、审查代码或诊断你的设置，都不会触发初始引导，也不会创建个人资料文件。
 
   开发者须知：设置检查的命令是 `node doctor.mjs --json`，它只读取、不写入。初始引导会通过 `node doctor.mjs --json --init-templates`，根据模板创建缺失的个性化文件（`modes/_profile.md`、`modes/_custom.md`、`modes/_brief.md` 和 `voice-dna.md`），并且绝不会覆盖你已有的文件。
 </Callout>
@@ -267,7 +269,7 @@ npx playwright install chromium
     最初几次评估会比较粗糙，因为系统还不太了解你。每次评估之后，告诉你的 AI 助手它哪里判断错了。例如：“*这个分数太高了，我没有任何 Kubernetes 经验。*”它会从中学习并做出调整。
   </Accordion>
   <Accordion title="其他问题">
-    直接问你的 AI 助手：“*我的设置出了什么问题？*”如果它无法诊断，运行 `npm run doctor` 进行全面的健康检查。
+    直接问你的 AI 助手：“*我的设置出了什么问题？*”如果它无法诊断，运行 `npm run doctor` 进行全面的健康检查。要检查你自己的数据（例如已投递却没有存档职位描述的申请），运行 `node doctor.mjs --check-data`：它只读取、不写入。
   </Accordion>
 </Accordions>
 

@@ -1,0 +1,68 @@
+---
+title: "Add a company to the career-ops Map"
+description: "Anyone can add a company to the career-ops Map with a pull request to the employer registry: one file with its job board. What to write, what gets in, and what becomes public."
+seoTitle: "Add a company to the career-ops Map: one pull request to the employer registry"
+icon: Building2
+---
+
+Anyone can add a company to the career-ops Map with a pull request to the employer registry on GitHub. You add one file with the company's job board, a maintainer reviews it, and once it is merged its job boards count toward the community figure on [the map's page](/map). Before you start: your GitHub username becomes public with the contribution.
+
+**On this page:** [What the registry holds](#what-the-registry-holds) · [Add a company from the browser](#add-a-company-from-the-browser) · [Add a list of companies](#add-a-list-of-companies) · [What gets in](#what-gets-in) · [What becomes public](#what-becomes-public) · [After the pull request](#after-the-pull-request) · [If you are the employer](#if-you-are-the-employer)
+
+## What the registry holds
+
+The employer registry is a list of pointers: an employer, the system it hires with (Greenhouse, Lever, Ashby, Workday and many more) and its job board on that system. It holds no job postings and no data about the people searching for jobs. The only person named in it is the contributor, by GitHub username. career-ops reads the postings from the employer's job board.
+
+## Add a company from the browser
+
+You need a GitHub account, nothing else.
+
+1. Open [`employers/`](https://github.com/career-ops-hq/career-ops/tree/main/employers) in the career-ops repository and choose **Add file**, then **Create new file**.
+2. Name the file `inbox/<date>-<your-github-username>.ndjson`, with today's date and your username in lowercase. For example: `inbox/2026-12-15-octocat.ndjson`.
+3. Write one line per job board, like these:
+
+```json title="inbox/2026-12-15-octocat.ndjson"
+{"ats":"greenhouse","board":"vercel","name":"Vercel","website":"vercel.com"}
+{"ats":"ashby","board":"DeepL","name":"DeepL"}
+```
+
+`ats` is the system the company hires with, `board` is the board's id as it appears in its address, and `name` is the employer's name. `website` is optional. The board `job-boards.greenhouse.io/vercel` is `greenhouse` and `vercel`.
+
+4. Commit the file to a new branch and open the pull request.
+
+The [registry's README](https://github.com/career-ops-hq/career-ops/blob/main/employers/README.md#contributing-boards) has the id format for every system it accepts, and the rules for a second contribution on the same day.
+
+## Add a list of companies
+
+If you have a list of job board addresses, the importer in the career-ops repository writes the file for you. Run it from a copy of the repository:
+
+```bash title="Terminal"
+node seeds/employers-import.mjs boards.csv --login <your-github-username>
+node seeds/employers-validate.mjs
+```
+
+The list is a CSV with a `url` column, or plain text with one address per line. Addresses it cannot read go to a separate file with the reason, never into the contribution. It makes no network request. Check the names it fills in, then commit only the new files in `employers/inbox/` and open the pull request.
+
+## What gets in
+
+A job board gets in when it is on one of the systems the registry accepts and its address is on that system's site. These do not get in:
+
+- a careers site on the employer's domain, even when an accepted system runs it;
+- job aggregators and sites that repost jobs;
+- lists taken from sites that need a login, or from LinkedIn or Indeed;
+- a long list without a written note of where it came from.
+
+A board the registry already has is skipped, so a duplicate does no harm.
+
+## What becomes public
+
+- **Your GitHub username.** It is in the file name, in the contribution's record and in the registry's changelog credit. A pull request is public: anyone who looks at it sees who opened it.
+- **What you add.** By opening the pull request you license the boards under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), you allow the maintainer to also distribute them under ODbL 1.0 or CC0, and you confirm that no contract stops the list from being shared and that it holds no personal data.
+
+## After the pull request
+
+A check runs on the new file, a maintainer reviews it and merges it, and then folds it into the registry with your credit. Once it is folded in, its job boards count toward the community figure on [the map's page](/map).
+
+## If you are the employer
+
+An employer can ask for its job board to be removed with the [removal form](https://github.com/career-ops-hq/career-ops/issues/new?template=employer-removal.yml). Within 72 hours a maintainer marks it as retired. From then on career-ops stops reading the board, and the map leaves it out from its next update.

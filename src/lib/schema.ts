@@ -244,6 +244,13 @@ export async function siteSchema() {
           'Open-source AI job search agent. Open source, CLI-agnostic, runs locally.',
         inLanguage: ['en', 'es', 'fr', 'de', 'pt', 'it', 'zh', 'tr'],
         publisher: { '@id': ORGANIZATION_ID },
+        // The Map is part of the site, not a separate entity (search-ops, 16-dic).
+        hasPart: {
+          '@type': 'WebPage',
+          '@id': 'https://career-ops.org/map',
+          url: 'https://career-ops.org/map',
+          name: 'career-ops Map',
+        },
         identifier: WIKIDATA_SOFTWARE_IDENTIFIER,
         sameAs: SOFTWARE_SAMEAS,
         potentialAction: {
@@ -343,6 +350,12 @@ export async function siteSchema() {
         slogan: MANIFESTO,
         url: 'https://career-ops.org',
         applicationCategory: 'DeveloperApplication',
+        featureList: [
+          'career-ops Map: search millions of job postings from tens of thousands of companies (https://career-ops.org/map)',
+          'Score each job against your CV before you apply',
+          'Tailored, ATS-friendly CV for each role',
+          'Pipeline tracking in a terminal dashboard',
+        ],
         operatingSystem: 'Linux, macOS, Windows',
         creator: { '@id': PERSON_ID },
         author: { '@id': PERSON_ID },
@@ -449,7 +462,7 @@ export function methodologySchema() {
             name: 'Is career-ops free? What is the business model?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'career-ops is permanently free, MIT-licensed, and community-funded. There is no paid tier, no account, no telemetry, and no premium features. You clone the repo, configure your profile, and run the system locally with whichever AI coding CLI you already use. Sustainability comes from community contributions and corporate sponsorship through the project’s collective on Open Collective — not from premium tiers, paid features, or data. Funding is held by the project’s fiscal host, Open Source Collective, on a public ledger, and goes to maintenance, security fixes, releases, and documentation. See career-ops.org/sustain for details.',
+              text: 'career-ops is permanently free, MIT-licensed, and community-funded. There is no paid tier, no account, and no premium features. You clone the repo, configure your profile, and run the system locally with whichever AI coding CLI you already use. Sustainability comes from community contributions and corporate sponsorship through the project’s collective on Open Collective — not from premium tiers, paid features, or data. Funding is held by the project’s fiscal host, Open Source Collective, on a public ledger, and goes to maintenance, security fixes, releases, and documentation. See career-ops.org/sustain for details.',
             },
           },
           {
