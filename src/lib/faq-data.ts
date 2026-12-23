@@ -29,7 +29,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Where does my data live?",
       answer:
-        "career-ops keeps your data on your machine, in plain files you own — your CV, profile, pipeline and reports are local Markdown/YAML. The shared Map, only if you say yes, gets your search filters, never your CV. System updates never touch your data layer (cv.md, config/, data/, reports/, output/): that separation is the Data Contract, and every update honors it.",
+        "career-ops keeps your data on your machine, in plain files you own — your CV, profile, pipeline and reports are local Markdown/YAML. The shared Map, only if you say yes, gets your search filters, never your CV. System updates preserve user-owned files in your data layer (cv.md, config/, data/, reports/, output/). The updater may create or replace only system-owned scaffolds: the .gitkeep files, and the README.md in documents/, interview-prep/sessions/ and writing-samples/. It never modifies your other files. That separation is the Data Contract, and every update honors it.",
     },
     {
       question: "How do I give career-ops my CV?",
@@ -101,7 +101,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Wo liegen meine Daten?",
       answer:
-        "career-ops speichert deine Daten auf deinem Rechner, in einfachen Dateien, die dir gehören — dein Lebenslauf, dein Profil, deine Pipeline und deine Reports sind lokale Markdown-/YAML-Dateien. Die gemeinsame Map bekommt deine Suchfilter nur, wenn du zustimmst, nie deinen Lebenslauf. System-Updates rühren deine Datenschicht (cv.md, config/, data/, reports/, output/) nie an: Diese Trennung ist der Data Contract, und jedes Update hält sich daran.",
+        "career-ops speichert deine Daten auf deinem Rechner, in einfachen Dateien, die dir gehören — dein Lebenslauf, dein Profil, deine Pipeline und deine Reports sind lokale Markdown-/YAML-Dateien. Die gemeinsame Map bekommt deine Suchfilter nur, wenn du zustimmst, nie deinen Lebenslauf. System-Updates lassen nutzereigene Dateien in deiner Datenschicht unangetastet (cv.md, config/, data/, reports/, output/). Der Updater darf nur systemeigene Platzhalter erstellen oder ersetzen: die .gitkeep-Dateien und die README.md in documents/, interview-prep/sessions/ und writing-samples/. Andere Dateien verändert er nie. Diese Trennung ist der Data Contract, und jedes Update hält sich daran.",
     },
     {
       question: "Wie gebe ich career-ops meinen Lebenslauf?",
@@ -173,7 +173,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "¿Dónde se guardan mis datos? ¿career-ops es privado?",
       answer:
-        "career-ops guarda tus datos en tu máquina, en archivos planos que son tuyos — tu CV, tu perfil, tu pipeline y tus informes son Markdown/YAML locales. El Map compartido, solo si dices que sí, recibe tus filtros de búsqueda, nunca tu CV. Las actualizaciones del sistema nunca tocan tu capa de datos (cv.md, config/, data/, reports/, output/): esa separación es el Data Contract, y todas las actualizaciones lo respetan.",
+        "career-ops guarda tus datos en tu máquina, en archivos planos que son tuyos — tu CV, tu perfil, tu pipeline y tus informes son Markdown/YAML locales. El Map compartido, solo si dices que sí, recibe tus filtros de búsqueda, nunca tu CV. Las actualizaciones del sistema conservan los archivos que te pertenecen en tu capa de datos (cv.md, config/, data/, reports/, output/). El actualizador solo puede crear o reemplazar los archivos de estructura que pertenecen al sistema: los archivos .gitkeep y el README.md de documents/, interview-prep/sessions/ y writing-samples/. Nunca modifica tus otros archivos. Esa separación es el Data Contract, y todas las actualizaciones lo respetan.",
     },
     {
       question: "¿Cómo le doy mi CV a career-ops?",
@@ -245,7 +245,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Mes données restent-elles sur mon ordinateur ? career-ops est-il privé ?",
       answer:
-        "career-ops conserve vos données sur votre machine, dans des fichiers en clair qui vous appartiennent — votre CV, votre profil, votre pipeline et vos rapports sont des fichiers Markdown/YAML locaux. Le Map partagé, seulement si vous dites oui, reçoit vos filtres de recherche, jamais votre CV. Les mises à jour du système ne touchent jamais votre couche de données (cv.md, config/, data/, reports/, output/) : cette séparation est le Data Contract, et chaque mise à jour la respecte.",
+        "career-ops conserve vos données sur votre machine, dans des fichiers en clair qui vous appartiennent — votre CV, votre profil, votre pipeline et vos rapports sont des fichiers Markdown/YAML locaux. Le Map partagé, seulement si vous dites oui, reçoit vos filtres de recherche, jamais votre CV. Les mises à jour du système préservent les fichiers qui vous appartiennent dans votre couche de données (cv.md, config/, data/, reports/, output/). Le programme de mise à jour peut uniquement créer ou remplacer les fichiers de structure appartenant au système : les fichiers .gitkeep, et le README.md de documents/, interview-prep/sessions/ et writing-samples/. Il ne modifie jamais vos autres fichiers. Cette séparation est le Data Contract, et chaque mise à jour la respecte.",
     },
     {
       question: "Comment importer mon CV dans career-ops ?",
@@ -538,7 +538,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "我的数据保存在哪里？",
       answer:
-        "career-ops 把你的数据保存在你自己的电脑上，所有数据都是归你所有的纯文本文件。你的简历、个人资料、pipeline 和报告都是 Markdown/YAML 文件，默认保存在本地。共享的 Map 只有在你同意时才会收到你的搜索筛选条件，绝不会收到你的简历。系统更新从不触碰你的数据层（cv.md、config/、data/、reports/、output/）：这种分离就是数据契约（Data Contract），每一次更新都会遵守它。",
+        "career-ops 把你的数据保存在你自己的电脑上，所有数据都是归你所有的纯文本文件。你的简历、个人资料、pipeline 和报告都是 Markdown/YAML 文件，默认保存在本地。共享的 Map 只有在你同意时才会收到你的搜索筛选条件，绝不会收到你的简历。系统更新会保留数据层中归你所有的文件（cv.md、config/、data/、reports/、output/）。更新程序只会创建或替换系统所有的占位文件：.gitkeep 文件，以及 documents/、interview-prep/sessions/ 和 writing-samples/ 中的 README.md，不会修改你的其他文件。这种分离就是数据契约（Data Contract），每一次更新都会遵守它。",
     },
     {
       question: "怎么把简历导入 career-ops？",
