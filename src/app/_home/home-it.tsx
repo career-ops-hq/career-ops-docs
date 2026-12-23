@@ -81,6 +81,9 @@ export const homeIt: HomeDict = {
     </>
   ),
   tryItOut: 'Provalo',
+  waitlistPrompt: 'Preferisci non usare il terminale?',
+  waitlistLabel: 'Iscriviti alla lista d’attesa per una versione web →',
+  waitlistHref: '/it/waitlist?ref=home-it',
   runsCommand: (
     <>
       Ti serve una CLI di programmazione AI come motore. Non hai ancora

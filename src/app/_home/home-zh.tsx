@@ -75,6 +75,9 @@ export const homeZh: HomeDict = {
     </>
   ),
   tryItOut: '试一试',
+  waitlistPrompt: '不想用终端？',
+  waitlistLabel: '加入网页版的候补名单 →',
+  waitlistHref: '/zh/waitlist?ref=home-zh',
   runsCommand: (
     <>
       它需要一款 AI 编程 CLI 作为引擎。还没有配置 AI？
