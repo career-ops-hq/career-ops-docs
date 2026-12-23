@@ -431,8 +431,9 @@ export default function MethodologyPage() {
                 ) but no implementation has shipped.
               </li>
               <li>
-                <strong>No cloud data storage.</strong> career-ops itself is local code. The
-                only cloud touch is whichever LLM CLI the user picked. Local-only Ollama is
+                <strong>Your files stay local.</strong> career-ops itself is local code. Your CV
+                goes only to whichever LLM CLI the user picked. The shared Map, only if the
+                user says yes, gets search filters, never the CV. Local-only Ollama is
                 pending (
                 <a
                   href="https://github.com/career-ops-hq/career-ops/pull/561"
@@ -518,7 +519,7 @@ export default function MethodologyPage() {
 
             <FaqItem question="Is career-ops free? What is the business model?">
               career-ops is permanently free, MIT-licensed, and community-funded. There is no
-              paid tier, no account, no telemetry, and no premium features. You
+              paid tier, no account, and no premium features. You
               clone the repo, configure your profile, and run the system locally with
               whichever AI coding CLI you already use. Sustainability comes from community
               contributions and corporate sponsorship through the project&rsquo;s collective
@@ -533,6 +534,26 @@ export default function MethodologyPage() {
               </a>{' '}
               for details.
             </FaqItem>
+
+            <p className="mt-3 text-fd-foreground/90 leading-relaxed">
+              <strong className="text-fd-foreground">
+                career-ops is free and open source (MIT).
+              </strong>{' '}
+              The license lets anyone use, change and even sell copies, but the project does not
+              charge for career-ops, and nobody sells it on its behalf. The official sources are{' '}
+              <a
+                href="https://github.com/career-ops-hq/career-ops"
+                className="text-fd-foreground underline underline-offset-2"
+              >
+                github.com/career-ops-hq/career-ops
+              </a>{' '}
+              and{' '}
+              <a href="/" className="text-fd-foreground underline underline-offset-2">
+                career-ops.org
+              </a>
+              . The job-search numbers on this site are those of the author, Santiago Fernández de
+              Valderrama Aparicio. He has not agreed to their use to promote any other product.
+            </p>
 
             <FaqItem question="How is career-ops different from Indeed AI or LinkedIn AI?">
               Indeed and LinkedIn AI features sit on the recruiter side of the table — they help

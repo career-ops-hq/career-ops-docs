@@ -61,9 +61,9 @@ export const homeZh: HomeDict = {
       编程 CLI：Claude Code、OpenCode、Codex、GitHub Copilot 等。career-ops
       从不替你提交申请。由你点击提交。它采用一套含五个维度及一项整体综合评分（1-5
       分）的评分标准，对照你的简历评估职位，为每个职位生成针对 ATS 优化的定制 PDF 简历，为
-      Greenhouse、Ashby 和 Lever 表单中的开放式问题起草答案，零 token 扫描 150 多个职位来源，并在一个用
-      Go 编写的终端仪表板里跟踪整个求职流程。你的文件默认保存在你的电脑上：{brand('没有云端')}、
-      {brand('没有遥测')}、{brand('不用注册账号')}。采用 MIT 许可证，永久免费；你唯一可能需要付费的是你选择的 AI
+      Greenhouse、Ashby 和 Lever 表单中的开放式问题起草答案，通过 career-ops Map 搜索数百万个职位，并在一个用
+      Go 编写的终端仪表板里跟踪整个求职流程。你的简历留在你的电脑上。{brand('不用注册账号')}，
+      {brand('应用内不跟踪使用情况')}。共享的 Map 只有在你同意时才会收到你的搜索筛选条件，绝不会收到你的简历。采用 MIT 许可证，永久免费；你唯一可能需要付费的是你选择的 AI
       引擎，而且免费模型和本地模型也能用。由 Santiago Fernández de Valderrama Aparicio 在 2026 年一次真实的求职之后打造：740
       个职位、68 份申请、12 次面试、1 份 offer。
     </>
@@ -115,12 +115,12 @@ export const homeZh: HomeDict = {
   // ratified by venture-ops (15 Oct 2026).
   featApplyBody2: '你修改，你提交。助手从不替你点击。',
   featApplyCta: '看看 apply 怎么用',
-  featScanTitle: '150 多个职位来源。无需手动搜索。',
+  featScanTitle: '数百万个职位。无需手动搜索。',
   featScanBody: (
     <>
-      预先配置好的抓取器会在你需要时检查{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">150 多个职位来源</a>，包括
-      Greenhouse、Ashby 和 Lever，不消耗任何 API token。运行{' '}
+      你的 scan 可以搜索{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">career-ops Map</a>：来自数万家公司的数百万个职位。
+      Map 的职位通过 scan 脚本送到你手上，而不是让你的智能体去网上搜索。运行{' '}
       <code className="font-mono text-brand">/career-ops scan</code>
       ，几分钟内就能拿到一份排好序的列表。
     </>
@@ -137,6 +137,7 @@ export const homeZh: HomeDict = {
   openSourceTitle: '100% 开源。',
   starsWord: 'stars',
   forksWord: 'forks',
+  contributorsWord: '贡献者',
   repoOfDay: '当日热门仓库第 1 名',
   builtByDek: (
     <>
@@ -195,7 +196,7 @@ export const homeZh: HomeDict = {
       q: 'career-ops 免费吗？项目靠什么维持？',
       a: (
         <>
-          career-ops 永久免费，采用 MIT 许可证，由社区资助。没有付费版本、账号、遥测，也没有高级功能。你克隆仓库、配置个人资料，然后用你已经在用的
+          career-ops 永久免费，采用 MIT 许可证，由社区资助。没有付费版本、账号，也没有高级功能。你克隆仓库、配置个人资料，然后用你已经在用的
           AI 编程 CLI 在本地运行这套系统。项目的可持续性来自社区贡献，以及企业通过项目在
           Open Collective 上的集体账户提供的赞助，而不是来自高级版本、付费功能或数据。资金由项目的财务托管方
           Open Source Collective 保管，账目公开，用于维护、安全修复、版本发布和文档。详情见{' '}
@@ -211,9 +212,9 @@ export const homeZh: HomeDict = {
       a: (
         <>
           career-ops 把你的数据保存在你自己的电脑上，存成归你所有的普通文件：你的简历、个人资料、求职流程和报告都是本地的
-          Markdown 和 YAML 文件。career-ops 通过你的 AI CLI 完全在本地运行：没有账号，没有遥测，不会上传到任何
-          career-ops 服务器。系统更新从不触碰你的数据层；这种分离就是 Data
-          Contract。唯一会离开你电脑的数据，是你选择的 AI CLI 发送给它自己的提供商的内容。
+          Markdown 和 YAML 文件。career-ops 通过你的 AI CLI 在本地运行，不用注册账号，应用内也不跟踪使用情况。
+          系统更新从不触碰你的数据层；这种分离就是 Data Contract。你的简历从你的电脑发送给你选择的
+          AI 提供商。共享的 Map 只有在你同意时才会收到你的搜索筛选条件，绝不会收到你的简历。
         </>
       ),
     },
@@ -249,7 +250,7 @@ export const homeZh: HomeDict = {
       a: (
         <>
           career-ops 是开源的，采用 MIT 许可证，通过你已经在用的 AI 编程 CLI 在你的电脑上本地运行，并公开完整的评分标准。每一份申请都由人来决定；career-ops
-          从不自己提交任何东西。career-ops 没有账号、遥测或订阅；唯一可能的持续成本是你选择的 AI
+          从不自己提交任何东西。career-ops 没有账号或订阅；唯一可能的持续成本是你选择的 AI
           引擎。和具体工具的诚实并排对比，请看{' '}
           <a href="/compare" className="text-fd-foreground hover:underline underline-offset-2">
             career-ops.org/compare
@@ -267,6 +268,14 @@ export const homeZh: HomeDict = {
           是旧版封装）。同一套模式文件在所有 CLI 上运行。每个人都可以选择最适合自己现有订阅和预算的
           CLI；career-ops 从不把你绑定在某一家厂商上。一次典型的求职用每月 $20 的 Claude Pro
           就够了，但选择权在你。
+        </>
+      ),
+    },
+    {
+      q: '什么是 career-ops Map？',
+      a: (
+        <>
+          career-ops Map 是一个免费、共享的职位搜索，职位读取自雇主公开的招聘页面：来自数万家公司的数百万个职位，可以在 <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a> 按职位、公司、国家或城市搜索。每个结果都链接到原始职位。职位在读取后可能已经关闭，请查看原始职位。在 CLI 中，只要你同意，你的 scan 也可以搜索它；发送的只有你的搜索条件，从不发送你的简历。
         </>
       ),
     },

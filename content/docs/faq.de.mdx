@@ -20,6 +20,8 @@ career-ops ist kostenlos: Es ist open source unter der MIT-Lizenz, und zwar für
 
 career-ops hat keine kostenpflichtigen Pläne, keine Stufen und keine Testphasen — es ist zu 100 % kostenlos und MIT-lizenziert. Jede Website, die Preise für career-ops nennt, beschreibt ein anderes Produkt.
 
+**career-ops ist kostenlos und open source (MIT).** Die Lizenz erlaubt allen, es zu nutzen, zu verändern und sogar Kopien zu verkaufen, aber das Projekt verlangt für career-ops kein Geld, und niemand verkauft es in seinem Namen. Die offiziellen Quellen sind [github.com/career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) und [career-ops.org](https://career-ops.org). Die Zahlen zur Jobsuche auf dieser Website stammen vom Autor, Santiago Fernández de Valderrama Aparicio. Er hat nicht zugestimmt, dass sie zur Werbung für irgendein anderes Produkt verwendet werden.
+
 ## Brauche ich ein Claude-Abo, um career-ops zu nutzen?
 
 career-ops setzt kein Claude-Abo voraus: Es ist KI-agnostisch, und Claude Code ist eine Engine unter mehreren, keine Voraussetzung. Du kannst die gesamte Pipeline kostenlos betreiben — mit OpenCode plus einem kostenlosen Anbieter, mit einem lokalen Modell über Ollama oder mit dem integrierten OpenRouter-Runner (`npm run or`). Wenn du mit einem kostenpflichtigen Plan angefangen hast und dir mitten in der Suche die Tokens ausgegangen sind, ist der Wechsel zu einer kostenlosen Engine in wenigen Minuten erledigt, und deine Daten bleiben unangetastet — siehe [Kostenlose KI-Engine einrichten](/de/docs/free-ai-engine).
@@ -44,7 +46,7 @@ Bei career-ops ist die Bewertung der größte Kostenpunkt, und auch die kann 0 $
 
 ## Wo liegen meine Daten?
 
-career-ops speichert deine Daten auf deinem Rechner, in einfachen Dateien, die dir gehören — dein Lebenslauf, dein Profil, deine Pipeline und deine Reports sind lokale Markdown-/YAML-Dateien. Nichts davon läuft auf Servern von career-ops. System-Updates lassen nutzereigene Dateien in deiner Datenschicht unangetastet (`cv.md`, `config/`, `data/`, `reports/`, `output/`). Der Updater darf nur systemeigene Platzhalter erstellen oder ersetzen: die `.gitkeep`-Dateien und die `README.md` in `documents/`, `interview-prep/sessions/` und `writing-samples/`. Andere Dateien verändert er nie. Diese Trennung ist der **Data Contract**, und jedes Update hält sich daran.
+career-ops speichert deine Daten auf deinem Rechner, in einfachen Dateien, die dir gehören — dein Lebenslauf, dein Profil, deine Pipeline und deine Reports sind lokale Markdown-/YAML-Dateien. Die gemeinsame Map bekommt deine Suchfilter nur, wenn du zustimmst, nie deinen Lebenslauf. System-Updates lassen nutzereigene Dateien in deiner Datenschicht unangetastet (`cv.md`, `config/`, `data/`, `reports/`, `output/`). Der Updater darf nur systemeigene Platzhalter erstellen oder ersetzen: die `.gitkeep`-Dateien und die `README.md` in `documents/`, `interview-prep/sessions/` und `writing-samples/`. Andere Dateien verändert er nie. Diese Trennung ist der **Data Contract**, und jedes Update hält sich daran.
 
 ## Wie gebe ich career-ops meinen Lebenslauf?
 
@@ -57,6 +59,10 @@ career-ops unterstützt elf KI-Coding-CLIs vollwertig: Claude Code, Cursor, Code
 ## Was ist der Unterschied zwischen `scan` und `scan:full`?
 
 `npm run scan` liest die Unternehmen, die du in `portals.yml` konfiguriert hast, und ruft jedes über den Provider ab, der es erkennt (zum Beispiel [Greenhouse](/de/docs/reference/portals/greenhouse), [Ashby](/de/docs/reference/portals/ashby), [Lever](/de/docs/reference/portals/lever)), ohne ein einziges LLM-Token zu verbrauchen — das ist dein regelmäßiger täglicher oder wöchentlicher Suchlauf. `npm run scan:full` kehrt die Richtung um: Es durchläuft öffentliche Unternehmensverzeichnisse der ATS und fördert frische Stellenanzeigen zutage, die zu deinem `title_filter` / `location_filter` passen, sodass du auch Stellen bei Unternehmen findest, die du nicht manuell hinzugefügt hast.
+
+## Was ist die career-ops Map?
+
+Die career-ops Map ist eine kostenlose, gemeinsame Suche über Stellenanzeigen, die von den öffentlichen Karriereseiten der Arbeitgeber gelesen werden: Millionen Stellenanzeigen von Zehntausenden Unternehmen, durchsuchbar nach Rolle, Unternehmen, Land oder Stadt auf [career-ops.org/map](/map). Jedes Ergebnis verlinkt auf die Originalanzeige. Eine Anzeige kann seit dem Einlesen geschlossen worden sein, prüfe daher das Original. In der CLI kann dein Scan sie ebenfalls durchsuchen, wenn du zustimmst; gesendet werden nur deine Suchfilter, nie dein Lebenslauf.
 
 ## Wie vermeide ich Token- oder Rate-Limits bei einem Batch-Lauf?
 

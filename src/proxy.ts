@@ -1,57 +1,36 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
+import { docsContentRoute, docsRoute } from '@/lib/shared';
 
-// Agent-facing content negotiation for /docs/**.
+// Agent-facing content negotiation for the English /docs/**.
 //
-// AI agents (Claude Code, Codex, ChatGPT, Perplexity) reach for markdown two
-// ways that the site silently 404'd or returned HTML for until 2026-07-22:
-//   1. `<docs-url>.md`        — append `.md` to a docs URL (the pattern behind
-//                               ~59% of agent format-404s in the Mintlify
-//                               docs-url-discovery bench).
-//   2. `Accept: text/markdown` — HTTP content negotiation.
-// Both resolve to the clean markdown mirror at /llms.mdx/docs/<slug>/content.md
-// (see src/app/llms.mdx/docs), which returns text/markdown + X-Robots-Tag:
-// noindex so the raw markdown never competes with the canonical HTML in search.
+// AI agents reach for markdown two ways, each with its own mechanism:
+//   1. `<docs-url>.md`          a `beforeFiles` rewrite in next.config.mjs.
+//   2. `Accept: text/markdown`  this file.
+// Both end at the markdown mirror, /llms.mdx/docs/<slug>/content.md, which
+// answers text/markdown + X-Robots-Tag: noindex. Browsers never list a markdown
+// type in Accept, so people always get the HTML page.
 //
-// Split by mechanism, each using the right tool: `<docs-url>.md` is a
-// next.config `beforeFiles` rewrite (a routing rewrite fires deterministically
-// for file-extension paths — middleware interception of `.md` proved
-// unreliable across the Next 16 middleware→proxy migration, 404'ing on the
-// `.md` before reaching the mirror). This proxy handles ONLY the Accept header,
-// which a static rewrite cannot read.
+// A client may use both at once: Claude Code asks for `text/markdown` in Accept
+// on `.md` URLs too. This file must leave those to the rewrite, or it asks the
+// mirror for a page called "faq.md" and the agent gets a 404.
 //
-// Humans are never affected: a browser always lists `text/html` in Accept and
-// never appends `.md`, so neither path fires for them. (search-ops audits
-// audit-capa-agentica-2026-W30 §2 + audit-md-calidad-2026-W30.)
+// This must stay the ONLY proxy file. Until 2026-12-22 there was a second one at
+// the repo root; Next.js ran that one and ignored this one without a warning.
+// Locales negotiate in next.config.mjs, not here.
 
-const DOCS_PREFIX = '/docs/';
+const { rewrite: toMirror } = rewritePath(
+  `${docsRoute}{/*path}`,
+  `${docsContentRoute}{/*path}/content.md`,
+);
 
-function mirrorRewrite(req: NextRequest, slug: string): NextResponse {
-  const url = req.nextUrl.clone();
-  url.search = '';
-  // Mirror route expects the last segment to be `content.md`; a leading slug
-  // may be empty (the /docs index) or nested (reference/modes).
-  url.pathname = `/llms.mdx/docs/${slug ? `${slug}/` : ''}content.md`;
-  return NextResponse.rewrite(url);
-}
-
-function prefersMarkdown(accept: string | null): boolean {
-  if (!accept) return false;
-  // Fire only when markdown is explicitly requested AND html is not — i.e. a
-  // programmatic client. Browsers and Next's own RSC requests never match.
-  return accept.includes('text/markdown') && !accept.includes('text/html');
-}
-
-export function proxy(req: NextRequest): NextResponse {
-  const { pathname } = req.nextUrl;
-
-  // `<docs-url>.md` is served by the next.config rewrite → the markdown mirror.
-  // Leave it for the routing layer (see the file header for why).
+export function proxy(request: NextRequest): NextResponse {
+  const { pathname } = request.nextUrl;
   if (pathname.endsWith('.md')) return NextResponse.next();
 
-  // `Accept: text/markdown` on a docs URL → the markdown mirror.
-  if (prefersMarkdown(req.headers.get('accept'))) {
-    const slug = pathname === '/docs' ? '' : pathname.slice(DOCS_PREFIX.length);
-    return mirrorRewrite(req, slug);
+  if (isMarkdownPreferred(request)) {
+    const mirror = toMirror(pathname);
+    if (mirror) return NextResponse.rewrite(new URL(mirror, request.nextUrl));
   }
 
   return NextResponse.next();

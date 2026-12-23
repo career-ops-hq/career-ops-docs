@@ -24,6 +24,8 @@ career-ops 是免费的：它基于 MIT 许可证开源，永久免费。唯一�
 
 career-ops 没有付费计划，没有分级套餐，也没有试用期。它 100% 免费，采用 MIT 许可证。任何介绍 career-ops 定价的网站，说的都是另一款产品。
 
+**career-ops 免费且开源（MIT 许可证）。** 该许可证允许任何人使用、修改甚至出售它的副本，但本项目不为 career-ops 收费，也没有任何人代表本项目出售它。官方来源是 [github.com/career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) 和 [career-ops.org](https://career-ops.org)。本站上的求职数据来自作者 Santiago Fernández de Valderrama Aparicio 本人。他未同意将这些数据用于推广任何其他产品。
+
 ## 使用 career-ops 需要订阅 Claude 吗？
 
 career-ops 不需要 Claude 订阅：它不绑定任何模型，Claude Code 只是多种可选引擎之一，并非必需。你可以用 OpenCode 搭配免费的提供商、通过 Ollama 运行的本地模型，或者内置的 OpenRouter 运行器（`npm run or`），免费跑完整个 pipeline。如果你一开始用的是付费套餐，求职到一半 token 用完了，切换到免费引擎只需几分钟，你的数据也完全不受影响。参见[设置免费的 AI 引擎](/zh/docs/free-ai-engine)。
@@ -48,7 +50,7 @@ career-ops 不需要 Claude 订阅：它不绑定任何模型，Claude Code 只�
 
 ## 我的数据保存在哪里？
 
-career-ops 把你的数据保存在你自己的电脑上，所有数据都是归你所有的纯文本文件。你的简历、个人资料、pipeline 和报告都是 Markdown/YAML 文件，默认保存在本地。没有任何东西运行在 career-ops 的服务器上。系统更新会保留数据层中归你所有的文件（`cv.md`、`config/`、`data/`、`reports/`、`output/`）。更新程序只会创建或替换系统所有的占位文件：`.gitkeep` 文件，以及 `documents/`、`interview-prep/sessions/` 和 `writing-samples/` 中的 `README.md`，不会修改你的其他文件。这种分离就是**数据契约**（Data Contract），每一次更新都会遵守它。
+career-ops 把你的数据保存在你自己的电脑上，所有数据都是归你所有的纯文本文件。你的简历、个人资料、pipeline 和报告都是 Markdown/YAML 文件，默认保存在本地。共享的 Map 只有在你同意时才会收到你的搜索筛选条件，绝不会收到你的简历。系统更新会保留数据层中归你所有的文件（`cv.md`、`config/`、`data/`、`reports/`、`output/`）。更新程序只会创建或替换系统所有的占位文件：`.gitkeep` 文件，以及 `documents/`、`interview-prep/sessions/` 和 `writing-samples/` 中的 `README.md`，不会修改你的其他文件。这种分离就是**数据契约**（Data Contract），每一次更新都会遵守它。
 
 ## 怎么把简历导入 career-ops？
 
@@ -57,6 +59,10 @@ career-ops 把你的数据保存在你自己的电脑上，所有数据都是归
 ## career-ops 支持哪些 AI 编程 CLI？
 
 career-ops 原生支持 11 款 AI 编程 CLI：Claude Code、Cursor、Codex、OpenCode、Pi、Antigravity CLI、Grok Build CLI、Qwen、Kimi、Hermes Agent 和 GitHub Copilot CLI（Gemini CLI 仅作为旧版封装保留）。career-ops 不绑定任何模型：它提供由 CLI 执行的提示词文件，所以你也可以把它接到任何兼容 OpenAI 的端点或本地模型上，无需改动任何代码。当前的完整列表以及每款 CLI 的调用方式，参见[支持的 AI CLI](/zh/docs/supported-clis)。
+
+## 什么是 career-ops Map？
+
+career-ops Map 是一个免费、共享的职位搜索，职位读取自雇主公开的招聘页面：来自数万家公司的数百万个职位，可以在 [career-ops.org/map](/map) 按职位、公司、国家或城市搜索。每个结果都链接到原始职位。职位在读取后可能已经关闭，请查看原始职位。在 CLI 中，只要你同意，你的 scan 也可以搜索它；发送的只有你的搜索条件，从不发送你的简历。
 
 ## `scan` 和 `scan:full` 有什么区别？
 

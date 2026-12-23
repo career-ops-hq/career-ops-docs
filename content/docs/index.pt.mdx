@@ -3,7 +3,7 @@ title: Primeiros passos
 description: "Comece a usar o career-ops em cerca de quinze minutos: instale o sistema de IA de código aberto para busca de emprego, abra a sua CLI de IA e avalie a sua primeira vaga. Não precisa saber programar."
 seoTitle: "Primeiros passos com o career-ops — instale e avalie sua primeira vaga com IA em minutos"
 icon: Rocket
-translationHash: a1ac86db5bf5c50e
+translationHash: 11bc3de14308df07
 localized: true
 translatedFrom: /docs
 ---
@@ -124,7 +124,9 @@ Na pasta `career-ops`, inicie a CLI de programação com IA que você instalou.
 </Tabs>
 
 <Callout title="O onboarding começa quando o seu perfil é necessário">
-  Antes da sua primeira avaliação de vaga ou de outro fluxo que precise do seu perfil, o agente do career-ops verifica a sua configuração e, se necessário, conduz uma breve conversa de onboarding. Você também pode pedir diretamente que ele faça o onboarding. Ele pede o seu currículo, os tipos de cargo que você busca, a sua faixa de remuneração e a sua preferência de localização. Você responde em linguagem natural e o agente escreve os arquivos de configuração para você. A sessão leva de dois a três minutos. Explorar o workspace, revisar código ou diagnosticar a sua configuração não inicia o onboarding nem cria arquivos de perfil.
+  Antes da sua primeira avaliação de vaga ou de outro fluxo que precise do seu perfil, o agente do career-ops verifica a sua configuração e, se necessário, conduz uma breve conversa de onboarding. Você também pode pedir diretamente que ele faça o onboarding. Ele pede o seu currículo, os tipos de cargo que você busca, a sua faixa de remuneração e onde você pode trabalhar. Você responde em linguagem natural e o agente escreve os arquivos de configuração para você.
+
+  Onde você pode trabalhar: desde o career-ops 2.0, ele pergunta em qual país (ou cidades) você pode trabalhar e se você aceitaria vagas remotas abertas a pessoas da sua região. A sua resposta vira um filtro de localização para as suas varreduras, salvo no `portals.yml`. Se você pode trabalhar em qualquer lugar, nenhum filtro é gravado. Uma vaga que diz apenas "Remote", sem país, não passa por um filtro por país. A sessão leva de dois a três minutos. Explorar o workspace, revisar código ou diagnosticar a sua configuração não inicia o onboarding nem cria arquivos de perfil.
 
   Para desenvolvedores: a verificação de configuração é `node doctor.mjs --json`, que apenas lê os arquivos. O onboarding cria os arquivos de personalização que estiverem faltando (`modes/_profile.md`, `modes/_custom.md`, `modes/_brief.md` e `voice-dna.md`) a partir dos respectivos modelos com `node doctor.mjs --json --init-templates` e nunca sobrescreve um arquivo que você já tenha.
 </Callout>
@@ -267,7 +269,7 @@ Agora que a sua primeira avaliação está pronta, veja algumas coisas que você
     As primeiras avaliações são imprecisas — o sistema ainda não conhece você bem. Depois de cada avaliação, diga ao seu assistente de IA o que ele errou. Por exemplo: *"Essa nota está alta demais — não tenho experiência com Kubernetes."* Ele vai aprender e se ajustar.
   </Accordion>
   <Accordion title="Outra coisa não está funcionando">
-    Pergunte diretamente ao seu assistente de IA: *"O que há de errado com a minha configuração?"* Se ele não conseguir diagnosticar, execute `npm run doctor` para uma verificação completa.
+    Pergunte diretamente ao seu assistente de IA: *"O que há de errado com a minha configuração?"* Se ele não conseguir diagnosticar, execute `npm run doctor` para uma verificação completa. Para verificar os seus próprios dados, como candidaturas que você enviou e que não têm a vaga arquivada, execute `node doctor.mjs --check-data`: ele apenas lê.
   </Accordion>
 </Accordions>
 

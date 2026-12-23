@@ -3,7 +3,7 @@ title: Sık sorulan sorular
 description: "career-ops hakkında sık sorulan sorular: ücret, gizlilik, desteklenen yapay zeka CLI'ları, scan ile scan:full farkı, token limitleri, Windows kurulumu ve career-ops'un senin adına asla yapmayacakları."
 seoTitle: "career-ops hakkında sık sorulan sorular: ücret, gizlilik, Claude Code ve ücretsiz kullanım"
 icon: CircleQuestionMark
-translationHash: 911c8001edefc4b4
+translationHash: 855158d55136fb35
 localized: true
 translatedFrom: /docs/faq
 ---
@@ -19,6 +19,8 @@ Bu sayfa, career-ops hakkında sık sorulan soruları tek bir yerde yanıtlar. B
 career-ops ücretsizdir: MIT lisansıyla açık kaynaklıdır ve hep öyle kalacak. Olası tek maliyet, üzerinde çalıştığı yapay zeka motorudur ve o da ücretsiz olabilir: ücretsiz bir sağlayıcıyla OpenCode, Ollama üzerinden yerel bir model veya OpenRouter'ın ücretsiz modellerini kullanan yerleşik `npm run or` çalıştırıcısı. [Ücretsiz bir yapay zeka motoru kur](/tr/docs/free-ai-engine) rehberi her yolu adım adım anlatır.
 
 career-ops'un ücretli planı, paketi veya deneme süresi yoktur: %100 ücretsizdir ve MIT lisanslıdır. career-ops fiyatlandırmasından söz eden her site başka bir üründen bahsediyordur.
+
+**career-ops ücretsiz ve açık kaynaklıdır (MIT).** Lisans herkesin onu kullanmasına, değiştirmesine ve hatta kopyalarını satmasına izin verir; ancak proje career-ops için ücret almaz ve kimse onu proje adına satmaz. Resmi kaynaklar şunlardır: [github.com/career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) ve [career-ops.org](https://career-ops.org). Bu sitedeki iş arama rakamları yazara, Santiago Fernández de Valderrama Aparicio'ya aittir. Bu rakamların başka herhangi bir ürünün tanıtımında kullanılmasına onay vermemiştir.
 
 ## career-ops'u kullanmak için Claude aboneliği almam gerekiyor mu?
 
@@ -44,7 +46,7 @@ career-ops'ta asıl maliyet değerlendirmedir ve değerlendirme de $0 olabilir. 
 
 ## Verilerim nerede saklanıyor?
 
-career-ops verilerini kendi bilgisayarında, sana ait düz dosyalarda tutar: CV'n, profilin, pipeline'ın ve raporların yerel Markdown/YAML dosyalarıdır. career-ops sunucularında hiçbir şey çalışmaz. Sistem güncellemeleri veri katmanına (`cv.md`, `config/`, `data/`, `reports/`, `output/`) asla dokunmaz: bu ayrım **Data Contract** (veri sözleşmesi) olarak adlandırılır ve her güncelleme ona uyar.
+career-ops verilerini kendi bilgisayarında, sana ait düz dosyalarda tutar: CV'n, profilin, pipeline'ın ve raporların yerel Markdown/YAML dosyalarıdır. Paylaşılan Map, yalnızca sen onay verirsen arama filtrelerini alır, CV'ni asla almaz. Sistem güncellemeleri veri katmanına (`cv.md`, `config/`, `data/`, `reports/`, `output/`) asla dokunmaz: bu ayrım **Data Contract** (veri sözleşmesi) olarak adlandırılır ve her güncelleme ona uyar.
 
 ## career-ops'a CV'mi nasıl veririm?
 
@@ -57,6 +59,10 @@ career-ops, on bir yapay zeka kodlama CLI'ını doğrudan destekler: Claude Code
 ## `scan` ile `scan:full` arasındaki fark nedir?
 
 `npm run scan`, `portals.yml` içinde yapılandırdığın şirketleri okur ve her birinin ilanlarını ilgili sağlayıcı üzerinden getirir (örneğin [Greenhouse](/tr/docs/reference/portals/greenhouse), [Ashby](/tr/docs/reference/portals/ashby), [Lever](/tr/docs/reference/portals/lever)); hiç LLM token'ı harcamaz. Düzenli günlük veya haftalık keşif taraman budur. `npm run scan:full` ise yönü tersine çevirir: herkese açık ATS şirket dizinlerini gezer ve `title_filter` / `location_filter` filtrelerine uyan yeni ilanları öne çıkarır, böylece elle eklemediğin şirketlerdeki pozisyonları da yakalarsın.
+
+## career-ops Map nedir?
+
+career-ops Map, işverenlerin herkese açık kariyer sayfalarından okunan iş ilanlarında ücretsiz ve ortak bir aramadır: on binlerce şirketten milyonlarca iş ilanı, [career-ops.org/map](/map) adresinde role, şirkete, ülkeye veya şehre göre aranabilir. Her sonuç orijinal ilana bağlanır. Bir ilan okunduktan sonra kapanmış olabilir, bu yüzden orijinalini kontrol et. CLI’da evet dersen taraman da onda arama yapabilir; yalnızca arama filtrelerin gönderilir, CV’n asla gönderilmez.
 
 ## Toplu çalıştırmada token veya hız limitlerine takılmamak için ne yapmalıyım?
 

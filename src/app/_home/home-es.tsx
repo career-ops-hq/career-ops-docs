@@ -58,10 +58,10 @@ export const homeEs: HomeDict = {
       Evalúa ofertas frente a tu CV con una rúbrica de cinco dimensiones más una
       nota global holística, puntuando de 1 a 5, genera PDFs de CV
       optimizados para ATS y adaptados a cada puesto, redacta las respuestas
-      abiertas de los formularios de Greenhouse, Ashby y Lever, rastrea más de
-      150 fuentes de empleo sin gastar tokens y hace el seguimiento del
-      pipeline en un panel de terminal escrito en Go. Todo vive en tu máquina:{' '}
-      {brand('sin nube')}, {brand('sin telemetría')}, {brand('sin cuenta')}. Con
+      abiertas de los formularios de Greenhouse, Ashby y Lever, busca en millones de ofertas con el Map de career-ops y hace el seguimiento del
+      pipeline en un panel de terminal escrito en Go. Tu CV se queda en tu máquina.{' '}
+      {brand('Sin cuenta')} y {brand('sin seguimiento de uso en la app')}. El Map
+      compartido, solo si dices que sí, recibe tus filtros de búsqueda, nunca tu CV. Con
       licencia MIT y gratis para siempre; lo único que podrías pagar es el motor de
       IA que elijas, y los modelos gratuitos y locales también funcionan. Lo creó Santiago Fernández de Valderrama Aparicio tras una búsqueda
       de empleo real en 2026: 740 vacantes evaluadas, 68 candidaturas, 12
@@ -115,12 +115,13 @@ export const homeEs: HomeDict = {
   ),
   featApplyBody2: 'Tú editas, tú envías. El asistente nunca hace clic por ti.',
   featApplyCta: 'Ver cómo funciona apply',
-  featScanTitle: '150+ fuentes de empleo. Cero búsqueda manual.',
+  featScanTitle: 'Millones de ofertas. Cero búsqueda manual.',
   featScanBody: (
     <>
-      Scrapers preconfigurados revisan{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">más de 150 fuentes de empleo</a> bajo demanda, entre ellas
-      Greenhouse, Ashby y Lever — cero tokens de API. Ejecuta{' '}
+      Tu scan puede buscar en el{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">Map de career-ops</a>: millones de ofertas de decenas de
+      miles de empresas. Las ofertas del Map te llegan por el script de scan, no porque tu
+      agente busque en la web. Ejecuta{' '}
       <code className="font-mono text-brand">/career-ops scan</code> y recibe una
       lista priorizada en minutos.
     </>
@@ -139,6 +140,7 @@ export const homeEs: HomeDict = {
   openSourceTitle: '100% Open-Source.',
   starsWord: 'estrellas',
   forksWord: 'forks',
+  contributorsWord: 'contribuidores',
   repoOfDay: 'Repo del día nº1',
   builtByDek: (
     <>
@@ -195,7 +197,7 @@ export const homeEs: HomeDict = {
         <>
           career-ops es gratis para siempre, con licencia MIT y financiado por la
           comunidad. No hay plan de pago, ni cuenta, ni
-          telemetría, ni funciones premium. Clonas el repositorio, configuras tu
+          funciones premium. Clonas el repositorio, configuras tu
           perfil y ejecutas el sistema en local con el CLI de IA que ya uses. La
           sostenibilidad viene de las aportaciones de la comunidad y del patrocinio de
           empresas, a través del colectivo del proyecto en Open Collective, no de
@@ -216,11 +218,11 @@ export const homeEs: HomeDict = {
         <>
           career-ops guarda tus datos en tu propia máquina, en archivos planos que son tuyos: tu CV, tu
           perfil, tu pipeline y tus informes son Markdown y YAML locales. career-ops
-          corre por completo en local a través de tu CLI de IA: sin cuenta, sin
-          telemetría, sin nada subido a un servidor de career-ops. Las
-          actualizaciones del sistema nunca tocan tu capa de datos; esa separación
-          es el Data Contract. Lo único que sale de tu máquina es lo que tu CLI de
-          IA envíe a su propio proveedor.
+          corre en local a través de tu CLI de IA, sin cuenta y sin seguimiento de
+          uso en la app. Las actualizaciones del sistema nunca tocan tu capa de
+          datos; esa separación es el Data Contract. Tu CV va de tu máquina al
+          proveedor de IA que elegiste. El Map compartido, solo si dices que sí,
+          recibe tus filtros de búsqueda, nunca tu CV.
         </>
       ),
     },
@@ -264,7 +266,7 @@ export const homeEs: HomeDict = {
           career-ops es open source y con licencia MIT, se ejecuta en local en tu
           propia máquina a través del CLI de IA que ya uses, y publica su rúbrica de
           evaluación completa. Un humano decide en cada candidatura; nunca envía
-          solo. No hay cuenta, ni telemetría, ni suscripción al propio career-ops;
+          solo. No hay cuenta ni suscripción al propio career-ops;
           el único coste recurrente, si lo hay, es el motor de IA que elijas. Para comparativas
           honestas y lado a lado con herramientas concretas, mira{' '}
           <a href="/compare" className="text-fd-foreground hover:underline underline-offset-2">
@@ -284,6 +286,14 @@ export const homeEs: HomeDict = {
           usuario elige el CLI que encaja con su suscripción y sus preferencias de
           coste — career-ops nunca te ata a un solo proveedor. Una búsqueda de
           empleo típica corre con Claude Pro a 20 $/mes, pero la elección es tuya.
+        </>
+      ),
+    },
+    {
+      q: '¿Qué es el Map de career-ops?',
+      a: (
+        <>
+          El Map de career-ops es una búsqueda gratuita y compartida de ofertas leídas de las páginas de empleo públicas de las empresas: millones de ofertas de decenas de miles de empresas, que puedes buscar por puesto, empresa, país o ciudad en <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a>. Cada resultado enlaza a la oferta original. Una oferta puede haberse cerrado desde que se leyó, así que comprueba la original. En la CLI, tu scan también puede buscar en él si dices que sí; solo se envían tus filtros de búsqueda, nunca tu CV.
         </>
       ),
     },

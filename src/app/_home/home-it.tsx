@@ -62,10 +62,11 @@ export const homeIt: HomeDict = {
       con una griglia di valutazione a cinque dimensioni più un voto globale olistico da 1 a 5,
       genera curriculum in PDF ottimizzati per gli ATS e adattati a ogni
       annuncio, scrive le risposte alle domande aperte dei moduli di Greenhouse,
-      Ashby e Lever, scansiona oltre 150 fonti di annunci senza consumare token e
-      segue il funnel in una dashboard da terminale scritta in Go. Tutto resta sul
-      tuo computer: {brand('niente cloud')}, {brand('niente telemetria')},{' '}
-      {brand('niente account')}. Licenza MIT e gratis per sempre; l&rsquo;unica
+      Ashby e Lever, cerca tra milioni di annunci con la Map di career-ops e
+      segue il funnel in una dashboard da terminale scritta in Go. Il tuo curriculum
+      resta sul tuo computer. {brand('Niente account')} e{' '}
+      {brand('nessun tracciamento dell’uso nell’app')}. La Map condivisa, solo se
+      dici di sì, riceve i tuoi filtri di ricerca, mai il tuo curriculum. Licenza MIT e gratis per sempre; l&rsquo;unica
       cosa che potresti pagare è il motore AI che scegli, e funzionano anche i modelli
       gratuiti e locali. Creato da Santiago
       Fernández de Valderrama Aparicio dopo una vera ricerca di lavoro nel 2026:
@@ -124,12 +125,13 @@ export const homeIt: HomeDict = {
   // by venture-ops with the hero.
   featApplyBody2: 'Modifichi tu, invii tu. L’assistente non clicca mai al posto tuo.',
   featApplyCta: 'Scopri come funziona apply',
-  featScanTitle: 'Oltre 150 fonti di annunci. Zero ricerca manuale.',
+  featScanTitle: 'Milioni di annunci. Zero ricerca manuale.',
   featScanBody: (
     <>
-      Scraper preconfigurati controllano, quando vuoi tu,{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">oltre 150 fonti di annunci</a>, tra cui
-      Greenhouse, Ashby e Lever, senza consumare nessun token di API. Lancia{' '}
+      Il tuo scan può cercare nella{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">Map di career-ops</a>: milioni di annunci di decine di
+      migliaia di aziende. Gli annunci della Map ti arrivano dallo script di scan, non dal
+      tuo agente che cerca sul web. Lancia{' '}
       <code className="font-mono text-brand">/career-ops scan</code> e ricevi una
       lista ordinata in pochi minuti.
     </>
@@ -148,6 +150,7 @@ export const homeIt: HomeDict = {
   openSourceTitle: '100% open source.',
   starsWord: 'stelle',
   forksWord: 'fork',
+  contributorsWord: 'contributori',
   repoOfDay: 'Repo del giorno n. 1',
   builtByDek: (
     <>
@@ -214,7 +217,7 @@ export const homeIt: HomeDict = {
         <>
           career-ops è gratis per sempre, ha licenza MIT ed è finanziato dalla
           community. Non c&rsquo;è nessun piano a pagamento,
-          account, telemetria né funzionalità premium. Cloni il repository, configuri il
+          account né funzionalità premium. Cloni il repository, configuri il
           tuo profilo e fai girare il sistema in locale con la CLI di
           programmazione AI che usi già. La sostenibilità viene dai contributi
           della community e dalle sponsorizzazioni di aziende tramite il collettivo
@@ -235,12 +238,12 @@ export const homeIt: HomeDict = {
         <>
           career-ops conserva i tuoi dati sul tuo computer, in file semplici che
           sono tuoi: curriculum, profilo, funnel e report sono file locali in
-          Markdown e YAML. career-ops gira interamente sul tuo computer, tramite la
-          tua CLI AI: niente account, niente telemetria, niente viene inviato a un
-          server di career-ops. Gli aggiornamenti del sistema non toccano mai il
-          tuo livello dei dati; questa separazione è il Data Contract. Gli unici dati
-          che lasciano il tuo computer sono quelli che la CLI AI che hai scelto
-          invia al proprio provider.
+          Markdown e YAML. career-ops gira sul tuo computer, tramite la
+          tua CLI AI, senza account e senza tracciamento dell&rsquo;uso nell&rsquo;app.
+          Gli aggiornamenti del sistema non toccano mai il tuo livello dei dati;
+          questa separazione è il Data Contract. Il tuo curriculum va dal tuo
+          computer al provider AI che hai scelto. La Map condivisa, solo se dici di
+          sì, riceve i tuoi filtri di ricerca, mai il tuo curriculum.
         </>
       ),
     },
@@ -286,7 +289,7 @@ export const homeIt: HomeDict = {
           career-ops è open source, ha licenza MIT, gira in locale sul tuo
           computer tramite la CLI di programmazione AI che usi già e pubblica la
           griglia di valutazione completa. Una persona decide ogni candidatura;
-          career-ops non invia mai nulla da solo. Non c&rsquo;è account, telemetria né abbonamento
+          career-ops non invia mai nulla da solo. Non c&rsquo;è account né abbonamento
           di career-ops; l&rsquo;unico costo ricorrente, se c&rsquo;è, è il motore AI che scegli. Per
           confronti onesti, fianco a fianco, con strumenti specifici, vedi{' '}
           <a href="/compare" className="text-fd-foreground hover:underline underline-offset-2">
@@ -308,6 +311,14 @@ export const homeIt: HomeDict = {
           vuole spendere; career-ops non ti lega mai a un solo fornitore. Una
           ricerca di lavoro tipica gira con Claude Pro a 20 $ al mese, ma la
           scelta è tua.
+        </>
+      ),
+    },
+    {
+      q: 'Che cos’è la Map di career-ops?',
+      a: (
+        <>
+          La Map di career-ops è una ricerca gratuita e condivisa di annunci letti dalle pagine carriere pubbliche dei datori di lavoro: milioni di annunci di decine di migliaia di aziende, da cercare per ruolo, azienda, paese o città su <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a>. Ogni risultato rimanda all’annuncio originale. Un annuncio può essere stato chiuso da quando è stato letto, quindi controlla l’originale. Nella CLI, anche il tuo scan può cercarci se dici di sì; vengono inviati solo i tuoi filtri di ricerca, mai il tuo CV.
         </>
       ),
     },

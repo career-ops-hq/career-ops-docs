@@ -59,10 +59,10 @@ export const homeFr: HomeDict = {
       évalue les offres face à votre CV avec une grille de cinq dimensions plus
       une note globale, de 1 à 5, génère des CV PDF optimisés pour les ATS et
       adaptés à chaque poste, rédige les réponses aux questions ouvertes des
-      formulaires Greenhouse, Ashby et Lever, parcourt plus de 150 sources
-      d’emploi sans consommer de jetons et suit votre pipeline dans un
-      tableau de bord en terminal écrit en Go. Tout vit sur votre machine :{' '}
-      {brand('sans cloud')}, {brand('sans télémétrie')}, {brand('sans compte')}.
+      formulaires Greenhouse, Ashby et Lever, cherche parmi des millions d’offres avec le Map de career-ops et suit votre pipeline dans un
+      tableau de bord en terminal écrit en Go. Votre CV reste sur votre machine.{' '}
+      {brand('Sans compte')}, et {brand('aucun suivi d’usage dans l’app')}. Le Map
+      partagé, seulement si vous dites oui, reçoit vos filtres de recherche, jamais votre CV.
       Sous licence MIT et gratuit pour toujours ; la seule chose que vous pourriez
       payer est le moteur d’IA que vous choisissez, et les modèles gratuits et locaux
       fonctionnent aussi. Créé par Santiago Fernández de Valderrama Aparicio
@@ -119,12 +119,13 @@ export const homeFr: HomeDict = {
   featApplyBody2:
     'Vous éditez, vous envoyez. L’assistant ne clique jamais à votre place.',
   featApplyCta: 'Voir comment fonctionne apply',
-  featScanTitle: '150+ sources d’emploi. Zéro recherche manuelle.',
+  featScanTitle: 'Des millions d’offres. Zéro recherche manuelle.',
   featScanBody: (
     <>
-      Des scrapers préconfigurés parcourent{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">plus de 150 sources d’emploi</a> à la demande, dont
-      Greenhouse, Ashby et Lever — zéro jeton d’API. Lancez{' '}
+      Votre scan peut chercher dans le{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">Map de career-ops</a> : des millions d’offres de dizaines
+      de milliers d’entreprises. Les offres du Map vous arrivent par le script de scan,
+      pas par votre agent qui cherche sur le web. Lancez{' '}
       <code className="font-mono text-brand">/career-ops scan</code> et recevez
       une liste priorisée en quelques minutes.
     </>
@@ -143,6 +144,7 @@ export const homeFr: HomeDict = {
   openSourceTitle: '100% Open-Source.',
   starsWord: 'étoiles',
   forksWord: 'forks',
+  contributorsWord: 'contributeurs',
   repoOfDay: 'Repo du jour nº1',
   builtByDek: (
     <>
@@ -213,7 +215,7 @@ export const homeFr: HomeDict = {
         <>
           career-ops est gratuit pour toujours, sous licence MIT et financé par
           la communauté. Pas d’offre payante, pas de
-          compte, pas de télémétrie, pas de fonctionnalités premium. Vous clonez
+          compte, pas de fonctionnalités premium. Vous clonez
           le dépôt, configurez votre profil et lancez le système en local avec le
           CLI d’IA que vous utilisez déjà. La pérennité vient des contributions
           de la communauté et du parrainage d’entreprises, via le collectif du
@@ -235,12 +237,12 @@ export const homeFr: HomeDict = {
         <>
           career-ops garde vos données sur votre propre machine, dans des fichiers en clair qui vous
           appartiennent : votre CV, votre profil, votre pipeline et vos rapports
-          sont du Markdown et du YAML locaux. career-ops tourne entièrement en
-          local via votre CLI d’IA : pas de compte, pas de télémétrie, rien n’est
-          envoyé à un serveur career-ops. Les mises à jour du système ne touchent
-          jamais votre couche de données ; cette séparation est le Data Contract.
-          Les seules données qui quittent votre machine sont celles que votre CLI
-          d’IA envoie à son propre fournisseur.
+          sont du Markdown et du YAML locaux. career-ops tourne en local via
+          votre CLI d’IA, sans compte et sans suivi d’usage dans l’app. Les mises à
+          jour du système ne touchent jamais votre couche de données ; cette
+          séparation est le Data Contract. Votre CV va de votre machine au
+          fournisseur d’IA que vous avez choisi. Le Map partagé, seulement si vous
+          dites oui, reçoit vos filtres de recherche, jamais votre CV.
         </>
       ),
     },
@@ -286,8 +288,8 @@ export const homeFr: HomeDict = {
           career-ops est open source et sous licence MIT, tourne en local sur
           votre propre machine via le CLI de codage IA que vous utilisez déjà, et
           publie sa grille d’évaluation complète. Un humain garde la main sur
-          chaque candidature ; il n’envoie jamais tout seul. Pas de compte, pas de
-          télémétrie, pas d’abonnement à career-ops lui-même ; le seul coût
+          chaque candidature ; il n’envoie jamais tout seul. Pas de compte, pas
+          d’abonnement à career-ops lui-même ; le seul coût
           récurrent, s’il y en a un, est le moteur d’IA que vous choisissez. Pour des comparaisons
           honnêtes, côte à côte, avec des outils précis, voyez{' '}
           <a href="/compare" className="text-fd-foreground hover:underline underline-offset-2">
@@ -309,6 +311,14 @@ export const homeFr: HomeDict = {
           préférences de coût — career-ops ne vous enferme jamais chez un seul
           fournisseur. Une recherche d’emploi typique tourne sur Claude Pro à
           20 $/mois, mais le choix vous appartient.
+        </>
+      ),
+    },
+    {
+      q: 'Qu’est-ce que le Map de career-ops ?',
+      a: (
+        <>
+          Le Map de career-ops est une recherche gratuite et partagée d’offres lues sur les pages carrières publiques des employeurs : des millions d’offres de dizaines de milliers d’entreprises, à chercher par poste, entreprise, pays ou ville sur <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a>. Chaque résultat renvoie à l’offre d’origine. Une offre a pu être fermée depuis sa lecture : vérifiez l’offre d’origine. Dans la CLI, votre scan peut aussi y chercher si vous dites oui ; seuls vos filtres de recherche sont envoyés, jamais votre CV.
         </>
       ),
     },

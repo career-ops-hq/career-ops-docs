@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   // cannot be read, so the headline has to travel in the title too.
   title: 'Open-source AI job search agent on GitHub · career-ops',
   description:
-    'Score every job against your CV before you apply, get a tailored resume for each role and track applications. Open source on GitHub, free for candidates.',
+    'Search millions of job postings on the career-ops Map, score each against your CV and get a tailored resume for the ones worth it. Free and open source.',
   alternates: {
     canonical: 'https://career-ops.org',
     languages: hreflangHome(),
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: 'career-ops',
     title: 'More applications. More silence. Stop guessing. Start choosing. | career-ops',
     description:
-      'Open-source AI job search agent. Runs in your CLI. CLI-agnostic, MIT, local-first.',
+      'Search millions of job postings on the career-ops Map, score each against your CV and get a tailored resume for the ones worth it. Free and open source.',
   },
   twitter: {
     card: 'summary_large_image',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     creator: '@santifer',
     title: 'More applications. More silence. Stop guessing. Start choosing. | career-ops',
     description:
-      'Open-source AI job search agent. Runs in your CLI. CLI-agnostic, MIT, local-first.',
+      'Search millions of job postings on the career-ops Map, score each against your CV and get a tailored resume for the ones worth it. Free and open source.',
   },
 };
 

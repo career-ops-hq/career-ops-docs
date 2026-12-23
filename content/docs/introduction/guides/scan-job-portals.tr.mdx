@@ -3,7 +3,7 @@ title: İş portallarını tara
 description: Portal tarayıcısını kur ve çalıştır, yeni iş ilanlarını otomatik olarak bul.
 seoTitle: "career-ops ile iş portallarını tarama: Greenhouse, Ashby, Lever, sıfır token"
 icon: ScanEye
-translationHash: e9fa0fe2337f7f18
+translationHash: eface7c7e46ad671
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -111,6 +111,14 @@ tracked_companies:
 
 **Bir şirketin `careers_url` adresini bulmak için** şirketin web sitesine git, Careers veya Jobs (Kariyer) bağlantısına tıkla ve açık pozisyonları listeleyen sayfanın URL'sini kopyala. Kullanacağın URL budur.
 
+**Kayıttan şirket eklemek için:** career-ops, `employers/` klasöründe 50.000+ şirketlik bir kayıtla gelir. Bir şirketi adıyla ara:
+
+```bash title="Terminal"
+node employers-pick.mjs --name telefonica
+```
+
+Eşleşen kariyer sayfalarını gösterir. Onları `portals.yml` dosyana yazmak için `--write` ekle. Ağ bağlantısı ya da yapay zeka kullanmaz.
+
 **Bir şirketi silmeden devre dışı bırakmak için** `enabled: false` yaz:
 
 ```yaml title="portals.yml"
@@ -149,6 +157,37 @@ preferred_languages: [en]
 ```
 
 Bir ilanın bu dillerde sürümleri varsa tarama, listende en önde gelen dildeki sürümü tutar; yoksa ilanın varsayılan sürümünü tutar. Bu bir filtre değil, tercih sırasıdır: hiçbir ilan elenmez ve her ilan için yine tek satır alırsın. Bölgesel varyantlar tek dil sayılır, yani `en-GB` de `en` demektir. Dili yalnızca tek bir şirket için ayarlamak istiyorsan sitenin kendi parametresini o şirketin `careers_url` adresine ekle: Personio'da `?language=xx`, Recruitee'de `?lang=xx`.
+
+## career-ops Map'te ara (isteğe bağlı) [#career-ops-mapte-ara-isteğe-bağlı]
+
+[career-ops Map](/map), işverenlerin herkese açık kariyer sayfalarından okunan iş ilanlarında ortak bir aramadır: on binlerce şirketten milyonlarca iş ilanı. Map ile taraman listendeki şirketlerin ötesine bakar ve Map'in ilanları sana, ajanının web'de araması yoluyla değil, tarama script'i üzerinden gelir. Tarama script'inin kendisi hiç AI token'ı harcamaz.
+
+Sen evet diyene kadar Map kapalıdır. İlk taramanda career-ops şunu sorar:
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+**Neler gönderilir.** Map'li her tarama arama filtrelerini gönderir: başlık filtrendeki kelimeler ve ayarladıysan çalışma yeri türü, iş türü ve ülke, ayrıca aramanın başlayacağı tarih. CV'n, profilin ya da başvuruların asla gönderilmez. Bkz. [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) ve [gizlilik bildirimi](/privacy#index-server).
+
+**Daha sonra açmak ya da kapatmak için:**
+
+```bash title="Terminal"
+node scan.mjs --index-consent yes   # search the Map
+node scan.mjs --index-consent no    # stop searching it
+```
+
+Tamamen kapalı tutmak için `portals.yml` dosyasında `index: off` yaz. Hiçbir şey göndermeden isteklerin tam olarak ne içerdiğini görmek için `node scan.mjs --index-debug` çalıştır.
+
+**Her taramadan sonra bir makbuz.** Tarama neyi gönderdiğini söyler, örneğin:
+
+```text title="Terminal"
+Sent to the Map: 24 searches by job title, each with the date to search from. Your CV is never sent to the Map.
+```
+
+**Şirket başına en fazla 5 yeni Map ilanı.** Aynı ilanın kopyaları birleştirilir. Geri kalanlar `data/career-ops-map-held.jsonl` dosyasında saklanır: `node scan.mjs --index-held` onları listeler, `--index-held-add` ise pipeline'ına ekler. Bu sayıyı `portals.yml` dosyasındaki `index_per_company` ile değiştir.
+
+**Map'te olmayan kariyer sayfalarını paylaş (isteğe bağlı).** Map'li bir taramadan sonra career-ops, takip ettiğin ama kayıtta henüz bulunmayan kariyer sayfalarını paylaşmak isteyip istemediğini sorabilir; bunu en fazla ayda bir kez yapar. Evet dersen career-ops önce ilan listelediğini kontrol etmek için her kariyer sayfasından bir sayfa okur, ardından her sayfanın adresini career-ops.org'a gönderir, başka hiçbir şeyi değil: adın, CV'n ya da araman gönderilmez. Her web sitesi gibi career-ops.org da bağlandığında IP adresini görür. Hayır dersen hiçbir şey gönderilmez; yeni kariyer sayfaları takip edersen soru bir ay sonra yeniden gelebilir. Bir şirketi [kendin de ekleyebilirsin](/docs/introduction/guides/add-your-company).
 
 ## Tarama çalıştır
 
