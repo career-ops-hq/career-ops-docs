@@ -3,7 +3,7 @@ title: Hızlı Başlangıç
 description: "career-ops'u yaklaşık on beş dakikada kullanmaya başla: açık kaynaklı yapay zeka iş arama ajanını kur, yapay zeka CLI'ını aç ve ilk iş ilanını değerlendir. Kod bilmen gerekmez."
 seoTitle: "career-ops kurulumu: hızlı başlangıç ve dakikalar içinde ilk yapay zeka iş taraması"
 icon: Rocket
-translationHash: f985e585866a485c
+translationHash: 981c7487b2e1c095
 localized: true
 translatedFrom: /docs
 ---
@@ -263,7 +263,9 @@ G Bloğu'nun hemen ardından gelen **Verdict**, kararı kalın harflerle (Apply,
     Kök klasörde `cv.md` dosyasının bulunduğundan ve içinin dolu olduğundan emin ol. Onboarding bittiği hâlde `cv.md` boşsa ajana şunu sor: *"cv.md dosyam boş görünüyor, doldurmama yardım eder misin?"*
   </Accordion>
   <Accordion title="PDF oluşmadı">
-    `npx playwright install chromium` komutunu yeniden çalıştır. Bu sorunu çözmezse `node --version` ile Node.js sürümünün 22.13 veya üzeri (Node 23'te 23.4 veya üzeri) olduğunu kontrol et.
+    Önce `npm run doctor` çalıştır. Playwright kontrolü Chromium'un neden başlayamadığını söyler ve o nedene uygun çözümü yazdırır. `npx playwright install chromium` komutunu yalnızca doctor Chromium'un kurulu olmadığını bildirdiğinde çalıştır. Chromium'un ihtiyaç duyduğu sistem kütüphanelerinin eksik olduğunu bildirirse, sistemin için yazdırdığı bağımlılık çözümünü uygula; Chromium'u yeniden kurmak işe yaramaz, çünkü tarayıcı zaten indirilmiş durumda. Başka bir başlatma hatasında da yeniden kurmak sorunu çözmez: doctor'ın gösterdiği hatayı oku ve career-ops'u bir sandbox ya da container içinde çalıştırıyorsan, bir tarayıcı sürecinin başlamasına izin verdiğini kontrol et.
+
+    PDF hâlâ oluşmuyorsa `node --version` ile Node.js sürümünün 22.13 veya üzeri (Node 23'te 23.4 veya üzeri) olduğunu kontrol et.
   </Accordion>
   <Accordion title="Puan yanlış görünüyor">
     İlk birkaç değerlendirme kabataslak olur, çünkü sistem seni henüz iyi tanımıyor. Her değerlendirmeden sonra yapay zeka asistanına neyi yanlış yaptığını söyle. Örneğin: *"Bu puan fazla yüksek, Kubernetes deneyimim yok."* Öğrenir ve kendini ayarlar.
