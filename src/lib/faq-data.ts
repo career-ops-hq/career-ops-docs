@@ -586,6 +586,11 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
 export const CLAUDE_CODE_FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
   en: [
     {
+      question: "Is there a Claude plugin for job search?",
+      answer:
+        "Yes. career-ops is an open-source job search plugin for Claude Code. Run /plugin marketplace add career-ops-hq/career-ops, then /plugin install career-ops@career-ops. The plugin is free and MIT-licensed; Claude Code itself needs a paid Claude plan or an Anthropic API key.",
+    },
+    {
       question: "Can Claude Code search for jobs for me?",
       answer:
         "Claude Code can run your job search with career-ops: it scans company job boards, scores each listing against your CV and drafts the application material for the ones worth pursuing. You decide which applications to send.",
@@ -602,6 +607,11 @@ export const CLAUDE_CODE_FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     },
   ],
   de: [
+    {
+      question: "Gibt es ein Claude-Plugin für die Jobsuche?",
+      answer:
+        "Ja. career-ops ist ein Open-Source-Plugin für die Jobsuche mit Claude Code. Führe /plugin marketplace add career-ops-hq/career-ops aus und danach /plugin install career-ops@career-ops. Das Plugin ist kostenlos und MIT-lizenziert; für Claude Code selbst brauchst du ein kostenpflichtiges Claude-Abo oder einen Anthropic-API-Key.",
+    },
     {
       question: "Kann Claude Code für mich nach Jobs suchen?",
       answer:
@@ -620,6 +630,11 @@ export const CLAUDE_CODE_FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
   ],
   es: [
     {
+      question: "¿Hay un plugin de Claude para buscar empleo?",
+      answer:
+        "Sí. career-ops es un plugin de código abierto para buscar empleo con Claude Code. Ejecuta /plugin marketplace add career-ops-hq/career-ops y después /plugin install career-ops@career-ops. El plugin es gratuito y tiene licencia MIT; Claude Code, en cambio, necesita un plan de pago de Claude o una clave de la API de Anthropic.",
+    },
+    {
       question: "¿Puede Claude Code buscar trabajo por mí?",
       answer:
         "Claude Code puede llevar tu búsqueda de empleo con career-ops: escanea portales de empleo de empresas, puntúa cada oferta en función de tu CV y prepara el material de candidatura para las que merecen la pena. Tú decides qué candidaturas enviar.",
@@ -636,6 +651,11 @@ export const CLAUDE_CODE_FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     },
   ],
   fr: [
+    {
+      question: "Existe-t-il un plugin Claude pour la recherche d'emploi ?",
+      answer:
+        "Oui. career-ops est un plugin open source de recherche d'emploi pour Claude Code. Lancez /plugin marketplace add career-ops-hq/career-ops, puis /plugin install career-ops@career-ops. Le plugin est gratuit et sous licence MIT ; Claude Code, lui, nécessite un abonnement Claude payant ou une clé API Anthropic.",
+    },
     {
       question: "Claude Code peut-il chercher un emploi à ma place ?",
       answer:
@@ -654,6 +674,11 @@ export const CLAUDE_CODE_FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
   ],
   it: [
     {
+      question: "Esiste un plugin di Claude per cercare lavoro?",
+      answer:
+        "Sì. career-ops è un plugin open source per cercare lavoro con Claude Code. Esegui /plugin marketplace add career-ops-hq/career-ops, poi /plugin install career-ops@career-ops. Il plugin è gratuito e con licenza MIT; Claude Code, invece, richiede un piano Claude a pagamento o una chiave API di Anthropic.",
+    },
+    {
       question: "Claude Code può cercare lavoro al posto mio?",
       answer:
         "Claude Code può portare avanti la tua ricerca di lavoro con career-ops: analizza le pagine «Lavora con noi» delle aziende, valuta ogni annuncio rispetto al tuo curriculum e redige i documenti per la candidatura per quelli che meritano. Sei tu a decidere quali candidature inviare.",
@@ -670,6 +695,11 @@ export const CLAUDE_CODE_FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     },
   ],
   pt: [
+    {
+      question: "Existe um plugin do Claude para procurar emprego?",
+      answer:
+        "Sim. O career-ops é um plugin de código aberto para procurar emprego com o Claude Code. Rode /plugin marketplace add career-ops-hq/career-ops e depois /plugin install career-ops@career-ops. O plugin é gratuito e tem licença MIT; já o Claude Code exige um plano pago do Claude ou uma chave de API da Anthropic.",
+    },
     {
       question: "O Claude Code consegue procurar emprego para mim?",
       answer:
@@ -688,6 +718,11 @@ export const CLAUDE_CODE_FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
   ],
   tr: [
     {
+      question: "İş aramak için bir Claude eklentisi var mı?",
+      answer:
+        "Evet. career-ops, Claude Code için açık kaynaklı bir iş arama eklentisidir. Önce /plugin marketplace add career-ops-hq/career-ops, ardından /plugin install career-ops@career-ops komutunu çalıştır. Eklenti ücretsizdir ve MIT lisanslıdır; Claude Code ise ücretli bir Claude planı veya bir Anthropic API anahtarı gerektirir.",
+    },
+    {
       question: "Claude Code benim için iş arayabilir mi?",
       answer:
         "Claude Code, career-ops ile iş aramanı yürütebilir: şirketlerin kariyer sayfalarını tarar, her ilanı CV'ne göre puanlar ve peşinden gitmeye değer ilanlar için başvuru materyallerinin taslağını hazırlar. Hangi başvuruları göndereceğine sen karar verirsin.",
@@ -704,6 +739,11 @@ export const CLAUDE_CODE_FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     },
   ],
   zh: [
+    {
+      question: "有没有用来找工作的 Claude 插件？",
+      answer:
+        "有。career-ops 是一款用于 Claude Code 的开源求职插件。先运行 /plugin marketplace add career-ops-hq/career-ops，再运行 /plugin install career-ops@career-ops。插件免费，采用 MIT 许可证；Claude Code 本身则需要付费的 Claude 套餐或 Anthropic API 密钥。",
+    },
     {
       question: "Claude Code 能帮我找工作吗？",
       answer:

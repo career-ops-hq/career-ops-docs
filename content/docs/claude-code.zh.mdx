@@ -1,18 +1,33 @@
 ---
 title: 用 Claude Code 找工作
 seoTitle: "用 Claude Code 找工作 | career-ops"
-description: "把 Claude Code 变成你的 AI 求职智能体：career-ops 扫描招聘网站，根据你的简历为职位打分，并起草你的申请材料。由你决定，由你发送。"
+description: "把 Claude Code 变成你的 AI 求职智能体。安装 career-ops 插件：它会扫描招聘网站，根据你的简历为职位打分，并起草你的申请材料。由你决定，由你发送。"
 icon: Bot
-translationHash: 70ef59ade0e61bf1
+translationHash: c037bf747a6446f4
 localized: true
 translatedFrom: /docs/claude-code
 ---
 
-你可以用 Claude 来找工作：career-ops 会把 Claude Code 变成一个在终端里运行的 AI 求职智能体。它会扫描各家公司的招聘页面，根据你的简历给每个职位打分，帮你定制简历，还会起草求职信和申请表里的问题回答。它负责评估和起草，你来决定、你来发送。career-ops 从不替你提交申请。它也能在 Codex、OpenCode 和其他 AI 编程 CLI 中运行。
+你可以用 Claude 来找工作：career-ops 会把 Claude Code 变成一个在终端里运行的 AI 求职智能体。它会扫描各家公司的招聘页面，根据你的简历给每个职位打分，帮你定制简历，还会起草求职信和申请表里的问题回答。它负责评估和起草，你来决定、你来发送。career-ops 从不替你提交申请。它也能在 Codex、OpenCode 和其他 AI 编程 CLI 中运行。你可以把它安装为 Claude Code 插件，也可以用一条命令把它装进单独的文件夹。
+
+## 安装 Claude Code 求职插件
+
+career-ops 是一款 Claude Code 插件：安装一次，就能在任意文件夹中使用。在 Claude Code 会话中运行：
+
+```text
+/plugin marketplace add career-ops-hq/career-ops
+/plugin install career-ops@career-ops
+```
+
+然后新开一个会话，输入 `/career-ops:career-ops`，或者粘贴一个职位的 URL。首次启动会多花几秒钟，因为插件要安装它的 Node 包。你的简历、个人资料、tracker 和报告都保存在 `~/career-ops-data` 中，因此插件更新绝不会替换它们。插件不会下载 Chromium（用来生成 PDF 的浏览器）：让 career-ops 运行启动检查并安装它即可。
+
+在 Claude 桌面应用中，打开 **Customize → Plugins**，选择 **Add → Add marketplace**，输入 `career-ops-hq/career-ops`，然后在 **Discover** 中添加 career-ops。它在 Code 标签页中运行。
+
+想用单独的文件夹？请按[快速开始](/zh/docs)操作。[插件指南](https://github.com/career-ops-hq/career-ops/blob/main/docs/CLAUDE_PLUGIN.md)（英文）介绍了更新、数据文件夹和已知限制。
 
 ## 如何在 Claude Code 中运行 career-ops
 
-career-ops 通过项目文件夹里的 `CLAUDE.md` 文件加载到 Claude Code 中。安装步骤见[快速开始](/zh/docs)。另外还有一步，只需做一次：在 Claude Code 中运行 `/plugin install playwright@claude-plugins-official`，添加 Playwright 浏览器工具，用来确认职位是否还在招聘。如果缺少这些工具，启动检查（`node doctor.mjs`）会提醒你。安装过程还会下载生成 PDF 和运行 `scan --verify` 所需的浏览器；如果跳过了这一步，请运行 `npx playwright install chromium`。
+不使用插件时，career-ops 通过项目文件夹里的 `CLAUDE.md` 文件加载到 Claude Code 中。这种安装方式的步骤见[快速开始](/zh/docs)。无论是否使用插件，另外还有一步，只需做一次：在 Claude Code 中运行 `/plugin install playwright@claude-plugins-official`，添加 Playwright 浏览器工具，用来确认职位是否还在招聘。如果缺少这些工具，启动检查（`node doctor.mjs`）会提醒你。按快速开始安装时，还会下载生成 PDF 和运行 `scan --verify` 所需的浏览器；如果跳过了这一步，请运行 `npx playwright install chromium`。
 
 - **交互模式：** 打开 career-ops 文件夹，运行 `claude`，然后输入 `/career-ops`。
 - **批处理模式：** 用 `claude -p "prompt"` 以无头模式运行。批处理运行器启动的工作进程不带浏览器工具，因此无法确认职位是否还在招聘，报告中会写明这一点。
@@ -42,6 +57,10 @@ career-ops 也能在 Cursor、Codex、OpenCode、Pi、Antigravity CLI、Grok Bui
 我为自己 2026 年的求职打造了 career-ops。我的求职漏斗：740 个职位已评估 → 68 个已投递 → 12 次面试 → 1 份 offer。——Santiago Fernández de Valderrama Aparicio
 
 ## 常见问题
+
+### 有没有用来找工作的 Claude 插件？
+
+有。career-ops 是一款用于 Claude Code 的开源求职插件。先运行 `/plugin marketplace add career-ops-hq/career-ops`，再运行 `/plugin install career-ops@career-ops`。插件免费，采用 MIT 许可证；Claude Code 本身则需要付费的 Claude 套餐或 Anthropic API 密钥。
 
 ### Claude Code 能帮我找工作吗？
 
