@@ -57,11 +57,10 @@ export const homeTr: HomeDict = {
       Codex, GitHub Copilot ve daha fazlası. İş ilanlarını CV&apos;ne göre beş boyutta değerlendirir
       ve 1-5 arası bütüncül bir genel puan verir; her
       role göre uyarlanmış ATS uyumlu PDF CV&apos;ler üretir; Greenhouse, Ashby ve Lever
-      formlarındaki açık uçlu sorulara cevap taslağı yazar; 150&apos;den fazla iş kaynağını
-      hiç token harcamadan tarar ve süreci Go ile yazılmış bir terminal panosunda takip eder.
-      Dosyaların makinende kalır: {brand('bize ait sunucu yok')}, {brand('telemetri yok')},{' '}
-      {brand('hesap yok')}. CV&apos;n makinenden seçtiğin yapay zeka sağlayıcısına gider,
-      başka hiçbir yere gitmez. MIT lisanslıdır ve her zaman ücretsizdir; ödeme yapabileceğin
+      formlarındaki açık uçlu sorulara cevap taslağı yazar; career-ops Map ile milyonlarca ilanı tarar ve süreci Go ile yazılmış bir terminal panosunda takip eder.
+      {brand('Hesap yok')}, {brand('uygulamada kullanım takibi yok')}.
+      CV&apos;n makinenden seçtiğin yapay zeka sağlayıcısına gider. Paylaşılan Map,
+      yalnızca sen onay verirsen arama filtrelerini alır, CV&apos;ni asla almaz. MIT lisanslıdır ve her zaman ücretsizdir; ödeme yapabileceğin
       tek şey seçtiğin yapay zeka motorudur, ücretsiz ve yerel modeller de çalışır. Santiago
       Fernández de Valderrama Aparicio tarafından, 2026&apos;daki gerçek bir iş arayışının
       ardından yapıldı: 740 ilan değerlendirildi → 68 başvuru → 12 mülakat → 1 teklif.
@@ -113,13 +112,13 @@ export const homeTr: HomeDict = {
   ),
   featApplyBody2: 'Sen düzenlersin, sen gönderirsin. Asistan asla senin yerine tıklamaz.',
   featApplyCta: 'apply nasıl çalışır?',
-  featScanTitle: '150’den fazla iş kaynağı. Elle arama yok.',
+  featScanTitle: 'Milyonlarca ilan. Elle arama yok.',
   featScanBody: (
     <>
-      Önceden ayarlanmış taramalar, aralarında Greenhouse, Ashby ve Lever&apos;in de
-      olduğu{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">150&apos;den fazla iş kaynağını</a>{' '}
-      istediğinde kontrol eder; hiç API token&apos;ı harcanmaz.{' '}
+      Taraman{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">career-ops Map</a>&apos;te arayabilir: on binlerce şirketten
+      milyonlarca iş ilanı. Map&apos;in ilanları sana tarama betiğiyle gelir, ajanın web&apos;de
+      arayarak değil.{' '}
       <code className="font-mono text-brand">/career-ops scan</code> komutunu çalıştır,
       dakikalar içinde sıralı bir liste al.
     </>
@@ -137,6 +136,7 @@ export const homeTr: HomeDict = {
   openSourceTitle: '%100 açık kaynak.',
   starsWord: 'yıldız',
   forksWord: 'fork',
+  contributorsWord: 'katkıcı',
   repoOfDay: 'Günün 1 numaralı deposu',
   builtByDek: (
     <>
@@ -197,7 +197,7 @@ export const homeTr: HomeDict = {
       a: (
         <>
           career-ops kalıcı olarak ücretsizdir, MIT lisanslıdır ve topluluk tarafından fonlanır.
-          Ücretli plan, hesap, telemetri ve premium özellik yoktur. Depoyu klonlar, profilini
+          Ücretli plan, hesap ve premium özellik yoktur. Depoyu klonlar, profilini
           ayarlar ve sistemi zaten kullandığın yapay zeka kodlama CLI&apos;ıyla yerel olarak
           çalıştırırsın. Proje, premium planlarla, ücretli özelliklerle veya verilerle değil;
           topluluk katkıları ve Open Collective&apos;deki kolektifi üzerinden gelen kurumsal
@@ -216,11 +216,11 @@ export const homeTr: HomeDict = {
       a: (
         <>
           career-ops verilerini kendi makinende, sana ait düz dosyalarda tutar: CV&apos;n, profilin,
-          sürecin ve raporların yerel Markdown ve YAML dosyalarıdır. career-ops tamamen yerel olarak
-          yapay zeka CLI&apos;ın üzerinden çalışır: hesap yok, telemetri yok, career-ops sunucusuna
-          yüklenen hiçbir şey yok. Sistem güncellemeleri veri katmanına asla dokunmaz; bu ayrımın
-          adı Data Contract&apos;tır. Bilgisayarından çıkan tek veri, seçtiğin yapay zeka CLI&apos;ının
-          kendi sağlayıcısına gönderdiği veridir.
+          sürecin ve raporların yerel Markdown ve YAML dosyalarıdır. career-ops yerel olarak
+          yapay zeka CLI&apos;ın üzerinden çalışır; hesap ve uygulamada kullanım takibi yoktur.
+          Sistem güncellemeleri veri katmanına asla dokunmaz; bu ayrımın adı Data Contract&apos;tır.
+          CV&apos;n makinenden seçtiğin yapay zeka sağlayıcısına gider. Paylaşılan Map, yalnızca
+          sen onay verirsen arama filtrelerini alır, CV&apos;ni asla almaz.
         </>
       ),
     },
@@ -260,7 +260,7 @@ export const homeTr: HomeDict = {
         <>
           career-ops açık kaynaklı ve MIT lisanslıdır, zaten kullandığın yapay zeka kodlama CLI&apos;ıyla
           kendi makinende yerel olarak çalışır ve değerlendirme çerçevesinin tamamını yayımlar. Her
-          başvuruda karar insandadır; asla kendiliğinden göndermez. career-ops için hesap, telemetri ve
+          başvuruda karar insandadır; asla kendiliğinden göndermez. career-ops için hesap ve
           abonelik yoktur; varsa tek düzenli maliyet seçtiğin yapay zeka motorudur. Belirli araçlarla
           dürüst, yan yana karşılaştırmalar için{' '}
           <a href="/compare" className="text-fd-foreground hover:underline underline-offset-2">
@@ -279,6 +279,14 @@ export const homeTr: HomeDict = {
           eski bir sarmalayıcıdır). Aynı mod dosyaları hepsinde çalışır. Herkes mevcut aboneliğine ve
           maliyet tercihine uyan CLI&apos;ı seçer; career-ops seni asla tek bir sağlayıcıya bağımlı kılmaz.
           Tipik bir iş arayışı ayda 20 $ olan Claude Pro ile yürür, ama seçim senin.
+        </>
+      ),
+    },
+    {
+      q: 'career-ops Map nedir?',
+      a: (
+        <>
+          career-ops Map, işverenlerin herkese açık kariyer sayfalarından okunan iş ilanlarında ücretsiz ve ortak bir aramadır: on binlerce şirketten milyonlarca iş ilanı, <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a> adresinde role, şirkete, ülkeye veya şehre göre aranabilir. Her sonuç orijinal ilana bağlanır. Bir ilan okunduktan sonra kapanmış olabilir, bu yüzden orijinalini kontrol et. CLI’da evet dersen taraman da onda arama yapabilir; yalnızca arama filtrelerin gönderilir, CV’n asla gönderilmez.
         </>
       ),
     },

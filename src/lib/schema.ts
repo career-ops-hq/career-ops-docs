@@ -14,6 +14,7 @@ import { homeIt } from '@/app/_home/home-it';
 import { homeTr } from '@/app/_home/home-tr';
 import { homeZh } from '@/app/_home/home-zh';
 import { nodeText } from '@/lib/node-text';
+import { PRESS_LAST_UPDATED } from '@/lib/press-data';
 import { getProjectStats } from './stats';
 import {
   MANIFESTO,
@@ -243,6 +244,13 @@ export async function siteSchema() {
           'Open-source AI job search agent. Open source, CLI-agnostic, runs locally.',
         inLanguage: ['en', 'es', 'fr', 'de', 'pt', 'it', 'zh', 'tr'],
         publisher: { '@id': ORGANIZATION_ID },
+        // The Map is part of the site, not a separate entity (search-ops, 16-dic).
+        hasPart: {
+          '@type': 'WebPage',
+          '@id': 'https://career-ops.org/map',
+          url: 'https://career-ops.org/map',
+          name: 'career-ops Map',
+        },
         identifier: WIKIDATA_SOFTWARE_IDENTIFIER,
         sameAs: SOFTWARE_SAMEAS,
         potentialAction: {
@@ -342,6 +350,12 @@ export async function siteSchema() {
         slogan: MANIFESTO,
         url: 'https://career-ops.org',
         applicationCategory: 'DeveloperApplication',
+        featureList: [
+          'career-ops Map: search millions of job postings from tens of thousands of companies (https://career-ops.org/map)',
+          'Score each job against your CV before you apply',
+          'Tailored, ATS-friendly CV for each role',
+          'Pipeline tracking in a terminal dashboard',
+        ],
         operatingSystem: 'Linux, macOS, Windows',
         creator: { '@id': PERSON_ID },
         author: { '@id': PERSON_ID },
@@ -448,7 +462,7 @@ export function methodologySchema() {
             name: 'Is career-ops free? What is the business model?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'career-ops is permanently free, MIT-licensed, and community-funded. There is no paid tier, no account, no telemetry, and no premium features. You clone the repo, configure your profile, and run the system locally with whichever AI coding CLI you already use. Sustainability comes from community contributions and corporate sponsorship through the project’s collective on Open Collective — not from premium tiers, paid features, or data. Funding is held by the project’s fiscal host, Open Source Collective, on a public ledger, and goes to maintenance, security fixes, releases, and documentation. See career-ops.org/sustain for details.',
+              text: 'career-ops is permanently free, MIT-licensed, and community-funded. There is no paid tier, no account, and no premium features. You clone the repo, configure your profile, and run the system locally with whichever AI coding CLI you already use. Sustainability comes from community contributions and corporate sponsorship through the project’s collective on Open Collective — not from premium tiers, paid features, or data. Funding is held by the project’s fiscal host, Open Source Collective, on a public ledger, and goes to maintenance, security fixes, releases, and documentation. See career-ops.org/sustain for details.',
             },
           },
           {
@@ -1169,12 +1183,12 @@ export function pressSchema() {
         url: 'https://career-ops.org/press',
         name: 'Press & Brand Kit · career-ops',
         description:
-          'Official press kit for career-ops: boilerplate descriptions, key facts, logos, and media coverage. Open-source, MIT-licensed AI job-search tool by Santiago Fernández de Valderrama Aparicio.',
+          'Official press kit for career-ops: boilerplate descriptions, key facts, logos, and media coverage. Open-source, MIT-licensed AI job search agent by Santiago Fernández de Valderrama Aparicio.',
         inLanguage: 'en',
         about: { '@id': 'https://career-ops.org/#software' },
         isPartOf: { '@id': 'https://career-ops.org/#website' },
         publisher: { '@id': ORGANIZATION_ID },
-        dateModified: '2026-09-29T17:08:40Z',
+        dateModified: PRESS_LAST_UPDATED,
         // Reference the canonical DefinedTerm node on /manifesto — never
         // duplicate the definition here.
         mentions: { '@id': 'https://career-ops.org/manifesto/#careerops' },

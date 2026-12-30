@@ -1,0 +1,52 @@
+---
+title: "用 career-ops Map 找工作"
+description: "career-ops Map 是一个免费、共享的职位搜索，职位读取自雇主公开的招聘页面。你可以在浏览器里搜索，也可以让 career-ops 扫描替你搜索，并清楚看到发送了什么。"
+seoTitle: "用 career-ops Map 找工作：免费搜索数百万个职位"
+icon: Globe
+translationHash: b5689b83d824838b
+localized: true
+translatedFrom: /docs/introduction/guides/find-jobs-with-the-career-ops-map
+---
+
+career-ops Map 是一个免费、共享的职位搜索，职位读取自雇主公开的招聘页面：来自数万家公司的数百万个职位。你可以在浏览器中打开 [career-ops.org/map](/map) 搜索，无需注册账号；也可以让 career-ops 扫描替你搜索。每个结果都链接到原始职位。职位在读取后可能已经关闭，请查看原始职位。
+
+**本页内容：** [在浏览器中搜索](#search-in-your-browser) · [通过 career-ops 扫描搜索](#search-from-your-career-ops-scan) · [发送了什么](#what-is-sent) · [职位从哪里来](#where-the-jobs-come-from)
+
+## 在浏览器中搜索 [#search-in-your-browser]
+
+打开 [career-ops.org/map](/map)，输入你做的工作：一个职位、一项技能或一种职业。然后缩小结果范围：
+
+- **地点**：选择一个国家或城市，或者点击 **Find my city**。浏览器会先征求你的许可，你的坐标只留在浏览器中。
+- **方式**：只看远程职位、只看最近 7 天发布的职位，或者只匹配职位名称。
+- **比较城市**：在两个市场中进行同一搜索，并排对比。
+
+你可以把搜索保存在自己的设备上，也可以分享搜索链接。页面会显示目录的日期以及其中的职位数量。
+
+## 通过 career-ops 扫描搜索 [#search-from-your-career-ops-scan]
+
+在 career-ops 2.0 中，你的扫描除了检查你自己列表里的公司，也可以搜索 Map。Map 的职位通过扫描脚本送到你手上，而不是靠你的代理去网上搜索。扫描脚本本身不消耗任何 AI token。
+
+在你同意之前，Map 一直处于关闭状态。第一次扫描时，career-ops 会问你：
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+每次扫描结束后，都会有一份回执说明发送了什么。每家公司最多新增 5 个来自 Map 的职位，其余的会保留下来，方便你之后再添加。[扫描指南](/zh/docs/introduction/guides/scan-job-portals#search-the-career-ops-map-optional)介绍了如何开启或关闭 Map，以及如何修改这个数量。
+
+扫描完成后，运行 `/career-ops pipeline`，像处理 pipeline 中的其他职位一样，把每个新职位与你的简历对照评分。
+
+## 发送了什么 [#what-is-sent]
+
+- **从你的浏览器**：你在页面上进行的搜索，和在任何网站上搜索一样。页面会把你上一次的搜索、所选国家、保存的搜索和关注的公司存放在浏览器的存储中，也就是你的设备上。
+- **从你的 career-ops 扫描（仅在你同意时）**：你的搜索条件（职位名称过滤器中的关键词，以及你设置过的工作地点类型、职位类型和国家，再加上搜索的起始日期）。从不发送你的简历、你的个人资料或你的申请。
+
+详细信息，包括服务器保留哪些内容、保留多久，请参阅 [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) 和隐私声明：[Map 页面](/privacy#map)和[扫描](/privacy#index-server)。
+
+## 职位从哪里来 [#where-the-jobs-come-from]
+
+Map 建立在一份开放的雇主及其招聘页面名录之上，这份名录随 career-ops 一起提供，位于 `employers/`。它保存的是指向招聘页面的地址，而不是职位本身：职位是从每家雇主的招聘页面读取的。
+
+任何人都可以添加公司：在 [Map 页面](/map)上的输入框中提交，或者通过 pull request 提交，具体做法见 [Add a company to the career-ops Map](/docs/introduction/guides/add-your-company)。每家公司在加入之前都会经过审核。
+
+要把名录中的公司加入你自己的扫描列表，运行 `node employers-pick.mjs --name <company>`，再加上 `--write` 即可把它们写入你的 `portals.yml`。

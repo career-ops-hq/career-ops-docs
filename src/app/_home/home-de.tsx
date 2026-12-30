@@ -59,10 +59,10 @@ export const homeDe: HomeDict = {
       deines Lebenslaufs mit einem Raster aus fünf Dimensionen plus einer
       ganzheitlichen Gesamtnote von 1 bis 5, erstellt ATS-optimierte
       PDF-Lebensläufe für jede Stelle, entwirft Antworten auf die offenen Fragen
-      in Formularen von Greenhouse, Ashby und Lever, durchsucht über 150
-      Jobquellen ohne Token-Verbrauch und verfolgt deine Pipeline in einem
-      Terminal-Dashboard, geschrieben in Go. Alles bleibt auf deinem Rechner:{' '}
-      {brand('keine Cloud')}, {brand('keine Telemetrie')}, {brand('kein Konto')}.
+      in Formularen von Greenhouse, Ashby und Lever, durchsucht Millionen Stellenanzeigen über die career-ops Map und verfolgt deine Pipeline in einem
+      Terminal-Dashboard, geschrieben in Go. Dein Lebenslauf bleibt auf deinem Rechner.{' '}
+      {brand('Kein Konto')} und {brand('kein Nutzungstracking in der App')}. Die
+      gemeinsame Map bekommt deine Suchfilter nur, wenn du zustimmst, nie deinen Lebenslauf.
       MIT-lizenziert und für immer kostenlos; bezahlen musst du höchstens die
       KI-Engine, die du wählst, und kostenlose und lokale Modelle funktionieren auch. Entwickelt von Santiago Fernández de Valderrama
       Aparicio nach einer echten Jobsuche im Jahr 2026: 740 Stellenanzeigen, 68
@@ -117,14 +117,15 @@ export const homeDe: HomeDict = {
   // the FR "à votre place", "an deiner Stelle" instead of "für dich".
   featApplyBody2: 'Du bearbeitest, du schickst ab. Der Assistent klickt nie an deiner Stelle.',
   featApplyCta: 'So funktioniert apply',
-  featScanTitle: '150+ Jobquellen. Null manuelle Suche.',
+  featScanTitle: 'Millionen Stellen. Null manuelle Suche.',
   featScanBody: (
     <>
-      Vorkonfigurierte Scraper prüfen auf Abruf{' '}
-      <a href="https://github.com/career-ops-hq/career-ops/blob/main/templates/portals.example.yml" target="_blank" rel="noopener" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">über 150 Jobquellen</a>, darunter
-      Greenhouse, Ashby und Lever, ohne einen einzigen API-Token zu verbrauchen.
-      Starte <code className="font-mono text-brand">/career-ops scan</code> und
-      du bekommst in wenigen Minuten eine sortierte Liste.
+      Dein Scan kann die{' '}
+      <a href="/map" className="underline underline-offset-2 decoration-fd-muted-foreground/40 hover:decoration-fd-foreground">career-ops Map</a> durchsuchen: Millionen Stellenanzeigen
+      von Zehntausenden Unternehmen. Die Stellen der Map kommen über das Scan-Skript zu dir,
+      nicht über deinen Agenten, der im Web sucht. Starte{' '}
+      <code className="font-mono text-brand">/career-ops scan</code> und du
+      bekommst in wenigen Minuten eine sortierte Liste.
     </>
   ),
   featScanCta: 'Alle Portale ansehen',
@@ -141,6 +142,7 @@ export const homeDe: HomeDict = {
   openSourceTitle: '100 % Open Source.',
   starsWord: 'Sterne',
   forksWord: 'Forks',
+  contributorsWord: 'Mitwirkende',
   repoOfDay: 'Nr. 1 Repo des Tages',
   builtByDek: (
     <>
@@ -215,7 +217,7 @@ export const homeDe: HomeDict = {
         <>
           career-ops ist dauerhaft kostenlos, MIT-lizenziert und von der
           Community finanziert. Es gibt keinen kostenpflichtigen Tarif, kein
-          Konto, keine Telemetrie und keine Premium-Funktionen.
+          Konto und keine Premium-Funktionen.
           Du klonst das Repo, richtest dein Profil ein und startest das System
           lokal mit der KI-Coding-CLI, die du ohnehin nutzt. Getragen wird das
           Projekt von Beiträgen der Community und von Unternehmens-Sponsoring
@@ -238,11 +240,11 @@ export const homeDe: HomeDict = {
           career-ops speichert deine Daten auf deinem eigenen Rechner, in
           einfachen Dateien, die dir gehören: Lebenslauf, Profil, Pipeline und
           Berichte sind lokale Markdown- und YAML-Dateien. career-ops läuft
-          komplett lokal über deine KI-CLI: kein Konto, keine Telemetrie, nichts
-          wird auf einen career-ops-Server hochgeladen. System-Updates fassen
-          deine Datenebene nie an; diese Trennung ist der Data Contract. Die
-          einzigen Daten, die deinen Rechner verlassen, sind die, die deine
-          gewählte KI-CLI an ihren eigenen Anbieter schickt.
+          lokal über deine KI-CLI, ohne Konto und ohne Nutzungstracking in der App.
+          System-Updates fassen deine Datenebene nie an; diese Trennung ist der
+          Data Contract. Dein Lebenslauf geht von deinem Rechner an den KI-Anbieter,
+          den du gewählt hast. Die gemeinsame Map bekommt deine Suchfilter nur,
+          wenn du zustimmst, nie deinen Lebenslauf.
         </>
       ),
     },
@@ -289,7 +291,7 @@ export const homeDe: HomeDict = {
           eigenen Rechner über die KI-Coding-CLI, die du schon nutzt, und
           veröffentlicht sein vollständiges Bewertungsraster. Bei jeder
           Bewerbung entscheidet ein Mensch; es verschickt nie etwas von selbst.
-          Kein Konto, keine Telemetrie und kein Abo für career-ops selbst; die
+          Kein Konto und kein Abo für career-ops selbst; die
           einzigen laufenden Kosten, falls überhaupt, sind die der KI-Engine, die du wählst. Ehrliche
           Vergleiche mit konkreten Tools, Seite an Seite, findest du unter{' '}
           <a href="/compare" className="text-fd-foreground hover:underline underline-offset-2">
@@ -310,6 +312,14 @@ export const homeDe: HomeDict = {
           CLI, die zu deinem Abo und deinem Budget passt; career-ops bindet dich
           nie an einen einzigen Anbieter. Eine typische Jobsuche läuft mit Claude
           Pro für 20 $ im Monat, aber die Wahl liegt bei dir.
+        </>
+      ),
+    },
+    {
+      q: 'Was ist die career-ops Map?',
+      a: (
+        <>
+          Die career-ops Map ist eine kostenlose, gemeinsame Suche über Stellenanzeigen, die von den öffentlichen Karriereseiten der Arbeitgeber gelesen werden: Millionen Stellenanzeigen von Zehntausenden Unternehmen, durchsuchbar nach Rolle, Unternehmen, Land oder Stadt auf <a href="/map" className="text-fd-foreground hover:underline underline-offset-2">career-ops.org/map</a>. Jedes Ergebnis verlinkt auf die Originalanzeige. Eine Anzeige kann seit dem Einlesen geschlossen worden sein, prüfe daher das Original. In der CLI kann dein Scan sie ebenfalls durchsuchen, wenn du zustimmst; gesendet werden nur deine Suchfilter, nie dein Lebenslauf.
         </>
       ),
     },
