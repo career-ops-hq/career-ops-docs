@@ -3,7 +3,7 @@ title: Jobportale scannen
 description: Richte den Portal-Scanner ein und starte ihn, um automatisch neue Stellenanzeigen zu finden.
 seoTitle: "Jobportale mit career-ops scannen – Greenhouse, Ashby, Lever, ohne Token-Verbrauch"
 icon: ScanEye
-translationHash: e9fa0fe2337f7f18
+translationHash: eface7c7e46ad671
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -111,6 +111,14 @@ tracked_companies:
 
 **Um die `careers_url` eines Unternehmens zu finden**, geh auf die Website des Unternehmens, klick auf „Careers“, „Karriere“ oder „Jobs“ und kopier die URL der Seite, auf der die offenen Stellen aufgelistet sind. Das ist die URL, die du brauchst.
 
+**Um Unternehmen aus dem Register hinzuzufügen**: career-ops kommt mit einem Register von 50.000+ Unternehmen in `employers/`. Such ein Unternehmen nach Namen:
+
+```bash title="Terminal"
+node employers-pick.mjs --name telefonica
+```
+
+Es zeigt die passenden Jobbörsen. Häng `--write` an, um sie in deine `portals.yml` einzutragen. Es nutzt kein Netzwerk und keine KI.
+
 **Um ein Unternehmen zu deaktivieren, ohne es zu löschen**, setz `enabled: false`:
 
 ```yaml title="portals.yml"
@@ -149,6 +157,37 @@ preferred_languages: [en]
 ```
 
 Gibt es eine Stellenanzeige in diesen Sprachen, behält der Scan die Version in der Sprache, die in deiner Liste zuerst steht; andernfalls behält er die Standardversion der Anzeige. Es ist eine Rangfolge, kein Filter: Keine Stellenanzeige fällt weg, und du bekommst weiterhin eine Zeile pro Anzeige. Regionale Varianten zählen als eine Sprache, `en-GB` ist also `en`. Um die Sprache nur für ein einzelnes Unternehmen festzulegen, häng den Parameter der jeweiligen Jobbörse an seine `careers_url` an: `?language=xx` bei Personio, `?lang=xx` bei Recruitee.
+
+## In der career-ops Map suchen (optional) [#in-der-career-ops-map-suchen-optional]
+
+Die [career-ops Map](/map) ist eine gemeinsame Suche über Stellenanzeigen, die von den öffentlichen Jobbörsen der Arbeitgeber gelesen werden: Millionen Stellenanzeigen von Zehntausenden Unternehmen. Mit der Map schaut dein Scan über die Unternehmen auf deiner Liste hinaus, und die Stellen aus der Map erreichen dich über das Scan-Script, nicht über deinen Agenten, der im Web sucht. Das Scan-Script selbst verbraucht keine KI-Tokens.
+
+Die Map bleibt aus, bis du Ja sagst. Beim ersten Scan fragt career-ops:
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+**Was gesendet wird.** Jeder Scan mit der Map sendet deine Suchfilter: die Wörter in deinem Titelfilter und, wo du sie festgelegt hast, Arbeitsort-Modell, Anstellungsart und Land, dazu das Datum, ab dem gesucht wird. Niemals deinen Lebenslauf, dein Profil oder deine Bewerbungen. Siehe [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) und die [Datenschutzerklärung](/privacy#index-server).
+
+**Später ein- oder ausschalten:**
+
+```bash title="Terminal"
+node scan.mjs --index-consent yes   # search the Map
+node scan.mjs --index-consent no    # stop searching it
+```
+
+Um sie dauerhaft auszulassen, setz `index: off` in `portals.yml`. Um die genauen Anfragen zu sehen, ohne etwas zu senden, führ `node scan.mjs --index-debug` aus.
+
+**Eine Quittung nach jedem Scan.** Der Scan sagt, was er gesendet hat, zum Beispiel:
+
+```text title="Terminal"
+Sent to the Map: 24 searches by job title, each with the date to search from. Your CV is never sent to the Map.
+```
+
+**Höchstens 5 neue Stellen aus der Map pro Unternehmen.** Kopien derselben Stelle werden zusammengeführt. Der Rest wird in `data/career-ops-map-held.jsonl` aufbewahrt: `node scan.mjs --index-held` listet sie auf und `--index-held-add` fügt sie deiner Pipeline hinzu. Die Zahl änderst du mit `index_per_company` in `portals.yml`.
+
+**Jobbörsen teilen, die der Map fehlen (optional).** Nach einem Scan mit der Map fragt career-ops dich eventuell, höchstens einmal im Monat, ob du die Jobbörsen teilen willst, die du verfolgst und die das Register noch nicht hat. Wenn du Ja sagst, liest career-ops zuerst eine Seite jeder Jobbörse, um zu prüfen, ob dort Stellen aufgeführt sind, und sendet dann die Adresse jeder Jobbörse an career-ops.org, sonst nichts: nicht deinen Namen, deinen Lebenslauf oder deine Suche. Wie jede Website sieht career-ops.org deine IP-Adresse, wenn du dich verbindest. Wenn du Nein sagst, wird nichts gesendet; die Frage kann nach einem Monat wiederkommen, wenn du neue Jobbörsen verfolgst. Du kannst auch selbst [ein Unternehmen hinzufügen](/docs/introduction/guides/add-your-company).
 
 ## Einen Scan starten
 
