@@ -1,18 +1,33 @@
 ---
 title: Cercare lavoro con l'AI e Claude Code
 seoTitle: "Cercare lavoro con l'AI e Claude Code | career-ops"
-description: "Usa Claude Code come agente AI per la ricerca di lavoro: career-ops analizza le pagine «Lavora con noi» delle aziende, valuta gli annunci rispetto al tuo curriculum e redige le candidature. Decidi e invii tu."
+description: "Usa Claude Code come agente AI per la ricerca di lavoro. Installa il plugin di career-ops: analizza le pagine «Lavora con noi» delle aziende, valuta gli annunci rispetto al tuo curriculum e redige le candidature. Decidi e invii tu."
 icon: Bot
-translationHash: 70ef59ade0e61bf1
+translationHash: c037bf747a6446f4
 localized: true
 translatedFrom: /docs/claude-code
 ---
 
-Puoi cercare lavoro con Claude: career-ops trasforma Claude Code in un agente AI per la ricerca di lavoro che gira nel tuo terminale. Analizza le pagine «Lavora con noi» delle aziende, valuta ogni annuncio rispetto al tuo curriculum, adatta il curriculum e redige le lettere di presentazione e le risposte alle domande della candidatura. Valuta e redige; sei tu a decidere e a inviare. career-ops non si candida mai a tuo nome. Funziona anche in Codex, OpenCode e altre CLI di programmazione con AI.
+Puoi cercare lavoro con Claude: career-ops trasforma Claude Code in un agente AI per la ricerca di lavoro che gira nel tuo terminale. Analizza le pagine «Lavora con noi» delle aziende, valuta ogni annuncio rispetto al tuo curriculum, adatta il curriculum e redige le lettere di presentazione e le risposte alle domande della candidatura. Valuta e redige; sei tu a decidere e a inviare. career-ops non si candida mai a tuo nome. Funziona anche in Codex, OpenCode e altre CLI di programmazione con AI. Installalo come plugin di Claude Code, oppure in una cartella dedicata con un solo comando.
+
+## Installa il plugin per cercare lavoro con Claude Code
+
+career-ops è un plugin di Claude Code: lo installi una volta e lo usi da qualsiasi cartella. In una sessione di Claude Code, esegui:
+
+```text
+/plugin marketplace add career-ops-hq/career-ops
+/plugin install career-ops@career-ops
+```
+
+Poi apri una nuova sessione e scrivi `/career-ops:career-ops`, oppure incolla l'URL di un annuncio. Il primo avvio richiede qualche secondo in più, perché il plugin installa i suoi pacchetti Node. Il tuo curriculum, il profilo, il tracker e i report si trovano in `~/career-ops-data`, quindi un aggiornamento del plugin non li sostituisce mai. Il plugin non scarica Chromium, il browser che genera i tuoi PDF: chiedi a career-ops di eseguire il controllo all'avvio e di installarlo.
+
+Nell'app desktop di Claude, apri **Customize → Plugins**, seleziona **Add → Add marketplace**, inserisci `career-ops-hq/career-ops` e aggiungi career-ops da **Discover**. Funziona nella scheda Code.
+
+Preferisci una cartella dedicata? Segui la [Guida rapida](/it/docs). La [guida del plugin](https://github.com/career-ops-hq/career-ops/blob/main/docs/CLAUDE_PLUGIN.md) (in inglese) spiega gli aggiornamenti, le cartelle dei dati e i limiti noti.
 
 ## Come usare career-ops in Claude Code
 
-career-ops si carica in Claude Code tramite il file `CLAUDE.md` nella cartella del progetto. La [Guida rapida](/it/docs) spiega l'installazione. Un passaggio in più, una volta sola: aggiungi gli strumenti browser di Playwright che verificano se un annuncio è ancora attivo, con `/plugin install playwright@claude-plugins-official` in Claude Code. Il controllo all'avvio (`node doctor.mjs`) ti avvisa se mancano. L'installazione scarica anche il browser usato per i PDF e per `scan --verify`; se quel passaggio è stato saltato, esegui `npx playwright install chromium`.
+Senza il plugin, career-ops si carica in Claude Code tramite il file `CLAUDE.md` nella cartella del progetto. La [Guida rapida](/it/docs) spiega questa installazione. Un passaggio in più, una volta sola, con o senza il plugin: aggiungi gli strumenti browser di Playwright che verificano se un annuncio è ancora attivo, con `/plugin install playwright@claude-plugins-official` in Claude Code. Il controllo all'avvio (`node doctor.mjs`) ti avvisa se mancano. L'installazione della Guida rapida scarica anche il browser usato per i PDF e per `scan --verify`; se quel passaggio è stato saltato, esegui `npx playwright install chromium`.
 
 - **Interattivo:** apri la cartella di career-ops, esegui `claude`, poi scrivi `/career-ops`.
 - **Batch:** eseguilo senza interfaccia con `claude -p "prompt"`. Il batch runner avvia i suoi worker senza strumenti per il browser, quindi non possono verificare se un annuncio è ancora attivo, e il report lo segnala.
@@ -42,6 +57,10 @@ career-ops funziona anche in Cursor, Codex, OpenCode, Pi, Antigravity CLI, Grok 
 Ho creato career-ops per cercare lavoro io stesso nel 2026. Il mio funnel: 740 annunci valutati → 68 candidature → 12 colloqui → 1 proposta di assunzione. — Santiago Fernández de Valderrama Aparicio
 
 ## Domande frequenti
+
+### Esiste un plugin di Claude per cercare lavoro?
+
+Sì. career-ops è un plugin open source per cercare lavoro con Claude Code. Esegui `/plugin marketplace add career-ops-hq/career-ops`, poi `/plugin install career-ops@career-ops`. Il plugin è gratuito e con licenza MIT; Claude Code, invece, richiede un piano Claude a pagamento o una chiave API di Anthropic.
 
 ### Claude Code può cercare lavoro al posto mio?
 

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://career-ops.org'),
   title: 'career-ops: Open-Source-KI-Agent für die Jobsuche',
   description:
-    'Open-Source-System für die Jobsuche mit KI. Es läuft auf deinem eigenen Rechner, in dem KI-Coding-Assistenten, den du schon nutzt. Es bewertet Stellen, passt deinen Lebenslauf an und verfolgt deine Bewerbungen. Ohne Konto, ohne Cloud, Open Source.',
+    'Open-Source-System für die Jobsuche mit KI. Es läuft auf deinem eigenen Rechner, in dem KI-Coding-Assistenten, den du schon nutzt. Es bewertet Stellen, passt deinen Lebenslauf an und verfolgt deine Bewerbungen. Ohne Konto, Open Source.',
   alternates: {
     canonical: 'https://career-ops.org/de',
     languages: hreflangHome(),

@@ -1,0 +1,54 @@
+---
+title: "Usare la Map di career-ops nel tuo agente AI"
+description: "Collega il tuo agente AI alla Map di career-ops tramite MCP e cerca annunci in una chat: un solo indirizzo, senza account. Testato con Claude Code e Codex."
+seoTitle: "La Map di career-ops nel tuo agente AI (MCP), senza account"
+icon: Bot
+translationHash: bc013065e007b6fa
+localized: true
+translatedFrom: /docs/introduction/guides/use-the-career-ops-map-in-your-ai-agent
+---
+
+Il tuo agente AI può cercare direttamente nella Map di career-ops: la Map ha un server MCP all'indirizzo `https://mcp.career-ops.org/mcp`. Aggiungi quel solo indirizzo al tuo agente, senza account e senza chiave, e poi chiedi con parole semplici, per esempio "trova annunci per data engineer a Madrid pubblicati questa settimana". L'agente riceve brevi schede degli annunci, ognuna con il link all'annuncio originale. Un annuncio potrebbe essere stato chiuso dopo la lettura, quindi controlla l'originale.
+
+**In questa pagina:** [Aggiungerla a Claude Code](#aggiungerla-a-claude-code) · [Aggiungerla a Codex](#aggiungerla-a-codex) · [Cosa puoi chiedere](#cosa-puoi-chiedere) · [Cosa viene inviato](#cosa-viene-inviato)
+
+<Callout title="Non ti serve per usare career-ops">
+  In career-ops 2.0, la tua scansione può già cercare nella Map, se dici di sì: vedi [Trovare annunci con la Map di career-ops](/it/docs/introduction/guides/find-jobs-with-the-career-ops-map). Il server MCP serve per chiedere direttamente a un agente, in qualsiasi chat, con o senza career-ops installato.
+</Callout>
+
+## Aggiungerla a Claude Code [#aggiungerla-a-claude-code]
+
+Esegui questo comando una volta in un terminale:
+
+```bash title="Terminal"
+claude mcp add --transport http career-ops-map https://mcp.career-ops.org/mcp
+```
+
+Poi apri Claude Code e chiedi degli annunci. La prima volta che usa la Map, Claude Code ti chiede il permesso di eseguire lo strumento.
+
+## Aggiungerla a Codex [#aggiungerla-a-codex]
+
+Esegui questo comando una volta in un terminale:
+
+```bash title="Terminal"
+codex mcp add career-ops-map --url https://mcp.career-ops.org/mcp
+```
+
+Poi apri Codex e chiedi degli annunci.
+
+Abbiamo testato la Map con questi due agenti. Altri agenti che supportano server MCP remoti via HTTP potrebbero funzionare con lo stesso indirizzo; la loro documentazione spiega come aggiungerne uno.
+
+## Cosa puoi chiedere [#cosa-puoi-chiedere]
+
+Il server ha due strumenti:
+
+- **`search_postings`** trova annunci in base alle parole nel titolo, nell'azienda o nella località, al paese, alla modalità di lavoro (da remoto, ibrida o in sede), al tipo di contratto e alla data di pubblicazione, e in base al paese da cui lavoreresti, compresi gli annunci da remoto aperti a quel paese.
+- **`get_postings`** controlla gli annunci che hai salvato in precedenza tramite il loro id, per vedere se la Map li elenca ancora. Un annuncio che la Map non elenca più potrebbe essere ancora presente alla fonte, e uno che elenca potrebbe essere stato chiuso.
+
+I risultati arrivano dal più recente al meno recente; l'ordine non è una classifica. Non serve conoscere i nomi degli strumenti: descrivi cosa cerchi e l'agente sceglie lo strumento. Per dare un punteggio a un annuncio rispetto al tuo CV, usa career-ops: esegui `/career-ops` con il link.
+
+## Cosa viene inviato [#cosa-viene-inviato]
+
+Il tuo agente invia i tuoi filtri di ricerca al server della Map, mai il tuo CV: al server non serve nulla su di te, né un profilo né un account. L'agente può anche aggiungere una breve nota sull'obiettivo della ricerca, come il tipo di ruolo, il livello o le competenze; il server chiede agli agenti di non scriverci mai nulla su chi sei, e mette da parte la nota senza usarla né conservarla. Il server non tiene alcun registro delle tue ricerche né del tuo indirizzo di rete. Per rispondere più in fretta, conserva ogni risposta per un massimo di un'ora, sotto un hash dei filtri di ricerca, senza nulla su chi ha chiesto. Per applicare i limiti di utilizzo, conta le richieste sotto un'impronta creata con un sale che cambia ogni giorno e non viene mai conservato; i conteggi vengono cancellati a fine giornata. Il fornitore di rete del server, Cloudflare, vede il tuo indirizzo di rete, come per qualsiasi sito web che serve.
+
+Cosa fa il tuo agente AI con i risultati, e cosa invia al proprio fornitore di AI, dipende da quell'agente e da quel fornitore. Dettagli nell'[informativa sulla privacy](/privacy#index-server). Per verificare se il server è attivo, apri [mcp.career-ops.org/status](https://mcp.career-ops.org/status).

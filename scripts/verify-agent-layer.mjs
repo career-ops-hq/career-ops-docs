@@ -14,7 +14,7 @@ const BASE = process.env.BASE || 'http://localhost:3999';
 
 /** Per-locale sample: the index, the entry page, and a nested one. */
 /** Non-default locales that must have full markdown parity with EN. */
-const LOCALES = ['es', 'fr', 'de', 'pt', 'it', 'zh'];
+const LOCALES = ['es', 'fr', 'de', 'pt', 'it', 'zh', 'tr'];
 
 /** Per-locale sample: the index, the entry page, and a nested one. */
 const LOCALE_SAMPLE = ['docs', 'docs/introduction/what-is-career-ops', 'docs/faq'];
@@ -36,6 +36,15 @@ async function get(path, headers = {}) {
   const res = await fetch(`${BASE}${path}`, { headers, redirect: 'manual' });
   const body = await res.text();
   return { res, body, ct: res.headers.get('content-type') || '' };
+}
+
+/** `<url>.md` must answer markdown whatever markdown-friendly Accept comes with it. */
+async function agentMd(path) {
+  for (const accept of ['text/markdown', 'text/markdown, text/html, */*']) {
+    const { res, ct } = await get(path, { Accept: accept });
+    if (res.status !== 200 || !ct.includes('text/markdown'))
+      fail(`${path} with "Accept: ${accept}" returned ${res.status} "${ct}" (want 200 text/markdown)`);
+  }
 }
 
 /** Collapse a markdown/HTML fragment to comparable plain text. */
@@ -106,6 +115,22 @@ async function main() {
     if (/\]\(\/(es\/|fr\/)?docs/.test(body)) fail('/llms.txt still has relative /docs links');
   }
 
+  // 2a. /press.md — the markdown twin of the page writers and assistants copy
+  //     facts from. A literal route like /changelog.md, so nothing else covers
+  //     it, and the page's date must be the twin's.
+  {
+    const { res, body, ct } = await get('/press.md');
+    if (res.status !== 200) fail(`/press.md status ${res.status} (want 200)`);
+    if (!ct.includes('text/markdown')) fail(`/press.md content-type "${ct}" (want text/markdown)`);
+    if ((res.headers.get('x-robots-tag') || '') !== 'noindex')
+      fail('/press.md missing X-Robots-Tag: noindex');
+    if (!body.includes('It drafts and fills; it never submits. You press Submit.'))
+      fail('/press.md lost the Submit line');
+    const { body: index } = await get('/llms.txt');
+    if (!index.includes('https://career-ops.org/press.md'))
+      fail('/llms.txt does not list /press.md');
+  }
+
   // 2b. /changelog.md — the markdown twin of the #2 route live assistants
   //     request (Vercel agent-channel measurement, 7d to 2026-08-17). It is
   //     not a /docs page, so no rewrite or proxy rule covers it: only this
@@ -160,6 +185,7 @@ async function main() {
       if (!md.ct.includes('text/markdown')) fail(`${url}.md content-type "${md.ct}"`);
       if ((md.res.headers.get('x-robots-tag') || '') !== 'noindex')
         fail(`${url}.md missing X-Robots-Tag: noindex`);
+      await agentMd(`${url}.md`);
 
       const acc = await get(url, { Accept: 'text/markdown' });
       if (!acc.ct.includes('text/markdown'))
@@ -246,6 +272,13 @@ async function main() {
     if (/Disallow:\s*\/llms\.mdx\//.test(body)) fail('robots.txt disallows /llms.mdx/ (agents need it)');
   }
 
+  // 4b. Icons at the well-known paths, asked for without reading the HTML.
+  for (const path of ['/favicon.ico', '/apple-touch-icon.png', '/apple-touch-icon-precomposed.png']) {
+    const { res, ct } = await get(path);
+    if (res.status !== 200 || !ct.startsWith('image/'))
+      fail(`${path} returned ${res.status} "${ct}" (want 200 image/*)`);
+  }
+
   // 5. Per-doc invariants: .md rewrite, Accept negotiation, browser intact,
   //    and a clean mirror (no escaped entities, no leaked JSX, no relative links).
   for (const slug of DOC_SAMPLE) {
@@ -255,6 +288,10 @@ async function main() {
     if (!md.ct.includes('text/markdown')) fail(`/${slug}.md content-type "${md.ct}"`);
     if ((md.res.headers.get('x-robots-tag') || '') !== 'noindex')
       fail(`/${slug}.md missing X-Robots-Tag: noindex`);
+
+    // 5a-bis. The same URL from an agent that also asks for markdown in Accept,
+    //         as Claude Code does. The proxy used to rewrite it to a 404.
+    await agentMd(`/${slug}.md`);
 
     // 5b. Accept: text/markdown on the human URL → markdown (the proxy).
     const acc = await get(`/${slug}`, { Accept: 'text/markdown' });
@@ -288,6 +325,7 @@ async function main() {
       if (!md.ct.includes('text/markdown')) fail(`${url}.md content-type "${md.ct}"`);
       if ((md.res.headers.get('x-robots-tag') || '') !== 'noindex')
         fail(`${url}.md missing X-Robots-Tag: noindex`);
+      await agentMd(`${url}.md`);
 
       const acc = await get(url, { Accept: 'text/markdown' });
       if (!acc.ct.includes('text/markdown'))
@@ -301,6 +339,26 @@ async function main() {
       // proof that the locale actually reached source.getPage.
       if (!md.body.includes(`career-ops.org/${lang}/`))
         fail(`${url}.md does not cite the ${lang} canonical URL (fell back to en?)`);
+    }
+  }
+
+  // 6. The category guide: top-level, so the docs rewrite and the proxy do not
+  //    cover it. Literal .md twins, Accept on the human URL, an llms.txt line.
+  {
+    const { body: llms } = await get('/llms.txt');
+    if (!llms.includes('https://career-ops.org/ai-job-search'))
+      fail('/llms.txt lost the /ai-job-search line');
+    for (const url of ['/ai-job-search', '/es/ai-job-search']) {
+      const md = await get(`${url}.md`);
+      if (md.res.status !== 200) fail(`${url}.md status ${md.res.status} (want 200)`);
+      if (!md.ct.includes('text/markdown')) fail(`${url}.md content-type "${md.ct}"`);
+      if ((md.res.headers.get('x-robots-tag') || '') !== 'noindex')
+        fail(`${url}.md missing X-Robots-Tag: noindex`);
+      if (!(md.res.headers.get('link') || '').includes(`https://career-ops.org${url}>; rel="canonical"`))
+        fail(`${url}.md missing its Link canonical`);
+      if (/\[#[a-z0-9-]+\]$/m.test(md.body)) fail(`${url}.md leaks heading anchors`);
+      const acc = await get(url, { Accept: 'text/markdown' });
+      if (!acc.ct.includes('text/markdown')) fail(`${url} with Accept:markdown returned "${acc.ct}"`);
     }
   }
 

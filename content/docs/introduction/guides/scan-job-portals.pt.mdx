@@ -3,7 +3,7 @@ title: Varredura de portais de vagas
 description: Configure e execute o scanner de portais para encontrar novas vagas automaticamente.
 seoTitle: "Varredura de portais de vagas com o career-ops — Greenhouse, Ashby, Lever, zero tokens"
 icon: ScanEye
-translationHash: e9fa0fe2337f7f18
+translationHash: eface7c7e46ad671
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -111,6 +111,14 @@ tracked_companies:
 
 **Para encontrar a `careers_url` de uma empresa**, acesse o site da empresa, clique em Careers, Jobs ou "Trabalhe conosco" e copie a URL da página que lista as vagas abertas. É essa a URL que você deve usar.
 
+**Para adicionar empresas do registro**, o career-ops vem com um registro de 50.000+ empresas em `employers/`. Procure uma empresa pelo nome:
+
+```bash title="Terminal"
+node employers-pick.mjs --name telefonica
+```
+
+Ele mostra os portais de vagas correspondentes. Adicione `--write` para colocá-los no seu `portals.yml`. Ele não usa a rede nem IA.
+
 **Para desativar uma empresa sem apagá-la**, defina `enabled: false`:
 
 ```yaml title="portals.yml"
@@ -149,6 +157,37 @@ preferred_languages: [en]
 ```
 
 Quando uma vaga tem versões nesses idiomas, a varredura fica com a do idioma que aparece primeiro na sua lista; caso contrário, fica com a versão padrão da vaga. É uma ordem de preferência, não um filtro: nenhuma vaga é descartada, e você continua recebendo uma linha por vaga. Variantes regionais contam como um único idioma, então `en-GB` é `en`. Para definir o idioma de uma única empresa, adicione o parâmetro do próprio portal à `careers_url` dela: `?language=xx` no Personio, `?lang=xx` no Recruitee.
+
+## Pesquise no Map do career-ops (opcional)
+
+O [Map do career-ops](/map) é uma busca compartilhada de vagas lidas dos portais de vagas públicos das empresas: milhões de vagas de dezenas de milhares de empresas. Com o Map, a sua varredura vai além das empresas da sua lista, e as vagas do Map chegam até você pelo script de varredura, e não pelo seu agente pesquisando na web. O script de varredura não consome tokens de IA.
+
+O Map fica desativado até você dizer sim. Na primeira varredura, o career-ops pergunta:
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+**O que é enviado.** Cada varredura com o Map envia os seus filtros de busca: as palavras do seu filtro de títulos e, quando você os define, o tipo de local de trabalho, o tipo de contratação e o país, além da data a partir da qual pesquisar. Nunca o seu CV, o seu perfil ou as suas candidaturas. Veja [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) e o [aviso de privacidade](/privacy#index-server).
+
+**Ative ou desative depois:**
+
+```bash title="Terminal"
+node scan.mjs --index-consent yes   # search the Map
+node scan.mjs --index-consent no    # stop searching it
+```
+
+Para mantê-lo desativado de vez, defina `index: off` no `portals.yml`. Para ver as requisições exatas sem enviar nada, execute `node scan.mjs --index-debug`.
+
+**Um recibo depois de cada varredura.** A varredura informa o que enviou, por exemplo:
+
+```text title="Terminal"
+Sent to the Map: 24 searches by job title, each with the date to search from. Your CV is never sent to the Map.
+```
+
+**No máximo 5 vagas novas do Map por empresa.** Cópias da mesma vaga são unificadas. O restante fica guardado em `data/career-ops-map-held.jsonl`: `node scan.mjs --index-held` lista essas vagas e `--index-held-add` as adiciona ao seu pipeline. Mude o número com `index_per_company` no `portals.yml`.
+
+**Compartilhe os portais que o Map não tem (opcional).** Depois de uma varredura com o Map, o career-ops pode perguntar se você quer compartilhar os portais de vagas que você acompanha e que o registro ainda não tem, no máximo uma vez por mês. Se você disser sim, ele primeiro lê uma página de cada portal para verificar se ele lista vagas e depois envia ao career-ops.org o endereço de cada portal, e nada mais: nem o seu nome, nem o seu CV, nem a sua busca. Como qualquer site, o career-ops.org vê o seu endereço IP quando você se conecta. Se você disser não, nada é enviado; a pergunta pode voltar depois de um mês se você acompanhar portais novos. Você também pode [adicionar uma empresa](/docs/introduction/guides/add-your-company) por conta própria.
 
 ## Execute uma varredura
 
