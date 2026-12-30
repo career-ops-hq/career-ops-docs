@@ -3,7 +3,7 @@ title: Escanea portales de empleo
 description: Configura y ejecuta el escáner de portales para encontrar nuevas ofertas de empleo automáticamente.
 seoTitle: "Escanea portales de empleo con career-ops — Greenhouse, Ashby, Lever, cero tokens"
 icon: ScanEye
-translationHash: e9fa0fe2337f7f18
+translationHash: eface7c7e46ad671
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -111,6 +111,14 @@ tracked_companies:
 
 **Para encontrar la `careers_url` de una empresa**, ve a la web de la empresa, haz clic en Careers o Jobs, y copia la URL de la página que lista los puestos abiertos. Esa es la URL que debes usar.
 
+**Para añadir empresas del registro**, career-ops viene con un registro de 50.000+ empresas en `employers/`. Busca una empresa por su nombre:
+
+```bash title="Terminal"
+node employers-pick.mjs --name telefonica
+```
+
+Muestra los portales de empleo que coinciden. Añade `--write` para ponerlos en tu `portals.yml`. No usa la red ni la IA.
+
 **Para desactivar una empresa sin borrarla**, pon `enabled: false`:
 
 ```yaml title="portals.yml"
@@ -149,6 +157,37 @@ preferred_languages: [en]
 ```
 
 Cuando una oferta tiene versiones en esos idiomas, el escaneo conserva la del idioma que aparece primero en tu lista; si no, conserva la versión predeterminada de la oferta. Es un orden de preferencia, no un filtro: no se descarta ninguna oferta y sigues obteniendo una fila por oferta. Las variantes regionales cuentan como un mismo idioma, así que `en-GB` es `en`. Para fijar el idioma de una sola empresa, añade el parámetro propio del portal a su `careers_url`: `?language=xx` en Personio, `?lang=xx` en Recruitee.
+
+## Busca en el Map de career-ops (opcional)
+
+El [Map de career-ops](/map) es una búsqueda compartida de ofertas leídas de los portales de empleo públicos de las empresas: millones de ofertas de decenas de miles de empresas. Con el Map, tu escaneo mira más allá de las empresas de tu lista, y las ofertas del Map te llegan a través del script de escaneo, no porque tu agente busque en la web. El script de escaneo no consume tokens de IA.
+
+El Map está desactivado hasta que digas que sí. La primera vez que escaneas, career-ops pregunta:
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+**Qué se envía.** Cada escaneo con el Map envía tus filtros de búsqueda: las palabras de tu filtro de títulos y, si los configuras, el tipo de lugar de trabajo, el tipo de empleo y el país, además de la fecha desde la que buscar. Nunca tu CV, tu perfil ni tus candidaturas. Consulta [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) y el [aviso de privacidad](/privacy#index-server).
+
+**Actívalo o desactívalo más tarde:**
+
+```bash title="Terminal"
+node scan.mjs --index-consent yes   # search the Map
+node scan.mjs --index-consent no    # stop searching it
+```
+
+Para dejarlo desactivado para siempre, pon `index: off` en `portals.yml`. Para ver las peticiones exactas sin enviar nada, ejecuta `node scan.mjs --index-debug`.
+
+**Un recibo después de cada escaneo.** El escaneo indica qué envió, por ejemplo:
+
+```text title="Terminal"
+Sent to the Map: 24 searches by job title, each with the date to search from. Your CV is never sent to the Map.
+```
+
+**Como máximo 5 ofertas nuevas del Map por empresa.** Las copias de la misma oferta se unen. El resto se guarda en `data/career-ops-map-held.jsonl`: `node scan.mjs --index-held` las lista y `--index-held-add` las añade a tu pipeline. Cambia el número con `index_per_company` en `portals.yml`.
+
+**Comparte los portales que el Map no tiene (opcional).** Después de un escaneo con el Map, career-ops puede preguntarte si quieres compartir los portales de empleo que sigues y que el registro todavía no tiene, como mucho una vez al mes. Si dices que sí, primero lee una página de cada portal para comprobar que publica ofertas y después envía a career-ops.org la dirección de cada portal, y nada más: ni tu nombre, ni tu CV, ni tu búsqueda. Como cualquier sitio web, career-ops.org ve tu dirección IP cuando te conectas. Si dices que no, no se envía nada; la pregunta puede volver pasado un mes si sigues portales nuevos. También puedes [añadir una empresa](/docs/introduction/guides/add-your-company) tú mismo.
 
 ## Ejecuta un escaneo
 

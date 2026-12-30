@@ -23,8 +23,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const data = getComparison(slug);
   if (!data) return { title: 'Comparison not found' };
-  const title = `career-ops vs ${data.competitor.name} · honest comparison`;
-  const description = data.intro;
+  const title = data.seoTitle ?? `career-ops vs ${data.competitor.name} · honest comparison`;
+  const description = data.seoDescription ?? data.intro;
   const imageUrl = data.heroImage
     ? `https://career-ops.org${data.heroImage}`
     : undefined;
@@ -193,8 +193,8 @@ export default async function ComparisonPage({
                 <p className="mt-2 font-medium">$0 (MIT, open source)</p>
                 <p className="mt-2 text-sm text-fd-muted-foreground">
                   Recurring cost: only your AI CLI subscription (Claude Pro $20/mo typical).
-                  No backend of ours: your CV goes from your machine to the AI provider you
-                  chose, and nowhere else.
+                  No backend that sees your CV: it goes from your machine to the AI provider
+                  you chose, and nowhere else.
                 </p>
               </div>
               <div className="rounded-lg border border-fd-foreground/10 p-5">

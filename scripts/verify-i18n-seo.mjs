@@ -70,7 +70,10 @@ const tagOf = (locale) => LANG_TAG[locale] ?? locale;
 const HTML_VARY_MODE = 'warn';
 
 // English URLs removed on purpose (each with its 308 in next.config.mjs).
-const ALLOWED_EN_REMOVALS = [];
+const ALLOWED_EN_REMOVALS = [
+  // The category guide moved to /ai-job-search with a 301 (search-ops, 26-oct).
+  'https://career-ops.org/blog/the-complete-ai-job-search-guide',
+];
 
 // Public image URLs that must keep working: the EN home's share card under its
 // pre-October-2026 name, and a signatory's wide card at its stable path. Both
@@ -82,7 +85,7 @@ const ENGLISH_CARDS = [
   /^https:\/\/career-ops\.org\/opengraph-image/,
   /\/og\/docs\/(?:.*\/)?image\.png$/,
 ];
-const STABLE_IMAGE_URLS = ['/opengraph-image-12gd74.jpg', '/manifesto/s/santifer/opengraph-image'];
+const STABLE_IMAGE_URLS = ['/opengraph-image-12gd74.jpg', '/opengraph-image-12gd74', '/manifesto/s/santifer/opengraph-image'];
 
 // ---------------------------------------------------------------- parsing
 
