@@ -3,7 +3,7 @@ title: Escanea portales de empleo
 description: Configura y ejecuta el escáner de portales para encontrar nuevas ofertas de empleo automáticamente.
 seoTitle: "Escanea portales de empleo con career-ops — Greenhouse, Ashby, Lever, cero tokens"
 icon: ScanEye
-translationHash: e9fbece900af577b
+translationHash: eface7c7e46ad671
 localized: true
 translatedFrom: /docs/introduction/guides/scan-job-portals
 ---
@@ -24,7 +24,7 @@ Ejecuta este comando desde la carpeta del proyecto:
 cp templates/portals.example.yml portals.yml
 ```
 
-Abre `portals.yml` en cualquier editor de texto. El archivo tiene tres secciones. Los pasos siguientes recorren cada una de ellas.
+Abre `portals.yml` en cualquier editor de texto. Los pasos siguientes recorren las tres secciones que editas primero: el filtro de títulos, las empresas a seguir y las consultas de búsqueda.
 
 ### Configura tu filtro de títulos
 
@@ -111,6 +111,14 @@ tracked_companies:
 
 **Para encontrar la `careers_url` de una empresa**, ve a la web de la empresa, haz clic en Careers o Jobs, y copia la URL de la página que lista los puestos abiertos. Esa es la URL que debes usar.
 
+**Para añadir empresas del registro**, career-ops viene con un registro de 50.000+ empresas en `employers/`. Busca una empresa por su nombre:
+
+```bash title="Terminal"
+node employers-pick.mjs --name telefonica
+```
+
+Muestra los portales de empleo que coinciden. Añade `--write` para ponerlos en tu `portals.yml`. No usa la red ni la IA.
+
 **Para desactivar una empresa sin borrarla**, pon `enabled: false`:
 
 ```yaml title="portals.yml"
@@ -139,6 +147,47 @@ search_queries:
 ```
 
 Para desactivar una consulta que no necesites, pon `enabled: false`. Para añadir una nueva, copia una entrada existente, dale un `name` nuevo y actualiza el texto de `query`.
+
+### Elige el idioma de las ofertas (opcional)
+
+Algunos portales de empleo publican la misma oferta en varios idiomas. Si solo te presentas a ofertas en algunos de ellos, indica esos idiomas en orden de preferencia:
+
+```yaml title="portals.yml"
+preferred_languages: [en]
+```
+
+Cuando una oferta tiene versiones en esos idiomas, el escaneo conserva la del idioma que aparece primero en tu lista; si no, conserva la versión predeterminada de la oferta. Es un orden de preferencia, no un filtro: no se descarta ninguna oferta y sigues obteniendo una fila por oferta. Las variantes regionales cuentan como un mismo idioma, así que `en-GB` es `en`. Para fijar el idioma de una sola empresa, añade el parámetro propio del portal a su `careers_url`: `?language=xx` en Personio, `?lang=xx` en Recruitee.
+
+## Busca en el Map de career-ops (opcional)
+
+El [Map de career-ops](/map) es una búsqueda compartida de ofertas leídas de los portales de empleo públicos de las empresas: millones de ofertas de decenas de miles de empresas. Con el Map, tu escaneo mira más allá de las empresas de tu lista, y las ofertas del Map te llegan a través del script de escaneo, no porque tu agente busque en la web. El script de escaneo no consume tokens de IA.
+
+El Map está desactivado hasta que digas que sí. La primera vez que escaneas, career-ops pregunta:
+
+```text title="Terminal"
+Search the career-ops Map too? Only your search filters are sent, never your CV.
+```
+
+**Qué se envía.** Cada escaneo con el Map envía tus filtros de búsqueda: las palabras de tu filtro de títulos y, si los configuras, el tipo de lugar de trabajo, el tipo de empleo y el país, además de la fecha desde la que buscar. Nunca tu CV, tu perfil ni tus candidaturas. Consulta [What leaves your computer](https://github.com/career-ops-hq/career-ops#what-leaves-your-computer) y el [aviso de privacidad](/privacy#index-server).
+
+**Actívalo o desactívalo más tarde:**
+
+```bash title="Terminal"
+node scan.mjs --index-consent yes   # search the Map
+node scan.mjs --index-consent no    # stop searching it
+```
+
+Para dejarlo desactivado para siempre, pon `index: off` en `portals.yml`. Para ver las peticiones exactas sin enviar nada, ejecuta `node scan.mjs --index-debug`.
+
+**Un recibo después de cada escaneo.** El escaneo indica qué envió, por ejemplo:
+
+```text title="Terminal"
+Sent to the Map: 24 searches by job title, each with the date to search from. Your CV is never sent to the Map.
+```
+
+**Como máximo 5 ofertas nuevas del Map por empresa.** Las copias de la misma oferta se unen. El resto se guarda en `data/career-ops-map-held.jsonl`: `node scan.mjs --index-held` las lista y `--index-held-add` las añade a tu pipeline. Cambia el número con `index_per_company` en `portals.yml`.
+
+**Comparte los portales que el Map no tiene (opcional).** Después de un escaneo con el Map, career-ops puede preguntarte si quieres compartir los portales de empleo que sigues y que el registro todavía no tiene, como mucho una vez al mes. Si dices que sí, primero lee una página de cada portal para comprobar que publica ofertas y después envía a career-ops.org la dirección de cada portal, y nada más: ni tu nombre, ni tu CV, ni tu búsqueda. Como cualquier sitio web, career-ops.org ve tu dirección IP cuando te conectas. Si dices que no, no se envía nada; la pregunta puede volver pasado un mes si sigues portales nuevos. También puedes [añadir una empresa](/docs/introduction/guides/add-your-company) tú mismo.
 
 ## Ejecuta un escaneo
 
@@ -195,8 +244,16 @@ Usa esta opción cuando:
 - Quieres descubrir empresas nuevas, no solo comprobar las conocidas
 - El escaneo con el script pasó por alto algo que esperabas ver
 
+Si el script pasó por alto una oferta que encontraste tú, pregúntale primero por qué:
+
+```bash title="Terminal"
+node coverage-check.mjs <url> --company "<company>" --title "<job title>"
+```
+
+Lee tu `portals.yml` y el historial de escaneos sin conectarse a internet, explica por qué se pasó por alto la oferta (la empresa no está en seguimiento, su entrada está desactivada, ningún provider lee su sitio de empleo, o un filtro de títulos o de ubicación la descartó) y propone el único cambio que la habría detectado. Nunca edita `portals.yml` por ti.
+
 <Callout title="Consejo">
-  La Opción B consume tokens de la API de Claude y tarda más que el script. Para una comprobación rápida diaria, la Opción A es más rápida.
+  La Opción B consume tokens del modelo de IA y tarda más que el script. Que esos tokens se cobren a una clave de API o cuenten para tu suscripción depende de cómo esté configurado tu CLI ([consulta las preguntas frecuentes](/es/docs/faq#pago-claude-pro-o-max-por-qué-career-ops-me-está-gastando-créditos-de-la-api)). Para una comprobación rápida diaria, la Opción A es más rápida.
 </Callout>
 
 ## Lee el resultado del escaneo
@@ -242,7 +299,7 @@ Si **New offers added** es 0, busca primero este aviso en la salida del escaneo:
 ⚠️  1 target(s) returned zero jobs without a successful HTTP response: Acme
 ```
 
-Significa que el portal de esa empresa nunca respondió correctamente, así que ese cero no demuestra que no tenga ofertas. La empresa queda registrada como `unverified_zero` en `data/portal-health.tsv` y cuenta para su racha de fallos. Revisa ese portal antes de cambiar tus filtros.
+Significa que el portal de esa empresa nunca respondió correctamente, así que ese cero no demuestra que no tenga ofertas. La empresa queda registrada como `unverified_zero` en `data/portal-health.tsv` y cuenta para su racha de fallos. Revisa ese portal antes de cambiar tus filtros. Un portal lento también puede quedarse sin tiempo antes de responder: el escáner espera 10 segundos por petición de forma predeterminada, y `CAREER_OPS_HTTP_TIMEOUT_MS=30000 npm run scan` le da 30.
 
 Si no aparece ese aviso, puede que tu filtro de títulos sea demasiado estricto. Prueba a añadir una palabra clave a tu lista `positive` y vuelve a ejecutar el escaneo.
 

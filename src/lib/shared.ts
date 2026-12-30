@@ -45,6 +45,22 @@ export const CAREEROPS_DEFINITION =
 export const CAREEROPS_DEFINITION_ES =
   'CareerOps es la práctica de operar la búsqueda de empleo como los ingenieros operan producción: con evidencia, con disciplina y con herramientas que están del lado del candidato.';
 
+// "What is AI job search?": two sentences approved by Santiago (23-oct-2026,
+// via search-ops; closed by narrative-ops). Sentence 1 is the neutral
+// definition, byte-identical with the description of Wikidata Q141819411.
+// Sentence 2 is how the manifesto frames it. One version on every surface:
+// the block on /manifesto, the FAQ and DefinedTerm in the schema, llms.txt.
+// NOT part of the signed text, so it stays out of the manifesto pin
+// (verify-manifesto-date.mjs) and out of the .md twins.
+export const AI_JOB_SEARCH_DEFINITION =
+  'AI job search is the use of artificial intelligence by job seekers to find, evaluate and apply for jobs.';
+export const AI_JOB_SEARCH_IN_THE_MANIFESTO =
+  "AI job search, as the CareerOps Manifesto defines it, is AI on the candidate's side of the table: it reads each posting against the candidate's own evidence, points to the few worth applying to, and leaves every yes to the person, a practice the manifesto calls CareerOps.";
+export const AI_JOB_SEARCH_DEFINITION_ES =
+  'La búsqueda de empleo con IA es el uso de la inteligencia artificial por parte de quienes buscan empleo para encontrar vacantes, evaluarlas y presentarse a ellas.';
+export const AI_JOB_SEARCH_IN_THE_MANIFESTO_ES =
+  'La búsqueda de empleo con IA, tal como la define el Manifiesto CareerOps, es IA del lado del candidato: lee cada vacante frente a las pruebas del propio candidato, señala las pocas a las que merece la pena presentarse y deja cada sí en manos de la persona. El manifiesto llama a esta práctica CareerOps.';
+
 // Canonical Identity block for llms.txt AND llms-full.txt — single
 // source so the two files can never diverge again (the gap search-ops
 // found in D-003). Text EXACT per verdict D-003 (Santiago's call,
@@ -108,6 +124,11 @@ export const STATS_FLOOR = {
   // Live count comes from Discord's public invite endpoint in stats.ts
   // (crossed 4,000 on 2026-07-05); this is just the net.
   discordMembers: 4600,
+  // The count on the GitHub repository page (770 on 2026-11-05), not the
+  // REST API's, which groups contributors differently and reads lower
+  // (607 with anonymous ones). Same net as the others: a failed fetch shows
+  // this, never zero.
+  contributors: 700,
 };
 
 // Fallback release tag used when the GitHub releases API is unreachable at
@@ -124,12 +145,35 @@ export const LATEST_RELEASE_FALLBACK = 'career-ops-v1.31.0';
 // images included, so every page that set a title and description for sharing
 // was silently shipping without a picture: /about, /sustain, the blog. Since
 // 29-sep it is the English share card Santiago approved (the same one as the
-// repo's GitHub social preview), at a stable URL. The homes carry their own
-// card as opengraph-image.jpg in their route folders (en, es; fr uses the
-// English card until a natively reviewed French one exists).
+// repo's GitHub social preview), at a stable URL. Each home carries its own
+// card as opengraph-image.jpg in its route folder, with the hero of that
+// language (15-oct: fr, de, pt, it and zh got theirs; until then they showed the
+// English card). OG_IMAGE_BY_LOCALE is the same card at a stable URL, the
+// fallback for every other page of that language: a share of a Spanish blog
+// post or of any future page in Chinese shows the card in its own language.
+// Each og-banner.<loc>.jpg is byte for byte that home's opengraph-image.jpg
+// (verify-i18n-seo checks it).
 export const DEFAULT_OG_IMAGE = {
   url: 'https://career-ops.org/og-banner.jpg',
   width: 1200,
   height: 630,
   alt: 'More applications. More silence. Stop guessing. Start choosing. career-ops, AI job search agent.',
 };
+
+const ogBanner = (loc: string, alt: string) => ({
+  url: `https://career-ops.org/og-banner.${loc}.jpg`,
+  width: 1200,
+  height: 630,
+  alt,
+});
+
+export const OG_IMAGE_BY_LOCALE = {
+  en: DEFAULT_OG_IMAGE,
+  es: ogBanner('es', 'Más candidaturas. Más silencio. Deja de adivinar. Empieza a elegir. career-ops, agente de búsqueda de empleo con IA.'),
+  fr: ogBanner('fr', 'Plus de candidatures. Encore plus de silence. Arrêtez de deviner. Commencez à choisir. career-ops, agent de recherche d’emploi par IA.'),
+  de: ogBanner('de', 'Mehr Bewerbungen. Mehr Funkstille. Nicht mehr raten. Selbst entscheiden. career-ops, KI-Agent für die Jobsuche.'),
+  pt: ogBanner('pt', 'Mais candidaturas. Mais vácuo. Pare de adivinhar. Comece a escolher. career-ops, agente de IA para busca de emprego.'),
+  it: ogBanner('it', 'Più candidature. Più silenzio. Smetti di tirare a indovinare. Inizia a scegliere. career-ops, agente AI per la ricerca di lavoro.'),
+  zh: ogBanner('zh', '简历越投越多。全都石沉大海。别再瞎猜。开始挑选。career-ops，AI 求职智能体。'),
+  tr: ogBanner('tr', 'Daha çok başvuru. Daha çok sessizlik. Tahmin etmeyi bırak. Seçmeye başla. career-ops, yapay zeka iş arama ajanı.'),
+} as const;

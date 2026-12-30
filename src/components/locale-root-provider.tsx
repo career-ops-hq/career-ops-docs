@@ -11,7 +11,7 @@ import type { ReactNode } from 'react';
 // locale (see root-shell.tsx). Only `locale` and the UI labels are passed: a
 // `locales` list would make Fumadocs render its own language picker next to
 // ours.
-type Loc = 'es' | 'fr' | 'de' | 'pt' | 'it';
+type Loc = 'es' | 'fr' | 'de' | 'pt' | 'it' | 'zh' | 'tr';
 export type SiteLocale = 'en' | Loc;
 
 const translations = {
@@ -74,6 +74,30 @@ const translations = {
     previousPage: 'Pagina precedente',
     chooseTheme: 'Tema',
     editOnGithub: 'Modifica su GitHub',
+  },
+  zh: {
+    search: '搜索',
+    searchNoResult: '没有找到结果',
+    toc: '本页内容',
+    tocNoHeadings: '没有标题',
+    lastUpdate: '最后更新：',
+    chooseLanguage: '选择语言',
+    nextPage: '下一页',
+    previousPage: '上一页',
+    chooseTheme: '主题',
+    editOnGithub: '在 GitHub 上编辑',
+  },
+  tr: {
+    search: 'Ara',
+    searchNoResult: 'Sonuç bulunamadı',
+    toc: 'Bu sayfada',
+    tocNoHeadings: 'Başlık yok',
+    lastUpdate: 'Son güncelleme:',
+    chooseLanguage: 'Dil seç',
+    nextPage: 'Sonraki sayfa',
+    previousPage: 'Önceki sayfa',
+    chooseTheme: 'Tema',
+    editOnGithub: 'GitHub\u2019da düzenle',
   },
 } satisfies Record<Loc, Translations>;
 

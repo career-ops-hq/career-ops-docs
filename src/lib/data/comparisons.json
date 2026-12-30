@@ -3,6 +3,8 @@
   "comparisons": [
     {
       "slug": "career-ops-vs-jobscan",
+      "seoTitle": "Jobscan alternative: career-ops vs Jobscan",
+      "seoDescription": "Jobscan checks your resume against one job ad; career-ops scores every listing from 1 to 5 against your CV and tailors your resume. Free for candidates.",
       "competitor": {
         "name": "Jobscan",
         "url": "https://www.jobscan.co/",
@@ -42,7 +44,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local-first, with no backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local-first: your CV stays on your machine and goes only to the AI provider you chose.",
           "competitor": "Uploaded to Jobscan cloud. Subject to their privacy policy."
         },
         {
@@ -95,7 +97,7 @@
         },
         {
           "q": "What happens to my resume data with career-ops?",
-          "a": "Nothing. Your CV, your evaluation history, your tracked applications — all of it stays on your machine. There is no career-ops cloud, no account, no telemetry. The only network traffic is what your AI CLI of choice generates when you invoke it."
+          "a": "It stays yours. Your CV, your evaluation history and your tracked applications stay on your machine, and there is no career-ops account. Your CV goes from your machine to the AI provider you chose. The shared Map, only if you say yes, gets your search filters, never your CV."
         },
         {
           "q": "Why is career-ops harder to set up than Jobscan?",
@@ -106,6 +108,8 @@
     },
     {
       "slug": "career-ops-vs-teal",
+      "seoTitle": "Teal alternative: career-ops vs Teal",
+      "seoDescription": "Teal is a web app for resumes and job tracking; career-ops runs the same steps in your AI CLI with an open 1–5 scoring rubric. Free for candidates.",
       "competitor": {
         "name": "Teal",
         "url": "https://www.tealhq.com/",
@@ -150,7 +154,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local-first, with no backend of ours. Resumes, applications and scoring history are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local-first: your CV stays on your machine. Resumes, applications and scoring history are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
           "competitor": "Stored on Teal servers. Subject to Teal's privacy policy and terms."
         },
         {
@@ -198,7 +202,7 @@
         },
         {
           "q": "What about my data with career-ops?",
-          "a": "Your cv.md, the listings you evaluate, your tracked applications: all of it lives in local files. There is no career-ops account, no telemetry, no cloud sync, and no backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else."
+          "a": "Your cv.md, the listings you evaluate, your tracked applications: all of it lives in local files. There is no career-ops account. Your CV goes from your machine to the AI provider you chose, and nowhere else. The shared Map, only if you say yes, gets your search filters, never your CV."
         },
         {
           "q": "Does career-ops have a Chrome extension like Teal?",
@@ -209,6 +213,8 @@
     },
     {
       "slug": "career-ops-vs-huntr",
+      "seoTitle": "Huntr alternative: career-ops vs Huntr",
+      "seoDescription": "Huntr tracks applications on a kanban board; career-ops scores each job against your CV, tailors your resume and tracks the pipeline. Free for candidates.",
       "competitor": {
         "name": "Huntr",
         "url": "https://huntr.co/",
@@ -263,7 +269,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local files, with no backend of ours. Applications, resumes and contacts are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local files: your CV stays on your machine. Applications, resumes and contacts are files on your machine; your CV goes to the AI provider you chose, and nowhere else.",
           "competitor": "Stored on Huntr servers. Standard SaaS data-processing terms."
         },
         {
@@ -339,6 +345,8 @@
     },
     {
       "slug": "career-ops-vs-simplify",
+      "seoTitle": "Simplify alternative: career-ops vs Simplify",
+      "seoDescription": "Simplify autofills applications in your browser; career-ops scores each job against your CV inside your AI CLI. Compare price, control and data.",
       "competitor": {
         "name": "Simplify",
         "url": "https://simplify.jobs/",
@@ -442,6 +450,8 @@
     },
     {
       "slug": "career-ops-vs-finalroundai",
+      "seoTitle": "career-ops vs Final Round AI: before vs during interviews",
+      "seoDescription": "Final Round AI assists during live interviews; career-ops prepares everything before them: applications, cover letters and company research.",
       "competitor": {
         "name": "Final Round AI",
         "url": "https://www.finalroundai.com/",
@@ -496,7 +506,7 @@
         },
         {
           "name": "Data ownership",
-          "careerOps": "Local-first, with no backend of ours. Your CV goes from your machine to the AI provider you chose, and nowhere else.",
+          "careerOps": "Local-first: your CV stays on your machine and goes only to the AI provider you chose.",
           "competitor": "Cloud-hosted, plus desktop app that processes live audio. Interview transcripts and resumes on Final Round servers."
         },
         {
@@ -545,6 +555,8 @@
     },
     {
       "slug": "career-ops-vs-lazyapply",
+      "seoTitle": "LazyApply alternative: career-ops vs LazyApply",
+      "seoDescription": "LazyApply sends applications at volume; career-ops filters hard, tailors every application and you press Submit. Free for candidates.",
       "competitor": {
         "name": "LazyApply",
         "url": "https://lazyapply.com/",
@@ -643,6 +655,8 @@
     },
     {
       "slug": "career-ops-vs-loopcv",
+      "seoTitle": "LoopCV alternative: career-ops vs LoopCV",
+      "seoDescription": "LoopCV applies to jobs at volume; career-ops filters hard, tailors every application and leaves Submit to you. Free for candidates.",
       "competitor": {
         "name": "Loopcv",
         "url": "https://www.loopcv.pro/",
@@ -672,7 +686,7 @@
         },
         {
           "name": "Job board coverage",
-          "careerOps": "Greenhouse, Ashby, Lever via public APIs (zero-token). 100+ pre-configured company portals shipping in the repo templates.",
+          "careerOps": "Comes with a registry of 50,000+ companies: the career-ops Map (opt-in) searches job postings from them, and your own list starts with 180+ pre-configured companies, read through their public job board APIs (zero-token).",
           "competitor": "20+ job boards aggregated centrally. Broader surface area but mostly LinkedIn/Indeed-style listings."
         },
         {
@@ -741,6 +755,8 @@
     },
     {
       "slug": "career-ops-vs-jobhire",
+      "seoTitle": "JobHire.AI alternative: career-ops vs JobHire.AI",
+      "seoDescription": "JobHire.AI submits applications in the background; career-ops drafts each one and you press Submit. Compare price, control and data.",
       "competitor": {
         "name": "JobHire.AI",
         "url": "https://jobhire.ai/",

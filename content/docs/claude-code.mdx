@@ -1,15 +1,30 @@
 ---
 title: AI job search with Claude Code
-seoTitle: "AI job search with Claude Code | career-ops"
-description: "Use Claude Code as an AI job search agent: career-ops scans job boards, scores listings against your CV and drafts your applications. You decide and send."
+seoTitle: "AI job search agent and plugin for Claude Code · career-ops"
+description: "Use Claude Code as an AI job search agent. Install the career-ops plugin, scan job boards, score listings against your CV and draft applications. You press Submit."
 icon: Bot
 ---
 
-You can run your job search with Claude: career-ops turns Claude Code into an AI job search agent that runs in your terminal. It scans company job boards, scores each listing against your CV, tailors your resume, and drafts cover letters and your application answers. It evaluates and drafts; you decide and send. It never applies in your name. It also runs in Codex, OpenCode and other AI coding CLIs.
+You can run your job search with Claude: career-ops turns Claude Code into an AI job search agent that runs in your terminal. It scans company job boards, scores each listing against your CV, tailors your resume, and drafts cover letters and your application answers. It evaluates and drafts; you decide and send. It never applies in your name. It also runs in Codex, OpenCode and other AI coding CLIs. Install it as a Claude Code plugin, or in its own folder with one command.
+
+## Install the job search plugin for Claude Code
+
+career-ops is a Claude Code plugin: install it once and use it from any folder. In a Claude Code session, run:
+
+```text
+/plugin marketplace add career-ops-hq/career-ops
+/plugin install career-ops@career-ops
+```
+
+Then start a new session and type `/career-ops:career-ops`, or paste a job URL. The first start takes a few seconds longer while the plugin installs its Node packages. Your CV, profile, tracker and reports live in `~/career-ops-data`, so a plugin update never replaces them. The plugin doesn't download Chromium, the browser that creates your PDFs: ask career-ops to run its setup check and install it.
+
+In the Claude desktop app, open **Customize → Plugins**, select **Add → Add marketplace**, enter `career-ops-hq/career-ops` and add career-ops from **Discover**. It runs in the Code tab.
+
+Prefer a dedicated folder? Follow the [Quick Start](/docs). The [plugin guide](https://github.com/career-ops-hq/career-ops/blob/main/docs/CLAUDE_PLUGIN.md) covers updates, data folders and known limits.
 
 ## How to run career-ops in Claude Code
 
-career-ops loads into Claude Code through the `CLAUDE.md` file in the project folder. The [Quick Start](/docs) covers the installation. One extra step, once: add the Playwright browser tools that confirm a listing is still live, with `/plugin install playwright@claude-plugins-official` inside Claude Code. The startup check (`node doctor.mjs`) warns you if they are missing. The installation also downloads the browser used for PDFs and `scan --verify`; if that step was skipped, run `npx playwright install chromium`.
+Without the plugin, career-ops loads into Claude Code through the `CLAUDE.md` file in the project folder. The [Quick Start](/docs) covers that installation. One extra step, once, with or without the plugin: add the Playwright browser tools that confirm a listing is still live, with `/plugin install playwright@claude-plugins-official` inside Claude Code. The startup check (`node doctor.mjs`) warns you if they are missing. The Quick Start installation also downloads the browser used for PDFs and `scan --verify`; if that step was skipped, run `npx playwright install chromium`.
 
 - **Interactive:** open the career-ops folder, run `claude`, then type `/career-ops`.
 - **Batch:** run it headless with `claude -p "prompt"`. The batch runner starts its workers without browser tools, so they cannot confirm that a listing is still live, and the report says so.
@@ -39,6 +54,10 @@ career-ops also runs in Cursor, Codex, OpenCode, Pi, Antigravity CLI, Grok Build
 I built career-ops for my own 2026 job search. My funnel: 740 evaluated → 68 applied → 12 interviews → 1 offer. — Santiago Fernández de Valderrama Aparicio
 
 ## Frequently asked questions
+
+### Is there a Claude plugin for job search?
+
+Yes. career-ops is an open-source job search plugin for Claude Code. Run `/plugin marketplace add career-ops-hq/career-ops`, then `/plugin install career-ops@career-ops`. The plugin is free and MIT-licensed; Claude Code itself needs a paid Claude plan or an Anthropic API key.
 
 ### Can Claude Code search for jobs for me?
 

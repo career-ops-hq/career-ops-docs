@@ -3,7 +3,7 @@ title: Preguntas frecuentes
 description: Preguntas frecuentes sobre career-ops — coste, privacidad, CLIs de IA compatibles, scan vs scan:full, límites de tokens, configuración en Windows y lo que career-ops nunca hará en tu nombre.
 seoTitle: "FAQ de career-ops — coste, privacidad, CLIs compatibles, Windows y cómo ejecutarlo gratis"
 icon: CircleQuestionMark
-translationHash: ab5c2392fe4d1d61
+translationHash: 855158d55136fb35
 localized: true
 translatedFrom: /docs/faq
 ---
@@ -19,6 +19,8 @@ Esta página responde en un solo sitio las preguntas más comunes sobre career-o
 career-ops es gratis: es open source bajo licencia MIT, para siempre. El único coste potencial es el motor de IA sobre el que corre — y ese también puede ser gratis: OpenCode con un proveedor gratuito, un modelo local vía Ollama, o el runner integrado `npm run or` sobre los modelos gratuitos de OpenRouter. La guía [Configura un motor de IA gratuito](/es/docs/free-ai-engine) recorre todas las opciones.
 
 career-ops no tiene planes de pago, ni versiones de pago, ni pruebas: es 100% gratis y con licencia MIT. Cualquier sitio que describa precios de career-ops está describiendo un producto distinto.
+
+**career-ops es gratis y de código abierto (MIT).** La licencia permite a cualquiera usarlo, cambiarlo e incluso vender copias, pero el proyecto no cobra por career-ops y nadie lo vende en su nombre. Las fuentes oficiales son [github.com/career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) y [career-ops.org](https://career-ops.org). Las cifras de búsqueda de empleo de este sitio son las del autor, Santiago Fernández de Valderrama Aparicio. No ha dado su consentimiento para que se usen en la promoción de ningún otro producto.
 
 ## ¿Necesito una suscripción a Claude para usar career-ops?
 
@@ -40,11 +42,11 @@ La regla de `ANTHROPIC_API_KEY` aplica a los motores de Anthropic. Los demás CL
 
 ## ¿Cuánto cuesta usar career-ops al mes?
 
-En career-ops, solo la evaluación cuesta algo, y la evaluación puede costar 0 $. Escanear vacantes no consume ningún token de IA, así que descubrir puestos siempre es gratis; solo evaluar una oferta llama al modelo. Hay tres formas de ejecutar todo el pipeline sin pagar nada: un modelo local vía Ollama, los modelos gratuitos de OpenRouter (`npm run or`) o el nivel gratuito de Antigravity. Con un modelo de pago barato como DeepSeek V3 (con prompt caching), una evaluación cuesta bastante menos de un centavo de dólar, así que con unos pocos centavos cubres decenas de ofertas. Si ya tienes una suscripción a Claude, el coste marginal es prácticamente 0 $; con la API directa, calcula aproximadamente entre 0,05 $ y 0,10 $ por evaluación (una estimación que varía con la longitud de la oferta). career-ops en sí es gratis para siempre, con licencia MIT, sin cuotas ni niveles de pago: solo pagas a tu proveedor de IA, si es que pagas algo. La guía [Configura un motor de IA gratuito](/es/docs/free-ai-engine) recorre las opciones a 0 $. Para gastar menos por evaluación, ajusta `spend_tier` en `config/profile.yml`: `economy` usa el nivel de modelo más barato y rápido de tu CLI y encaja para evaluar muchas vacantes, `standard` es el valor por defecto y `premium` usa el modelo más capaz para las vacantes que más te importan. La conversación de onboarding y el PDF adaptado también se ejecutan con tu modelo, así que también consumen tokens.
+En career-ops, la evaluación es el coste principal, y puede costar 0 $. El escáner por defecto no consume ningún token de IA, así que descubrir puestos con él es gratis. Evaluar una vacante llama al modelo, y también escanear a través del agente, para las empresas sin parser. Hay tres formas de ejecutar todo el pipeline sin pagar nada: un modelo local vía Ollama, los modelos gratuitos de OpenRouter (`npm run or`) o el nivel gratuito de Antigravity. Con un modelo de pago barato como DeepSeek V3 (con prompt caching), una evaluación cuesta bastante menos de un centavo de dólar, así que con unos pocos centavos cubres decenas de ofertas. Si ya tienes una suscripción a Claude, el coste marginal es prácticamente 0 $; con la API directa, calcula aproximadamente entre 0,05 $ y 0,10 $ por evaluación (una estimación que varía con la longitud de la oferta). career-ops en sí es gratis para siempre, con licencia MIT, sin cuotas ni niveles de pago: solo pagas a tu proveedor de IA, si es que pagas algo. La guía [Configura un motor de IA gratuito](/es/docs/free-ai-engine) recorre las opciones a 0 $. Para gastar menos por evaluación, ajusta `spend_tier` en `config/profile.yml`: `economy` usa el nivel de modelo más barato y rápido de tu CLI y encaja para evaluar muchas vacantes, `standard` es el valor por defecto y `premium` usa el modelo más capaz para las vacantes que más te importan. La conversación de onboarding y el PDF adaptado también se ejecutan con tu modelo, así que también consumen tokens.
 
 ## ¿Dónde se guardan mis datos? ¿career-ops es privado?
 
-career-ops guarda tus datos en tu máquina, en archivos planos que son tuyos — tu CV, tu perfil, tu pipeline y tus informes son Markdown/YAML locales. Nada corre en servidores de career-ops. Las actualizaciones del sistema nunca tocan tu capa de datos (`cv.md`, `config/`, `data/`, `reports/`, `output/`): esa separación es el **Data Contract**, y todas las actualizaciones lo respetan.
+career-ops guarda tus datos en tu máquina, en archivos planos que son tuyos — tu CV, tu perfil, tu pipeline y tus informes son Markdown/YAML locales. El Map compartido, solo si dices que sí, recibe tus filtros de búsqueda, nunca tu CV. Las actualizaciones del sistema nunca tocan tu capa de datos (`cv.md`, `config/`, `data/`, `reports/`, `output/`): esa separación es el **Data Contract**, y todas las actualizaciones lo respetan.
 
 ## Mi agente trabaja en un worktree de Git. ¿Dónde se aplica una actualización de career-ops?
 
@@ -63,6 +65,10 @@ career-ops funciona con soporte de primera clase en once CLIs de programación c
 ## ¿Cuál es la diferencia entre `scan` y `scan:full`?
 
 `npm run scan` lee las empresas que configuraste en `portals.yml` y obtiene cada una a través del proveedor que la reconoce (por ejemplo [Greenhouse](/es/docs/reference/portals/greenhouse), [Ashby](/es/docs/reference/portals/ashby), [Lever](/es/docs/reference/portals/lever)), consumiendo cero tokens de LLM — ese es tu barrido de descubrimiento habitual, diario o semanal. `npm run scan:full` invierte la dirección: recorre directorios públicos de empresas en los ATS y saca a la superficie ofertas recientes que encajan con tu `title_filter` / `location_filter`, de modo que captas puestos de empresas que no has añadido manualmente.
+
+## ¿Qué es el Map de career-ops?
+
+El Map de career-ops es una búsqueda gratuita y compartida de ofertas leídas de las páginas de empleo públicas de las empresas: millones de ofertas de decenas de miles de empresas, que puedes buscar por puesto, empresa, país o ciudad en [career-ops.org/map](/map). Cada resultado enlaza a la oferta original. Una oferta puede haberse cerrado desde que se leyó, así que comprueba la original. En la CLI, tu scan también puede buscar en él si dices que sí; solo se envían tus filtros de búsqueda, nunca tu CV.
 
 ## ¿Cómo evito toparme con límites de tokens o rate limits durante una ejecución en batch?
 
@@ -84,4 +90,4 @@ career-ops no envía candidaturas por ti: hace todo el trabajo previo — escane
 
 CareerOps (en una sola palabra) da nombre a la práctica; career-ops (con guion, en minúsculas) es el proyecto open source, su primera implementación de referencia. El Manifiesto CareerOps define la práctica.
 
-Dicho de forma sencilla: **career-ops** es el sistema de búsqueda de empleo potenciado por IA, con licencia MIT, que corre en local dentro de tu CLI de programación con IA, publicado en [career-ops.org](https://career-ops.org) y [github.com/career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops). **CareerOps** es la práctica que encarna — llevar la búsqueda de empleo como los ingenieros llevan producción —, nombrada y definida en [El Manifiesto CareerOps](https://career-ops.org/es/manifesto), nueve derechos que cualquier persona que busca empleo debería tener, firmados públicamente por la comunidad. Ambos vienen del mismo autor, Santiago Fernández de Valderrama Aparicio, y ambos se remontan al mismo repositorio.
+Dicho de forma sencilla: **career-ops** es el agente de IA de código abierto para la búsqueda de empleo, con licencia MIT, que corre en local dentro de tu CLI de programación con IA, publicado en [career-ops.org](https://career-ops.org) y [github.com/career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops). **CareerOps** es la práctica que encarna — llevar la búsqueda de empleo como los ingenieros llevan producción —, nombrada y definida en [El Manifiesto CareerOps](https://career-ops.org/es/manifesto), nueve derechos que cualquier persona que busca empleo debería tener, firmados públicamente por la comunidad. Ambos vienen del mismo autor, Santiago Fernández de Valderrama Aparicio, y ambos se remontan al mismo repositorio.

@@ -1,14 +1,14 @@
-import { DEFAULT_OG_IMAGE } from '@/lib/shared';
+import { OG_IMAGE_BY_LOCALE } from '@/lib/shared';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { blogSource, blogTwin } from '@/lib/blog-source';
+import { blogRoutePages, blogSource, blogTwin } from '@/lib/blog-source';
 import { BlogPostView, type BlogFrontmatter } from '@/components/blog-post-view';
 
 // Only posts with a Spanish twin exist here; any other /es/blog/* path 404s.
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return blogSource.getPages('es').map((page) => ({ slug: page.slugs[0] }));
+  return blogRoutePages('es').map((page) => ({ slug: page.slugs[0] }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,7 +31,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       languages: { en: enUrl, es: url, 'x-default': enUrl },
     },
     openGraph: {
-      images: [DEFAULT_OG_IMAGE],
+      images: [OG_IMAGE_BY_LOCALE.es],
       type: 'article',
       url,
       siteName: 'career-ops',
@@ -41,7 +41,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       publishedTime: data.date,
       modifiedTime: data.lastModified || data.date,
     },
-    twitter: { images: [DEFAULT_OG_IMAGE.url], card: 'summary_large_image' },
+    twitter: { images: [OG_IMAGE_BY_LOCALE.es.url], card: 'summary_large_image' },
     robots: { index: true, follow: true },
   };
 }

@@ -138,7 +138,7 @@ export default function SustainPage() {
                 conversation with the community. Money cannot buy a feature.
               </li>
               <li>
-                <strong>No data ownership.</strong> There is no backend of ours: your CV goes
+                <strong>No data ownership.</strong> There is no backend that sees your CV: it goes
                 from your machine to the AI provider you chose, and nowhere else, sponsor or not.
               </li>
             </ul>

@@ -4,11 +4,12 @@ import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/cn';
 import { TerminalIcon, Trophy } from 'lucide-react';
 import { Hero, CreateAppAnimation, AgnosticBackground } from './page.client';
+import { MapSection } from './map-section';
 import { instrumentSerif, instrumentSerifRegular } from '@/lib/fonts';
 import { SubscribeForm } from '@/components/subscribe-form';
 import { CopyableCommand } from '@/components/copyable-command';
 import { CompareRotator } from '@/components/compare-rotator';
-import { getProjectStats } from '@/lib/stats';
+import { getProjectStats, getContributorCount, formatHundreds } from '@/lib/stats';
 import { GitHubStar } from '@/components/github-star';
 import type { HomeDict } from './home-dict';
 import { UI } from '@/lib/ui-strings';
@@ -73,9 +74,10 @@ const buttonVariants = cva(
 
 export async function HomeContent({ dict }: { dict: HomeDict }) {
   const ui = UI[dict.locale];
-  const [contributors, stats] = await Promise.all([
+  const [contributors, stats, contributorCount] = await Promise.all([
     getContributors(),
     getProjectStats(),
+    getContributorCount(),
   ]);
 
   return (
@@ -94,9 +96,12 @@ export async function HomeContent({ dict }: { dict: HomeDict }) {
         />
         <div className="flex flex-col z-2 px-4 size-full md:p-12 max-md:items-center max-md:text-center">
           {/* The hero line. On phones a soft veil sits behind it: over the
-              orange halftone the grey drops to ~2.4:1 in the worst pixels. */}
+              orange halftone the grey drops to ~2.4:1 in the worst pixels.
+              Chinese phrases are seven characters with no space to break at:
+              at 44px they overflow a phone and break mid-word, so on phones
+              the zh hero scales with the viewport (fits from 320px). */}
           <p
-            className={`${instrumentSerifRegular.className} text-[44px] md:text-5xl mt-12 mb-6 leading-[1.05] [font-synthesis:none] xl:mb-8 ${dict.locale === 'fr' ? 'xl:text-[56px]' : 'xl:text-7xl'} max-md:relative max-md:isolate max-md:before:absolute max-md:before:-inset-x-6 max-md:before:-inset-y-4 max-md:before:-z-10 max-md:before:rounded-[2rem] max-md:before:bg-[radial-gradient(ellipse_at_center,var(--color-fd-background)_40%,transparent_78%)] max-md:before:opacity-80 max-md:before:content-['']`}
+            className={`${instrumentSerifRegular.className} text-[44px] md:text-5xl mt-12 mb-6 leading-[1.05] [font-synthesis:none] xl:mb-8 ${dict.locale === 'fr' ? 'xl:text-[56px]' : 'xl:text-7xl'}${dict.locale === 'zh' ? ' max-md:text-[length:min(44px,10vw)]' : ''} max-md:relative max-md:isolate max-md:before:absolute max-md:before:-inset-x-6 max-md:before:-inset-y-4 max-md:before:-z-10 max-md:before:rounded-[2rem] max-md:before:bg-[radial-gradient(ellipse_at_center,var(--color-fd-background)_40%,transparent_78%)] max-md:before:opacity-80 max-md:before:content-['']`}
           >
             {dict.heroHook}
           </p>
@@ -139,6 +144,8 @@ export async function HomeContent({ dict }: { dict: HomeDict }) {
           </p>
         </div>
       </div>
+
+      <MapSection locale={dict.locale} />
 
       {/* Press coverage and program membership: one line on wide screens,
           stacked by group below lg. Press (editorial coverage) and the Vercel
@@ -235,7 +242,7 @@ export async function HomeContent({ dict }: { dict: HomeDict }) {
       {/* What is career-ops? — self-contained GEO answer block. */}
       <div className="w-full bg-[#efeeed] dark:bg-stone-900 dot-bg mt-16 lg:mt-24 py-16 lg:py-24">
         <section className="mx-auto w-full max-w-[920px] px-6 md:px-12">
-          <h2 className={`${instrumentSerif.className} text-center text-3xl md:text-4xl xl:text-5xl mb-10 lg:mb-12`}>
+          <h2 className={`${instrumentSerif.className} text-center text-3xl md:text-4xl xl:text-5xl mb-10 lg:mb-12 [font-synthesis:none]`}>
             {dict.whatIsHeading}
           </h2>
           <div className="rounded-2xl bg-fd-card border bg-origin-border shadow-lg bg-gradient-to-br from-brand/10 via-transparent to-transparent overflow-hidden">
@@ -255,6 +262,20 @@ export async function HomeContent({ dict }: { dict: HomeDict }) {
                 <p className="mt-5">
                   <Link href={dict.worthApplyingHref} className="text-sm font-medium text-brand-text hover:underline underline-offset-2">
                     {dict.worthApplyingLabel}
+                  </Link>
+                </p>
+              )}
+              {dict.aiJobSearchLabel && dict.aiJobSearchHref && (
+                <p className="mt-2">
+                  <Link href={dict.aiJobSearchHref} className="text-sm font-medium text-brand-text hover:underline underline-offset-2">
+                    {dict.aiJobSearchLabel}
+                  </Link>
+                </p>
+              )}
+              {dict.aiJobSearchGuideLabel && dict.aiJobSearchGuideHref && (
+                <p className="mt-2">
+                  <Link href={dict.aiJobSearchGuideHref} className="text-sm font-medium text-brand-text hover:underline underline-offset-2">
+                    {dict.aiJobSearchGuideLabel}
                   </Link>
                 </p>
               )}
@@ -301,7 +322,7 @@ export async function HomeContent({ dict }: { dict: HomeDict }) {
 
         {/* Analogy mini-quote */}
         <blockquote className="col-span-full text-center my-4 lg:my-8">
-          <p className={`${instrumentSerif.className} text-2xl md:text-3xl xl:text-4xl leading-tight text-fd-foreground`}>
+          <p className={`${instrumentSerif.className} text-2xl md:text-3xl xl:text-4xl leading-tight text-fd-foreground [font-synthesis:none]`}>
             {dict.analogy}
           </p>
           <footer className="mt-3 text-sm text-fd-muted-foreground">
@@ -354,11 +375,17 @@ export async function HomeContent({ dict }: { dict: HomeDict }) {
               </a>
             </h2>
             <p className={`${instrumentSerifRegular.className} text-2xl md:text-3xl tabular-nums tracking-tight text-fd-foreground/60 flex flex-wrap items-center justify-center gap-x-3`}>
-              <span>{formatK(stats.stars)} {dict.starsWord}</span>
-              <span aria-hidden="true" className="text-fd-foreground/25">·</span>
-              <span>{formatK(stats.forks)} {dict.forksWord}</span>
-              <span aria-hidden="true" className="text-fd-foreground/25">·</span>
-              <a href="https://trendshift.io/repositories/25195" target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1.5 hover:text-fd-foreground transition-colors">
+              {/* Three groups, so no line ends on a dangling separator: stacked
+                  below sm, the badge on its own row below lg, one row from lg. */}
+              <span className="inline-flex items-center gap-x-3 whitespace-nowrap">
+                <span>{formatK(stats.stars)} {dict.starsWord}</span>
+                <span aria-hidden="true" className="text-fd-foreground/25">·</span>
+                <span>{formatK(stats.forks)} {dict.forksWord}</span>
+              </span>
+              <span aria-hidden="true" className="hidden sm:inline text-fd-foreground/25">·</span>
+              <span className="basis-full sm:basis-auto">{formatHundreds(contributorCount.count)} {dict.contributorsWord}</span>
+              <span aria-hidden="true" className="hidden lg:inline text-fd-foreground/25">·</span>
+              <a href="https://trendshift.io/repositories/25195" target="_blank" rel="noopener noreferrer nofollow" className="basis-full lg:basis-auto inline-flex items-center justify-center gap-1.5 hover:text-fd-foreground transition-colors">
                 <Trophy aria-hidden="true" className="size-5 md:size-6 text-brand" />
                 {dict.repoOfDay}
               </a>

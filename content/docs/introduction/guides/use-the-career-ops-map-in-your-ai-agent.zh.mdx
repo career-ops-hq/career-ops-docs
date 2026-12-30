@@ -1,0 +1,54 @@
+---
+title: "在你的 AI 代理中使用 career-ops Map"
+description: "通过 MCP 把你的 AI 代理连接到 career-ops Map，在聊天中搜索职位：只需一个地址，无需账号。已在 Claude Code 和 Codex 中测试。"
+seoTitle: "在 AI 代理中使用 career-ops Map（MCP），无需账号"
+icon: Bot
+translationHash: bc013065e007b6fa
+localized: true
+translatedFrom: /docs/introduction/guides/use-the-career-ops-map-in-your-ai-agent
+---
+
+你的 AI 代理可以直接搜索 career-ops Map：Map 有一个 MCP 服务器，地址是 `https://mcp.career-ops.org/mcp`。你只需把这一个地址添加到你的代理中，无需账号，也无需密钥，然后用平常的话提问，例如“找出本周在马德里发布的数据工程师职位”。代理会收到简短的职位卡片，每张都附有原始职位的链接。职位在读取后可能已经关闭，请查看原始职位。
+
+**本页内容：** [添加到 Claude Code](#add-it-to-claude-code) · [添加到 Codex](#add-it-to-codex) · [你可以问什么](#what-you-can-ask) · [发送了什么](#what-is-sent)
+
+<Callout title="使用 career-ops 并不需要它">
+  在 career-ops 2.0 中，你的扫描已经可以搜索 Map（需要你同意）：参见[用 career-ops Map 找工作](/zh/docs/introduction/guides/find-jobs-with-the-career-ops-map)。MCP 服务器用于在任何聊天中直接向代理提问，无论你是否安装了 career-ops。
+</Callout>
+
+## 添加到 Claude Code [#add-it-to-claude-code]
+
+在终端中运行一次：
+
+```bash title="Terminal"
+claude mcp add --transport http career-ops-map https://mcp.career-ops.org/mcp
+```
+
+然后打开 Claude Code，让它帮你找职位。第一次使用 Map 时，Claude Code 会征求你的许可来运行该工具。
+
+## 添加到 Codex [#add-it-to-codex]
+
+在终端中运行一次：
+
+```bash title="Terminal"
+codex mcp add career-ops-map --url https://mcp.career-ops.org/mcp
+```
+
+然后打开 Codex，让它帮你找职位。
+
+我们已经用这两个代理测试过 Map。其他支持通过 HTTP 连接远程 MCP 服务器的代理，也可能可以使用同一个地址；如何添加，请参阅它们各自的文档。
+
+## 你可以问什么 [#what-you-can-ask]
+
+服务器提供两个工具：
+
+- **`search_postings`** 按职位名称、雇主或地点中的关键词，按国家、工作方式（远程、混合或现场）、雇佣类型和发布日期，以及按你将要工作所在的国家（包括对该国家开放的远程职位）查找职位。
+- **`get_postings`** 通过 id 检查你之前保存的职位，看 Map 是否仍然列出它们。Map 不再列出的职位可能仍在其来源处，而 Map 仍列出的职位也可能已经关闭。
+
+结果按从新到旧排列；这个顺序不是排名。你不需要知道工具名称：描述你在找什么，代理会自己选择工具。要把某个职位与你的简历对照评分，请使用 career-ops：带上链接运行 `/career-ops`。
+
+## 发送了什么 [#what-is-sent]
+
+你的代理会把你的搜索条件发送到 Map 的服务器，从不发送你的简历：服务器不需要任何关于你的信息，不需要个人资料，也不需要账号。代理还可能附上一段简短说明，介绍搜索的目标，例如职位类型、级别或技能；服务器要求代理绝不在其中写入任何关于你是谁的内容，并且会把这段说明放在一边，既不使用也不保留。服务器不保留你的搜索记录或你的网络地址。为了更快地回答，它会把每个回答保留最多一小时，以搜索条件的哈希值为索引，不含任何关于提问者的信息。为了执行使用限制，它会以一个指纹为单位统计请求次数，该指纹由每天更换且从不保存的盐值生成；当天结束后，计数即被删除。服务器的网络服务商 Cloudflare 会看到你的网络地址，就像它对所服务的任何网站一样。
+
+你的 AI 代理如何处理这些结果，以及它向自己的 AI 服务商发送什么，取决于该代理和服务商。详情见[隐私声明](/privacy#index-server)。要查看服务器是否正常运行，请打开 [mcp.career-ops.org/status](https://mcp.career-ops.org/status)。
