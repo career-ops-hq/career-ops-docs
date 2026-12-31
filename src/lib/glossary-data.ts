@@ -36,6 +36,11 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       'A heuristic career-ops runs to detect whether a job listing is still open before you spend time or tokens on it. It is a best-effort signal — expired postings sometimes linger on job boards — and listings can be marked manually when the heuristic is wrong.',
   },
   {
+    term: 'Pre-score gate',
+    definition:
+      'An opt-in, zero-token check in /career-ops pipeline that scores a posting on title, required skills, domain and stated compensation before any model runs. It stays off until you set pipeline.prescore.enabled: true in config/profile.yml. A posting that scores below gate_threshold (default 3.0) is skipped and logged in data/discard.log; a missing signal counts in your favor, compensation alone never rejects, and priority companies always proceed. It never touches the 1-5 evaluation score.',
+  },
+  {
     term: 'Tailoring',
     definition:
       'Rewriting your CV for one specific job listing — reordering emphasis, surfacing matching skills and metrics, aligning vocabulary with the job description — while keeping every claim truthful to your real experience. career-ops generates a tailored CV per application as Markdown you can edit.',
