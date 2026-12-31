@@ -25,7 +25,8 @@ export function sendAllowance(
 ): 'ok' | 'enough' | 'full' {
   const recent = log.filter((e) => now - Date.parse(e.created_at) < DAY_MS);
   const own = recent.filter((e) => [e.to].flat().some((to) => to.toLowerCase() === email));
-  if (own.length >= MAX_SENDS_PER_ADDRESS_PER_DAY) return 'enough';
+  const lastHour = own.some((e) => now - Date.parse(e.created_at) < HOUR_MS);
+  if (lastHour || own.length >= MAX_SENDS_PER_ADDRESS_PER_DAY) return 'enough';
   return recent.length >= MAX_SENDS_PER_DAY ? 'full' : 'ok';
 }
 
@@ -38,9 +39,17 @@ export function sendSlot(email: string, now = Date.now()) {
   return { idempotencyKey: `confirm/${id}/${hour}`, issuedAt: (hour + 1) * HOUR_MS };
 }
 
-/** Resend's answers when this hour's email to the address is already on its way. */
-export function alreadySent(errorName: string): boolean {
-  return (
-    errorName === 'concurrent_idempotent_requests' || errorName === 'invalid_idempotent_request'
-  );
+type SendResult = { error: { name: string } | null };
+
+/** Sends once per slot. While another request holds the same key, the outcome is
+ *  not known yet, so ask again instead of assuming that its email left. */
+export async function sendOnce(send: () => Promise<SendResult>): Promise<string | null> {
+  let name: string | undefined;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt) await new Promise((resolve) => setTimeout(resolve, 500));
+    name = (await send()).error?.name;
+    if (name !== 'concurrent_idempotent_requests') break;
+  }
+  // The key was already used with another body: this hour's email has left.
+  return !name || name === 'invalid_idempotent_request' ? null : name;
 }

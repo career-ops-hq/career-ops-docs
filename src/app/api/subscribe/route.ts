@@ -6,7 +6,7 @@ import {
   resendClient,
   signConfirmToken,
 } from '@/lib/email';
-import { SEND_LOG_SIZE, alreadySent, sendAllowance, sendSlot } from '@/lib/subscribe-limits';
+import { SEND_LOG_SIZE, sendAllowance, sendOnce, sendSlot } from '@/lib/subscribe-limits';
 
 export const runtime = 'nodejs';
 
@@ -78,19 +78,21 @@ export async function POST(req: Request) {
   // deploy the new icon first and emails everywhere pick it up automatically.
   const logoUrl = 'https://career-ops.org/apple-icon';
 
-  const sent = await resend.emails.send(
-    {
-      from: FROM_ADDRESS,
-      to: email,
-      replyTo: REPLY_TO,
-      subject: 'Confirm your subscription to career-ops',
-      html: confirmEmailHtml(confirmUrl, logoUrl),
-      text: confirmEmailText(confirmUrl),
-    },
-    { idempotencyKey: slot.idempotencyKey },
+  const failure = await sendOnce(() =>
+    resend.emails.send(
+      {
+        from: FROM_ADDRESS,
+        to: email,
+        replyTo: REPLY_TO,
+        subject: 'Confirm your subscription to career-ops',
+        html: confirmEmailHtml(confirmUrl, logoUrl),
+        text: confirmEmailText(confirmUrl),
+      },
+      { idempotencyKey: slot.idempotencyKey },
+    ),
   );
-  if (sent.error && !alreadySent(sent.error.name)) {
-    console.error('emails.send failed:', sent.error.name);
+  if (failure) {
+    console.error('emails.send failed:', failure);
     return couldNotSend(502);
   }
 
