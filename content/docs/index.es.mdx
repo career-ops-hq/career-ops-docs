@@ -3,7 +3,7 @@ title: Guía rápida
 description: "Empieza con career-ops en unos quince minutos: instala el sistema open source de búsqueda de empleo con IA, abre tu CLI de IA y evalúa tu primera oferta. Sin necesidad de programar."
 seoTitle: "career-ops Guía rápida — instala y ejecuta tu primer análisis de ofertas con IA en minutos"
 icon: Rocket
-translationHash: f985e585866a485c
+translationHash: 9de115e1e2331836
 localized: true
 translatedFrom: /docs
 ---
@@ -263,7 +263,11 @@ Ahora que tu primera evaluación está hecha, aquí tienes algunas cosas que pue
     Asegúrate de que `cv.md` existe en la carpeta raíz y tiene contenido. Si el onboarding terminó pero `cv.md` está vacío, pídele al agente: *«mi cv.md parece vacío, ¿puedes ayudarme a rellenarlo?»*
   </Accordion>
   <Accordion title="El PDF no se generó">
-    Ejecuta `npx playwright install chromium` de nuevo. Si eso no lo arregla, comprueba que Node.js es la versión 22.13 o superior (23.4 o superior en Node 23) ejecutando `node --version`.
+    Ejecuta `npm run doctor` primero. Te dice qué falta e imprime la solución.
+
+    Si doctor informa de **Playwright chromium not installed**, ejecuta `npx playwright install chromium`. Si informa de que Chromium está instalado pero **no puede arrancar porque faltan bibliotecas del sistema**, sigue las indicaciones de dependencias que imprime doctor en lugar de reinstalar Chromium: en Debian y Ubuntu es `sudo npx playwright install-deps chromium`, en otras distribuciones de Linux usa el gestor de paquetes de tu distribución y en Windows ejecuta en una terminal de administrador el comando que imprime doctor (en una edición Windows N, instala en su lugar el Microsoft Media Feature Pack). Reinstalar Chromium no soluciona la falta de bibliotecas del sistema. Si doctor informa de que Chromium está instalado pero **falló al iniciarse** por otro motivo, no lo reinstales: reinstalarlo no lo arreglará; doctor indica qué comprobar, incluida la opción de apuntar career-ops a un navegador de la familia Chromium que ya tenga la máquina.
+
+    En todos los casos, comprueba que Node.js es la versión 22.13 o superior (23.4 o superior en Node 23) ejecutando `node --version`.
   </Accordion>
   <Accordion title="La nota parece incorrecta">
     Las primeras evaluaciones son aproximadas — el sistema todavía no te conoce bien. Después de cada evaluación, dile a tu asistente de IA en qué se equivocó. Por ejemplo: *«Esa nota es demasiado alta — no tengo experiencia con Kubernetes».* Aprenderá y se ajustará.

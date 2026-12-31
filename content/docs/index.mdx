@@ -262,7 +262,11 @@ Now that your first evaluation is done, here are a few things you can explore:
     Make sure `cv.md` exists in the root folder and has content in it. If the onboarding finished but `cv.md` is empty, ask the agent: *"my cv.md looks empty, can you help me fill it in?"*
   </Accordion>
   <Accordion title="The PDF did not generate">
-    Run `npx playwright install chromium` again. If that does not fix it, check that Node.js is version 22.13 or higher (23.4 or higher on Node 23) by running `node --version`.
+    Run `npm run doctor` first. It reports what is missing and prints the fix.
+
+    If doctor reports **Playwright chromium not installed**, run `npx playwright install chromium`. If it reports that Chromium is installed but **cannot start because system libraries are missing**, follow the dependency guidance doctor prints instead of reinstalling Chromium: on Debian and Ubuntu that is `sudo npx playwright install-deps chromium`, on other Linux distributions use your package manager, and on Windows run the command doctor prints in an administrator terminal (on a Windows N edition, install the Microsoft Media Feature Pack instead). Reinstalling Chromium does not fix missing system libraries. If doctor reports that Chromium is installed but **failed to launch** for another reason, do not reinstall it — reinstallation will not fix it; doctor prints what to check instead, including how to point career-ops at a Chromium-family browser this machine already has.
+
+    In every case, check that Node.js is version 22.13 or higher (23.4 or higher on Node 23) by running `node --version`.
   </Accordion>
   <Accordion title="The score seems off">
     The first few evaluations are rough — the system does not know you well yet. After each evaluation, tell your AI assistant what it got wrong. For example: *"That score is too high — I have no experience with Kubernetes."* It will learn and adjust.
