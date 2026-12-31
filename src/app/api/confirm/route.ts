@@ -16,11 +16,13 @@ export async function GET(req: Request) {
   }
 
   try {
-    await resendClient().contacts.update({
+    const { error } = await resendClient().contacts.update({
       audienceId: audienceId(),
       email: verified.email,
       unsubscribed: false,
     });
+    // The SDK returns failures instead of throwing them.
+    if (error) throw new Error(error.name);
     return Response.redirect(new URL('/subscribed?status=ok', url.origin), 303);
   } catch (err) {
     console.error('confirm update failed:', err);
