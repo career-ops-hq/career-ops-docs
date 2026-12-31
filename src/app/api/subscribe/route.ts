@@ -6,6 +6,7 @@ import {
   resendClient,
   signConfirmToken,
 } from '@/lib/email';
+import { SEND_LOG_SIZE, alreadySent, sendAllowance, sendSlot } from '@/lib/subscribe-limits';
 
 export const runtime = 'nodejs';
 
@@ -38,44 +39,67 @@ export async function POST(req: Request) {
   const resend = resendClient();
   const aid = audienceId();
 
-  // Add as unsubscribed=true (pending double opt-in). If contact already
-  // exists, Resend returns the existing one — we re-send confirmation
-  // either way. We never reveal subscription state to the client.
-  try {
-    await resend.contacts.create({
-      audienceId: aid,
-      email,
-      unsubscribed: true,
-    });
-  } catch (err) {
-    // Likely "already exists" — proceed to re-send confirmation.
-    // Real failures are caught below by the email send.
-    console.warn('contacts.create non-fatal:', err);
+  // The Resend SDK returns failures as `error` instead of throwing, so every call
+  // is checked: a visitor must not be told to look for an email that never left.
+  const [log, contact] = await Promise.all([
+    resend.emails.list({ limit: SEND_LOG_SIZE }),
+    resend.contacts.get({ audienceId: aid, email }),
+  ]);
+  if (log.error || (contact.error && contact.error.name !== 'not_found')) {
+    console.error('subscribe lookup failed:', (log.error ?? contact.error)?.name);
+    return couldNotSend(502);
   }
 
+  const allowance = sendAllowance(log.data.data, email);
+  // This address already has its emails, and their links work for 24 hours.
+  if (allowance === 'enough') return Response.json({ ok: true });
+  if (allowance === 'full') {
+    console.error('subscribe: daily cap of confirmation emails reached');
+    return couldNotSend(503);
+  }
+
+  // Add as unsubscribed=true (pending double opt-in), only when the address is new:
+  // creating it again would set a confirmed subscriber back to unsubscribed. We
+  // never reveal subscription state to the client.
+  if (!contact.data) {
+    const created = await resend.contacts.create({ audienceId: aid, email, unsubscribed: true });
+    if (created.error) {
+      console.error('contacts.create failed:', created.error.name);
+      return couldNotSend(502);
+    }
+  }
+
+  const slot = sendSlot(email);
   const origin = new URL(req.url).origin;
-  const token = signConfirmToken(email);
+  const token = signConfirmToken(email, slot.issuedAt);
   const confirmUrl = `${origin}/api/confirm?token=${encodeURIComponent(token)}`;
   // Always pointed at production: email clients can't reach localhost or
   // preview deploy URLs, and the "co" mark rarely changes — when it does,
   // deploy the new icon first and emails everywhere pick it up automatically.
   const logoUrl = 'https://career-ops.org/apple-icon';
 
-  try {
-    await resend.emails.send({
+  const sent = await resend.emails.send(
+    {
       from: FROM_ADDRESS,
       to: email,
       replyTo: REPLY_TO,
       subject: 'Confirm your subscription to career-ops',
       html: confirmEmailHtml(confirmUrl, logoUrl),
       text: confirmEmailText(confirmUrl),
-    });
-  } catch (err) {
-    console.error('emails.send failed:', err);
-    return Response.json({ error: 'Could not send confirmation email' }, { status: 502 });
+    },
+    { idempotencyKey: slot.idempotencyKey },
+  );
+  if (sent.error && !alreadySent(sent.error.name)) {
+    console.error('emails.send failed:', sent.error.name);
+    return couldNotSend(502);
   }
 
   return Response.json({ ok: true });
+}
+
+// No message: the form shows its own, in the page's language.
+function couldNotSend(status: 502 | 503) {
+  return Response.json({ ok: false }, { status });
 }
 
 function confirmEmailHtml(url: string, logoUrl: string) {
