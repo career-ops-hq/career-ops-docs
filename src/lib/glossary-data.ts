@@ -23,7 +23,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     term: 'Data Contract',
     definition:
-      "career-ops's core architectural promise: the system layer (scripts, modes, templates) is updatable at any time, while the user layer — cv.md, config/profile.yml, data/, reports/, output/ — is never touched by an update. Your data outlives every version.",
+      "career-ops's core architectural promise: the system layer (scripts, modes, templates) is updatable, while the user layer — cv.md, config/profile.yml, data/, reports/, output/ — is never touched by an update. Your data outlives every version. A system file you modify locally is kept by default and stops receiving upstream changes while you keep it: update tries to save a .bak copy beside it and reports when it cannot. update --force replaces locally modified system files even when the backup could not be written; the updater's own files are always replaced, with a local edit kept only if the .bak succeeds. rollback overwrites restored system files without creating a .bak, apart from paths it reports as unsafe — commit or copy local changes first. For customizations that persist, use user-layer files (modes/_profile.md, modes/_custom.md, config/profile.yml).",
   },
   {
     term: 'Spray-and-pray',
