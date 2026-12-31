@@ -70,6 +70,10 @@ npm install
 
 </details>
 
+### Where your data lives
+
+Your personal files — `cv.md`, `interview-prep/story-bank.md`, `config/profile.yml`, `data/`, `reports/`, `output/` and `portals.yml` — live in the career-ops data directory, which defaults to the repository root (the `career-ops` folder). To use a separate folder, set `CAREER_OPS_ROOT` or `CAREER_OPS_DATA_DIR`, or write the path in a `.career-ops-data` marker file at the repository root. career-ops checks `CAREER_OPS_ROOT` first, then `CAREER_OPS_DATA_DIR`, then the marker, then `~/career-ops-data` for a Claude Code plugin install only, and otherwise the repository root. A relative path in the variable or marker resolves against the repository root.
+
 ### Headless browser (one-time)
 
 career-ops uses a headless Chromium for several jobs: rendering PDFs, checking whether listings are still live, and running full ATS scans. The installer sets it up automatically after dependencies; if that step failed on your machine, install it manually:
@@ -259,7 +263,7 @@ Now that your first evaluation is done, here are a few things you can explore:
     Automatic onboarding starts when you request a job evaluation or another workflow that needs your profile, and only if setup is incomplete. To start it directly, launch your CLI from inside the `career-ops` folder (run `pwd` to check) and tell the agent: *"please run the first-run onboarding."*
   </Accordion>
   <Accordion title="The report did not generate">
-    Make sure `cv.md` exists in the root folder and has content in it. If the onboarding finished but `cv.md` is empty, ask the agent: *"my cv.md looks empty, can you help me fill it in?"*
+    Make sure `cv.md` exists in your data directory (the root folder by default) and has content in it. If the onboarding finished but `cv.md` is empty, ask the agent: *"my cv.md looks empty, can you help me fill it in?"*
   </Accordion>
   <Accordion title="The PDF did not generate">
     Run `npx playwright install chromium` again. If that does not fix it, check that Node.js is version 22.13 or higher (23.4 or higher on Node 23) by running `node --version`.

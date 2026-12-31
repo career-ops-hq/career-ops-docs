@@ -23,7 +23,12 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     term: 'Data Contract',
     definition:
-      "career-ops's core architectural promise: the system layer (scripts, modes, templates) is updatable at any time, while the user layer — cv.md, config/profile.yml, data/, reports/, output/ — is never touched by an update. Your data outlives every version.",
+      "career-ops's core architectural promise: the system layer (scripts, modes, templates) is updatable at any time, while the user layer — cv.md, config/profile.yml, data/, reports/, output/ — is never touched by an update. Your data outlives every version. User Layer files live in the configured data directory, which defaults to the repository root.",
+  },
+  {
+    term: 'Data directory',
+    definition:
+      'The folder career-ops keeps your User Layer files in: cv.md, interview-prep/story-bank.md, config/profile.yml, data/, reports/, output/ and portals.yml. It defaults to the repository root. To use a separate folder, set CAREER_OPS_ROOT or CAREER_OPS_DATA_DIR, or write the path in a .career-ops-data marker file at the repository root. career-ops checks CAREER_OPS_ROOT, then CAREER_OPS_DATA_DIR, then the marker, then ~/career-ops-data in a Claude Code plugin install, and otherwise the repository root. A relative path in the variable or marker resolves against the repository root.',
   },
   {
     term: 'Spray-and-pray',
