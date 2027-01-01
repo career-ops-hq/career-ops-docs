@@ -4,7 +4,7 @@ description: "Generates a tailored PDF resume against a specific JD: career-ops 
 seoTitle: "career-ops pdf mode — generate an ATS-friendly tailored resume"
 icon: FileText
 date: "2026-05-18"
-lastModified: "2026-10-16"
+lastModified: "2027-01-01"
 ---
 
 ## What it does
@@ -41,6 +41,22 @@ Reach for pdf when you've decided to apply and want only the tailored resume, sk
 - Paper size follows the company's location automatically: `letter` for US and Canada roles, `a4` everywhere else.
 - Keyword injection is truth-based. The mode rewords real experience into the JD's exact vocabulary but never adds a skill you do not have.
 - For DACH and much of continental Europe you can opt into a photo by setting `candidate.photo` in `config/profile.yml`; leave it empty and the CV renders pixel-for-pixel identical without one, which is the safer default for US, UK, and ATS-first markets.
+
+## Page budget
+
+Without a setting, a CV may run to two pages. To hold a shorter budget on every render, set `cv.max_pages` and, optionally, `cv.strict_pages` in `config/profile.yml`:
+
+```yaml
+cv:
+  max_pages: 1
+  strict_pages: true
+```
+
+- The budget applies to CV renders from pdf mode, auto-pipeline, batch workers and the web UI. Cover letters ignore the `cv.*` keys and keep their flag-or-default budget.
+- A CV that runs over its budget is saved as a sibling `{name}.overflow.pdf` draft, and any PDF already at the real path is left untouched. By default the render only warns; with `cv.strict_pages: true` it fails instead.
+- `--max-pages` and `--strict-pages` on `generate-pdf.mjs` still win for a single render.
+- A value that is set but unusable (`max_pages: 0`, `strict_pages: "yes"`) stops the CV render with a message naming the key, instead of quietly falling back to two pages, unless a flag passed for that render overrides the key.
+- Onboarding offers this setting when your answers or your CV show under two years of experience, or when you target entry-level roles.
 
 ## Gotchas
 
