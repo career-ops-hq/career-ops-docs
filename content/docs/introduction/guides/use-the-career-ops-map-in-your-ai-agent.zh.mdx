@@ -3,7 +3,7 @@ title: "在你的 AI 代理中使用 career-ops Map"
 description: "通过 MCP 把你的 AI 代理连接到 career-ops Map，在聊天中搜索职位：只需一个地址，无需账号。已在 Claude Code 和 Codex 中测试。"
 seoTitle: "在 AI 代理中使用 career-ops Map（MCP），无需账号"
 icon: Bot
-translationHash: bc013065e007b6fa
+translationHash: 373c4a4c4e97762c
 localized: true
 translatedFrom: /docs/introduction/guides/use-the-career-ops-map-in-your-ai-agent
 ---
@@ -45,7 +45,7 @@ codex mcp add career-ops-map --url https://mcp.career-ops.org/mcp
 - **`search_postings`** 按职位名称、雇主或地点中的关键词，按国家、工作方式（远程、混合或现场）、雇佣类型和发布日期，以及按你将要工作所在的国家（包括对该国家开放的远程职位）查找职位。
 - **`get_postings`** 通过 id 检查你之前保存的职位，看 Map 是否仍然列出它们。Map 不再列出的职位可能仍在其来源处，而 Map 仍列出的职位也可能已经关闭。
 
-结果按从新到旧排列；这个顺序不是排名。你不需要知道工具名称：描述你在找什么，代理会自己选择工具。要把某个职位与你的简历对照评分，请使用 career-ops：带上链接运行 `/career-ops`。
+当你搜索某个职位或多个关键词时，最匹配的职位排在最前；匹配程度相同时，Map 最近发现的排在前面。只使用筛选条件时，最近发现的职位排在最前。这个顺序不是对雇主或职位的评价。你不需要知道工具名称：描述你在找什么，代理会自己选择工具。要把某个职位与你的简历对照评分，请使用 career-ops：带上链接运行 `/career-ops`。
 
 ## 发送了什么 [#what-is-sent]
 
