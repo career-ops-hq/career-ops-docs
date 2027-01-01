@@ -3,7 +3,7 @@ title: Glosario
 description: El vocabulario de una búsqueda de empleo con IA, definido — ATS, la puntuación global 1-5, Data Contract, spray-and-pray, liveness check, tailoring, zero-token scan, historias STAR+R y todos los términos que usa career-ops.
 seoTitle: "Glosario de career-ops — términos de la búsqueda de empleo con IA, definidos"
 icon: BookOpen
-translationHash: 8a1f4a6d221941bd
+translationHash: ac014bf67b3eface
 localized: true
 translatedFrom: /docs/reference/glossary
 ---
@@ -23,7 +23,7 @@ El juicio holístico del LLM sobre una oferta a partir de cinco dimensiones (enc
 
 ## Data Contract
 
-La promesa arquitectónica central de career-ops: la **capa de sistema** (scripts, modos, plantillas) puede actualizarse, mientras que la **capa de usuario** — `cv.md`, `config/profile.yml`, `data/`, `reports/`, `output/` — no se toca jamás durante una actualización. Tus datos sobreviven a todas las versiones. Un archivo de sistema que modifiques localmente se conserva por defecto y deja de recibir cambios de upstream mientras lo mantengas: `update` intenta guardar una copia `.bak` a su lado e informa cuando no puede. `update --force` reemplaza los archivos de sistema modificados localmente aunque la copia de seguridad no se haya podido escribir; los propios archivos del actualizador siempre se reemplazan, y una edición local solo se conserva si el `.bak` se guarda con éxito. `rollback` sobrescribe los archivos de sistema restaurados sin crear un `.bak`, salvo las rutas que indique como inseguras — haz commit o copia tus cambios locales antes. Para personalizaciones que quieras conservar, usa los archivos de la capa de usuario (`modes/_profile.md`, `modes/_custom.md`, `config/profile.yml`).
+La promesa arquitectónica central de career-ops: la **capa de sistema** (scripts, modos, plantillas) puede actualizarse, mientras que la **capa de usuario** — `cv.md`, `config/profile.yml`, `data/`, `reports/`, `output/` — no se toca jamás durante una actualización. Tus datos sobreviven a todas las versiones. Un archivo de sistema que modifiques localmente se conserva por defecto y deja de recibir cambios de upstream mientras lo mantengas: `update` intenta guardar una copia `.bak` a su lado e informa cuando no puede. `update --force` reemplaza los archivos de sistema modificados localmente aunque la copia de seguridad no se haya podido escribir; los propios archivos del actualizador siempre se reemplazan, y una edición local solo se conserva si el `.bak` se guarda con éxito. `rollback` restaura los archivos de sistema sobre los que hay en disco sin crear un `.bak`, salvo las rutas que indique como inseguras; si un archivo que sobrescribiría o eliminaría tiene cambios sin confirmar, lo nombra y se detiene sin cambiar nada. `rollback --force` hace el rollback de todos modos tras copiar primero cada uno de esos archivos en un directorio nuevo, `.git/career-ops/rollback/<YYYYMMDDTHHMMSSZ>-<random>/`, en su ruta relativa al repositorio e imprime dónde — haz commit o copia tus cambios locales antes. Para personalizaciones que quieras conservar, usa los archivos de la capa de usuario (`modes/_profile.md`, `modes/_custom.md`, `config/profile.yml`).
 
 ## Spray-and-pray
 
