@@ -3,7 +3,7 @@ title: "career-ops Map'i AI ajanında kullan"
 description: "AI ajanını MCP üzerinden career-ops Map'e bağla ve iş ilanlarını bir sohbette ara: tek bir adres, hesap gerekmez. Claude Code ve Codex ile test edildi."
 seoTitle: "career-ops Map'i AI ajanında kullan (MCP), hesap gerekmez"
 icon: Bot
-translationHash: bc013065e007b6fa
+translationHash: 373c4a4c4e97762c
 localized: true
 translatedFrom: /docs/introduction/guides/use-the-career-ops-map-in-your-ai-agent
 ---
@@ -45,7 +45,7 @@ Sunucunun iki aracı var:
 - **`search_postings`** ilanları başlıktaki, işverendeki ya da konumdaki kelimelere, ülkeye, çalışma yerine (uzaktan, hibrit ya da yerinde), istihdam türüne ve yayın tarihine göre, ayrıca çalışacağın ülkeye göre bulur; o ülkeye açık uzaktan işler de buna dahildir.
 - **`get_postings`** daha önce kaydettiğin ilanları id'leriyle kontrol eder ve Map'in onları hâlâ listeleyip listelemediğini gösterir. Map'in artık listelemediği bir ilan kaynağında hâlâ duruyor olabilir, listelediği bir ilan da kapanmış olabilir.
 
-Sonuçlar en yeniden eskiye doğru gelir; bu sıra bir puan sıralaması değildir. Araç adlarını bilmen gerekmez: ne aradığını anlat, ajan aracı kendisi seçer. Bir ilanı CV'ne göre puanlamak için career-ops'u kullan: bağlantıyla birlikte `/career-ops` çalıştır.
+Bir pozisyon veya birden fazla anahtar kelime aradığında önce aramana en yakın ilanlar, eşit yakınlıktakiler arasında da Map'in en son bulduğu ilanlar gelir. Yalnızca filtre kullanırsan en son bulunan ilanlar önce gelir. Bu sıra, işverenleri veya ilanları puanlamaz. Araç adlarını bilmen gerekmez: ne aradığını anlat, ajan aracı kendisi seçer. Bir ilanı CV'ne göre puanlamak için career-ops'u kullan: bağlantıyla birlikte `/career-ops` çalıştır.
 
 ## Neler gönderilir [#neler-gonderilir]
 
