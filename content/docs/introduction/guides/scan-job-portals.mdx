@@ -155,6 +155,23 @@ preferred_languages: [en]
 
 When a posting has versions in those languages, the scan keeps the one in the language that comes first in your list; otherwise it keeps the posting's default version. It is an order of preference, not a filter: no posting is dropped, and you still get one row per posting. Regional variants count as one language, so `en-GB` is `en`. To set the language for one company only, add the board's own parameter to its `careers_url`: `?language=xx` on Personio, `?lang=xx` on Recruitee.
 
+### Decide how duplicates are handled (optional)
+
+By default a URL recorded in `data/scan-history.tsv` is never added again, and two postings that share a company and a title count as one role however many cities they name. Three optional keys under `scan_history` in `portals.yml` change that:
+
+```yaml title="portals.yml"
+scan_history:
+  recheck_after_days: 30          # a URL seen before can come back after 30 days
+  dedup_include_location: true    # keep each city as its own role
+  dedup_include_language: true    # keep each published language as its own role
+```
+
+**`recheck_after_days`** — a previously added URL becomes eligible again once it is that many days old, so a role that reopens or is republished at the same address reaches you again. Statuses that can never fix themselves, such as a blocked host or a malformed URL, stay deduplicated forever.
+
+**`dedup_include_location`** — the city becomes part of the comparison, so "Staff Engineer — London" and "Staff Engineer — Dublin" are two entries rather than whichever one the board happened to return first. Expect more entries per scan at large multi-country employers. A row that records no location still matches every city, and a posting that names several cities in one location field is compared as the set of those cities.
+
+**`dedup_include_language`** — every language version of a posting is kept, each as its own row, instead of only the version the board returned first. Regional variants count as one language (`en-GB` is `en`), and a posting whose language the board does not report is compared as before. Personio makes one further request per extra language (at most 5); Recruitee needs none.
+
 ## Search the career-ops Map (optional)
 
 The [career-ops Map](/map) is a shared search of job postings read from employers' public job boards: millions of postings from tens of thousands of companies. With the Map, your scan looks beyond the companies on your list, and the Map's jobs reach you through the scan script, not through your agent searching the web. The scan script itself uses no AI tokens.
