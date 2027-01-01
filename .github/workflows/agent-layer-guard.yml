@@ -109,8 +109,12 @@ jobs:
           cache: npm
       - run: npm ci
         if: steps.scope.outputs.relevant == 'true'
+      # GITHUB_TOKEN: without it the release feed is read under the runner IP's
+      # shared 60 req/hr, and a refused read fails the /changelog.md gate below.
       - run: npm run build
         if: steps.scope.outputs.relevant == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       # The i18n guard counts an English URL that production has and this build
       # lacks as a removal. That only holds if production's commit is in this
       # build's history: if a sibling PR merged and deployed after this run

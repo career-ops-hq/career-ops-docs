@@ -142,9 +142,26 @@ function parseBody(body: string): ChangelogSection[] {
   return sections.filter((s) => s.items.length > 0);
 }
 
+/**
+ * The releases feed, shared with stats.ts. GITHUB_TOKEN lifts the shared-IP
+ * 60 req/hr ceiling (see signatures.ts): on a CI runner other people's jobs
+ * spend that quota too. A token GitHub refuses falls back to the plain request.
+ */
+export async function fetchReleases(): Promise<Response> {
+  const token = process.env.GITHUB_TOKEN;
+  if (token) {
+    const res = await fetch(RELEASES_API, {
+      headers: { Authorization: `Bearer ${token}` },
+      next: { revalidate: 3600 },
+    });
+    if (res.ok) return res;
+  }
+  return fetch(RELEASES_API, { next: { revalidate: 3600 } });
+}
+
 export async function getChangelog(): Promise<ChangelogRelease[]> {
   try {
-    const res = await fetch(RELEASES_API, { next: { revalidate: 3600 } });
+    const res = await fetchReleases();
     if (!res.ok) return [];
     const data = await res.json();
     if (!Array.isArray(data)) return [];

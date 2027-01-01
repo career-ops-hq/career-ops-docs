@@ -143,7 +143,9 @@ async function main() {
     if (!ct.includes('text/markdown')) fail(`/changelog.md content-type "${ct}" (want text/markdown)`);
     if ((res.headers.get('x-robots-tag') || '') !== 'noindex')
       fail('/changelog.md missing X-Robots-Tag: noindex');
-    if (!/^## career-ops v/m.test(body))
+    if (body.includes('The release feed is momentarily unavailable'))
+      fail('/changelog.md has no releases: the build could not read the GitHub releases feed (rate limit or outage), re-run the job');
+    else if (!/^## career-ops v/m.test(body))
       fail('/changelog.md release headings lost their subject (want "## career-ops vX.Y.Z")');
     // One series only — the tool's (venture-ops editorial decision via
     // search-ops, 2026-08-17). A heading whose subject carries a component
