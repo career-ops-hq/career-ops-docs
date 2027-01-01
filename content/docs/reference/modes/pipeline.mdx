@@ -40,10 +40,17 @@ Each processed URL moves from the `## Pending` to the `## Processed` section of 
 
 Off by default. Set `pipeline.prescore.enabled: true` in `config/profile.yml` and pipeline scores each posting after the liveness sweep and before the pre-screen and triage gates, so a posting you would reject on sight never reaches the model. `pipeline.prescore.gate_threshold` sets where it cuts; the default is `3.0`.
 
+```yaml
+pipeline:
+  prescore:
+    enabled: true
+    gate_threshold: 3.0
+```
+
 `node prescore.mjs` compares the extracted job description against `config/profile.yml` and `cv.md` with pattern matching only: no network call, no model call, no tokens. It weighs title, required skills, domain and stated compensation, and a skip needs at least one signal with evidence against the posting.
 
-- It runs at every spend tier and every batch size, and only in pipeline and batch processing, never on a single interactive evaluation.
-- A signal with no evidence scores 4, not a neutral 3, so a posting that states no salary is not penalized for it. If every signal is unknown, or the profile or role targets cannot be read, the posting proceeds.
+- It runs at every spend tier and for every pipeline inbox size, and only in pipeline processing, never on a single interactive evaluation.
+- A signal with no evidence scores 4, not a neutral 3, so a posting that states no salary is not penalized for it. If every signal is unknown, the posting proceeds; the gate also proceeds when `config/profile.yml`, `cv.md`, or the YAML role targets cannot be read. It needs usable YAML `target_roles.primary` or `target_roles.archetypes[].name` in `config/profile.yml`; targeting kept only in `modes/_profile.md` prose is not parsed, so those postings reach full evaluation unchanged.
 - Compensation alone never rejects a posting, and a company on the `## Priority Override List` in `modes/_brief.md` always proceeds.
 - A skip is written to `data/discard.log` and the row is marked `skipped (pre-score {score}: {reason})` in Processed. If the log cannot be written, the posting proceeds.
 - The gate never touches the 1-5 evaluation score.
