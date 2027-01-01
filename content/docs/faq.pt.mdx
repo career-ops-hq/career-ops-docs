@@ -18,6 +18,10 @@ Esta página reúne em um só lugar as dúvidas mais comuns sobre o career-ops. 
 
 Não. O career-ops nunca se candidata em seu nome: ele prepara, ou seja, busca vagas, pontua, adapta o seu currículo e pode pré-preencher formulários de candidatura em ATS, mas o envio é sempre um clique explícito seu. Ele redige e preenche; nunca envia. Você clica em Enviar. O projeto career-ops rejeita abertamente a automação de candidaturas em massa: o objetivo é escolher bem as empresas, não se candidatar às cegas e em volume.
 
+## O currículo sob medida pode inventar coisas?
+
+O career-ops não pode inventar nada em um currículo sob medida: os prompts dizem reformular, nunca fabricar, e duas verificações garantem isso. O `generate-pdf.mjs` bloqueia um currículo cujos números, empregadores, formações, certificações ou ferramentas citadas pelo nome não estão nas suas fontes (`cv.md` e `article-digest.md`), a menos que você passe `--skip-fact-check`. Essa verificação precisa do `cv.md`: em um workspace sem ele, ela não verifica nada. O [modo pdf](/pt/docs/reference/modes/pdf) também roda o `cv-title-check.mjs`, que compara cada cargo do currículo sob medida com o cargo que o `cv.md` dá à mesma experiência, pareados por empresa e datas, e pergunta se você quer manter ou reverter qualquer cargo diferente. A verificação de cargos avisa em vez de bloquear, porque reformular um cargo às vezes é decisão sua. Nenhuma das duas verificações julga a reformulação em geral, então leia cada currículo antes de enviar.
+
 ## O career-ops é gratuito?
 
 O career-ops é gratuito: é open source sob a licença MIT, para sempre. O único custo possível é o do motor de IA em que ele roda — e esse também pode ser gratuito: OpenCode com um provedor gratuito, um modelo local via Ollama ou o runner integrado `npm run or` com os modelos gratuitos do OpenRouter. O guia [Configure um motor de IA gratuito](/pt/docs/free-ai-engine) mostra cada um desses caminhos.
