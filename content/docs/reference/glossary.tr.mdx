@@ -3,7 +3,7 @@ title: Sözlük
 description: "Yapay zeka destekli iş aramanın sözlüğü: ATS, 1-5 arası genel puan, Veri Sözleşmesi, spray-and-pray, liveness check, CV uyarlama, sıfır token taraması, STAR+R hikâyeleri ve career-ops'un kullandığı tüm terimler."
 seoTitle: "career-ops sözlüğü: yapay zeka destekli iş arama terimleri ve anlamları"
 icon: BookOpen
-translationHash: 13bc3e8ac8f97e40
+translationHash: 5a55cad2c2b3ad7c
 localized: true
 translatedFrom: /docs/reference/glossary
 ---
@@ -23,7 +23,7 @@ LLM'in bir iş ilanını beş boyutta (uyum, kuzey yıldızı hedefleriyle uyum,
 
 ## Veri Sözleşmesi (Data Contract)
 
-career-ops'un temel mimari sözü: **sistem katmanı** (script'ler, modlar, şablonlar) her an güncellenebilir, **kullanıcı katmanına** ise (`cv.md`, `config/profile.yml`, `data/`, `reports/`, `output/`) hiçbir güncelleme dokunmaz. Verilerin her sürümden uzun yaşar.
+career-ops'un temel mimari sözü: **sistem katmanı** (script'ler, modlar, şablonlar) her an güncellenebilir, **kullanıcı katmanına** ise (`cv.md`, `config/profile.yml`, `data/`, `reports/`, `output/`) hiçbir güncelleme dokunmaz. Verilerin her sürümden uzun yaşar. Düzenlediğin bir sistem dosyası varsayılan olarak korunur: güncelleme bir `.bak` kopyası kaydetmeyi dener, başaramazsa bunu bildirir ve senin sürümünü bırakır; bu dosya artık upstream değişikliklerini almaz. `--force` onu upstream sürümüyle değiştirir, `.bak` olmasa bile. Güncelleyicinin kendi dosyaları her zaman değiştirilir; bu yüzden bunlardan birindeki düzenleme yalnızca `.bak` dosyasında kalır ve o `.bak` yazılamadıysa kaybolur. Geri alma (rollback) farklı çalışır: üzerine yazacağı veya sileceği bir sistem dosyasında commit edilmemiş değişiklikler varsa bu dosyaları listeler ve hiçbir şeyi değiştirmeden durur. Bunları commit et ya da stash'le ve yeniden çalıştır ya da `--force` ver; bu durumda önce her birini `.git/career-ops/rollback/` altına kopyalar. Geri alma, güvensiz olarak bildirdiği yollara dokunmaz ve güncellemenin eklediği dosyaları siler; ancak o güncellemenin kaydı eksikse bu dosyaların kalabileceği uyarısını verir. Güncellemelerden sonra da kalması gereken özelleştirmeler kullanıcı katmanına, örneğin `modes/_profile.md` ve `modes/_custom.md` dosyalarına aittir.
 
 ## Spray-and-pray
 
