@@ -23,12 +23,12 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     term: 'Data Contract',
     definition:
-      "career-ops's core architectural promise: the system layer (scripts, modes, templates) is updatable at any time, while the user layer — cv.md, config/profile.yml, data/, reports/, output/ — is never touched by an update. Your data outlives every version. User Layer files live in the configured data directory, which defaults to the repository root.",
+      "career-ops's core architectural promise: the system layer (scripts, modes, templates) is updatable at any time, while the user layer — cv.md, config/profile.yml, data/, reports/, output/ — is never touched by an update. Your data outlives every version. User Layer files live in the configured data directory, which defaults to the repository root (~/career-ops-data in a Claude Code plugin install).",
   },
   {
     term: 'Data directory',
     definition:
-      'The folder career-ops keeps your User Layer files in: cv.md, interview-prep/story-bank.md, config/profile.yml, data/, reports/, output/ and portals.yml. It defaults to the repository root. To use a separate folder, set CAREER_OPS_ROOT or CAREER_OPS_DATA_DIR. In a cloned checkout you can instead write the path in a .career-ops-data marker file at the repository root; in a Claude Code plugin install, use one of the two variables and point it to a folder outside ~/.claude/plugins, because Claude Code replaces the plugin copy on every update and career-ops refuses a data folder inside it. career-ops checks CAREER_OPS_ROOT, then CAREER_OPS_DATA_DIR, then the marker, then ~/career-ops-data in a Claude Code plugin install, and otherwise the repository root. A relative path in the variable or marker resolves against the repository root.',
+      'The folder career-ops keeps your User Layer files in: cv.md, interview-prep/story-bank.md, config/profile.yml, data/, reports/, output/ and portals.yml. It defaults to the repository root (~/career-ops-data in a Claude Code plugin install). To use a separate folder, set CAREER_OPS_ROOT or CAREER_OPS_DATA_DIR; changing the directory does not move existing files, so move your User Layer files into the new folder yourself. In a cloned checkout you can instead write the path in a .career-ops-data marker file at the repository root; in a Claude Code plugin install, use one of the two variables and point it to a folder outside ~/.claude/plugins, because Claude Code replaces the plugin copy on every update and career-ops refuses a data folder inside it. career-ops checks CAREER_OPS_ROOT, then CAREER_OPS_DATA_DIR, then the marker, then ~/career-ops-data in a Claude Code plugin install, and otherwise the repository root. A relative path in the variable or marker resolves against the repository root.',
   },
   {
     term: 'Spray-and-pray',
