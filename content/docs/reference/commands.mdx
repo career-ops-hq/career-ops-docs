@@ -64,11 +64,11 @@ The commands with a reference page are explained in depth in [Modes](/docs/refer
 
 ## Helper scripts
 
-These run in a terminal from the career-ops folder, not in the chat, and use no AI tokens. Each one that lists results prints a readable table with `--summary`.
+These run in a terminal from the career-ops folder, not in the chat. The first five are read-only and use no AI tokens; each script that lists results prints a readable table with `--summary`. `npm run ui` is the exception: its drafting and evaluation actions call your AI CLI and use tokens.
 
 | Command | What it does |
 | --- | --- |
-| `npm run validate:portals` | Checks `portals.yml` and names each problem with the setting it is in, exiting 1 when it finds an error. That includes a value the scan cannot use and would count as not set: `max_posting_age_days` as a whole number of days (0 or less turns it off), `skip_tiers` as a list of `intern`, `entry`, `mid`, `senior`, `salary_filter` as an object with `min`, `max`, `currency` or `min_by_currency`, `scan_history` as an object with `recheck_after_days`, `dedup_include_location`, `dedup_include_language`, and `country_eligibility_filter` as an object whose `exclusionary` and `inclusive` are lists. A company's own `skip_tiers` is the one unusable value the scan stops on. |
+| `npm run validate:portals` | Checks the shape of `portals.yml`, names each problem with the setting it is in, and exits 1 on an error. It catches an unknown or misspelled top-level key, a filter block with the wrong shape or an unknown field, a keyword that is not text or is empty, a bad URL, an unknown `provider`, a `parser` without `command`, and an `enabled` that is not `true` or `false`. A duplicate enabled company or board name is a warning. |
 | `npm run closing-soon -- --summary` | Lists tracker rows whose posting closes soon, read from dates you noted (such as "closes 2026-10-22") or from the archived posting. The window is 7 days; change it with `--within 14`. Rows with a date it cannot read are listed, not guessed. |
 | `npm run filter-audit` | Shows which `title_filter` keywords earn their keep: how many postings each one is the only keyword to catch, and how those postings scored. |
 | `npm run ics-interview -- invite.ics --summary` | Reads an interview invite's `.ics` file: start, end, time zone and meeting link. It prints a row for you to paste into `data/active-interviews.md`. |
