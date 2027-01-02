@@ -1,28 +1,28 @@
 ---
 title: apply
-description: "Live application assistant. Reads the open-ended questions Greenhouse, Ashby and Lever forms ask, and drafts answers grounded in your CV and the JD."
+description: "Live application assistant. Reads an application form (Greenhouse, Ashby, Lever, Workday and others), finds its open-ended questions, and drafts answers grounded in your CV and the JD."
 seoTitle: "career-ops apply mode — auto-draft answers to ATS application questions"
 icon: Send
 date: "2026-05-19"
-lastModified: "2026-10-14"
+lastModified: "2027-01-02"
 ---
 
 ## What it does
 
-The `apply` mode reads an open application form (Greenhouse, Ashby, Lever), identifies the open-ended questions — "Why this role?", "Tell us about a project", "What's your salary expectation?" — and drafts answers grounded in your CV and the job description. You edit the drafts inline, copy them into the portal, submit.
+The `apply` mode reads an application form (Greenhouse, Ashby, Lever, Workday and others), identifies the open-ended questions — "Why this role?", "Tell us about a project", "What's your salary expectation?" — and drafts answers grounded in your CV and the job description. You edit the drafts inline, copy them into the portal, submit.
 
 ## When to use it
 
-Open the JD and the application form side-by-side. Run apply once the form is loaded. Answers with a confirmed field limit include `used/allowed` characters or words; check this status before pasting. `limit unknown` means the form limit was not confirmed, so verify it in the live field first. If an answer cannot fit without losing essential facts, revise it before pasting. The output is a draft, not a finished application — you stay in the loop for tone, facts and any field the portal layers on top. apply works best with Playwright in visible mode, where it reads the live page as you see it; without Playwright, paste the questions or share a screenshot and it drafts from that instead.
+Keep the job's posting URL or report to hand: apply opens the form in the Playwright browser it launches, not in a browser you already have open. Answers with a confirmed field limit include `used/allowed` characters or words; check this status before pasting. `limit unknown` means the form limit was not confirmed, so verify it in the live field first. If an answer cannot fit without losing essential facts, revise it before pasting. The output is a draft, not a finished application — you stay in the loop for tone, facts and any field the portal layers on top. apply works best with Playwright in visible mode: the browser it launches shows you the live page as it reads it. Without Playwright, paste the questions or share a screenshot and it drafts from that instead.
 
 ## What a run looks like
 
-Run apply with the application form open in Chrome. Before it writes a single answer, the mode reads the active tab, matches it to the report you already generated for that job, confirms the posting is still live, and scans the form for knock-out questions that could auto-reject you.
+Run apply with the job's posting URL or report to hand. Before it writes a single answer, the mode opens the posting in the Playwright browser it launches, reads the page, matches it to the report you already generated for that job, confirms the posting is still live, and scans the form for knock-out questions that could auto-reject you.
 
 ```txt title="Example"
 > /career-ops apply
 
-Detected tab: Notion — Applied AI Engineer (Greenhouse)
+Detected page: Notion — Applied AI Engineer (Greenhouse)
 Matched report #072 · score 4.6/5 · archetype: Applied AI operator
 Preflight: posting live — company and role match the report.
 
