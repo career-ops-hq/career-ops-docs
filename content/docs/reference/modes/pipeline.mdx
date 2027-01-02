@@ -4,7 +4,7 @@ description: "Reads URLs queued in data/pipeline.md and runs the full auto-pipel
 seoTitle: "career-ops pipeline mode — batch-evaluate many job listings at once"
 icon: GitBranch
 date: "2026-05-18"
-lastModified: "2026-10-14"
+lastModified: "2026-12-31"
 ---
 
 ## What it does
@@ -17,7 +17,7 @@ Use pipeline when you have a backlog of URLs to process. Drop them in data/pipel
 
 ## What a run looks like
 
-You drop URLs into `data/pipeline.md` and the mode processes the whole inbox in one pass. First it runs a zero-token liveness sweep to drop expired postings, then it evaluates each surviving URL through the full auto-pipeline and ends with a summary table of what it found.
+You drop URLs into `data/pipeline.md` and the mode processes the whole inbox in one pass. First it runs a zero-token liveness sweep to drop expired postings, then an opt-in zero-token pre-score if you turned it on, then it evaluates each surviving URL through the full auto-pipeline and ends with a summary table of what it found.
 
 ```txt title="Pipeline run"
 $ /career-ops pipeline
@@ -36,6 +36,25 @@ Processing 6 live URLs (one at a time)...
 
 Each processed URL moves from the `## Pending` to the `## Processed` section of the file, so the inbox stays a live record of what is left.
 
+## Heuristic pre-score gate (opt-in)
+
+Off by default. Set `pipeline.prescore.enabled: true` in `config/profile.yml` and pipeline scores each posting after the liveness sweep and before the pre-screen and triage gates, so a posting you would reject on sight never reaches the model. `pipeline.prescore.gate_threshold` sets where it cuts; the default is `3.0`.
+
+```yaml
+pipeline:
+  prescore:
+    enabled: true
+    gate_threshold: 3.0
+```
+
+`node prescore.mjs` compares the extracted job description against `config/profile.yml` and `cv.md` with pattern matching only: no network call, no model call, no tokens. It weighs title, required skills, domain and stated compensation, and a skip needs at least one signal with evidence against the posting.
+
+- It runs at every spend tier and for every pipeline inbox size, and only in pipeline processing, never on a single interactive evaluation.
+- A signal with no evidence scores 4, not a neutral 3, so a posting that states no salary is not penalized for it. If every signal is unknown, the posting proceeds; the gate also proceeds when `config/profile.yml`, `cv.md`, or the YAML role targets cannot be read. It needs usable YAML `target_roles.primary` or `target_roles.archetypes[].name` in `config/profile.yml`; targeting kept only in `modes/_profile.md` prose is not parsed, so those postings reach full evaluation unchanged.
+- Compensation alone never rejects a posting, and a company on the `## Priority Override List` in `modes/_brief.md` always proceeds.
+- A skip is written to `data/discard.log` and the row is marked `skipped (pre-score {score}: {reason})` in Processed. If the log cannot be written, the posting proceeds.
+- The gate never touches the 1-5 evaluation score.
+
 ## When to reach for it
 
 Reach for pipeline when you have collected a backlog of listings during the day and want to crunch them in a single session. How it handles the queue:
@@ -44,6 +63,7 @@ Reach for pipeline when you have collected a backlog of listings during the day 
 - The liveness sweep runs before the per-URL loop, so a stale inbox of eight URLs does not cost eight wasted evaluations.
 - LinkedIn URLs skip the liveness sweep and get one browser attempt in the per-URL loop instead. If that attempt leaves the description unavailable, for example a page stuck on a loading skeleton, the entry stays in Pending marked `[!]` and you are asked to paste the job text or give an employer or ATS link for the same role. A failed LinkedIn load is never treated as a closed job.
 - The extraction tool decides the concurrency. With the default browser extractor (Playwright MCP) it processes URLs one at a time, because workers sharing one browser session can cross-contaminate and evaluate the wrong posting. Only when every worker uses the isolated CLI extractor (`scan.extractor: cli`) or a non-browser fallback, each with its own process and session state, can three or more URLs run in parallel, one worker per URL.
+- With `pipeline.prescore.enabled: true`, the heuristic pre-score gate above drops obvious mismatches before the pre-screen gate, spending no tokens.
 - PDFs are generated only when a score clears `auto_pdf_score_threshold` (default 3.0); raise it to skip PDFs for marginal roles and generate them on demand later with `/career-ops pdf`.
 
 ## Related
