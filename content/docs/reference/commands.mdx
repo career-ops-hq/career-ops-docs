@@ -58,7 +58,16 @@ The list below is the Usage block of the core README (as of 23 Oct 2026, core co
 | `/career-ops update` | Update career-ops system files with diff preview + compat check |  |
 {/* generated:commands:end */}
 
-The README block does not list one command yet: `/career-ops retro`, which turns your corrections from a session into rules you approve. See [retro](/docs/reference/modes/retro).
+The table above was generated on 23 Oct 2026, before career-ops v2.0.0. The v2.0.0 README lists eight more commands that work the same way (`/career-ops <command>`, or in plain language):
+
+- `capture` - record a posting in the inbox (`data/pipeline.md`), with its JD text when you have it, without evaluating it. For "save this for later".
+- `triage` - fast first-pass go/no-go score from `modes/_brief.md`, before a full evaluation. Writes no files.
+- `ats` - ATS-friendliness check of a generated CV: score and fixable issues.
+- `proposal` - job or Upwork proposal as markdown. Draft-only: never submits.
+- `gambit` - pitch a role a company has not posted: research an evidenced need, then draft the role, CV, cover letter and pitch. Draft-only: never sends.
+- `intake` - build or enrich your profile from files in `documents/` (master CV, LinkedIn export). Nothing is written without your confirmation.
+- `ideas` - project and certification ideas, free and paid, to close a JD's skill gaps.
+- `retro` - review the session and keep what you taught it as rules; writes only the ones you accept. See [retro](/docs/reference/modes/retro).
 
 The commands with a reference page are explained in depth in [Modes](/docs/reference/modes).
 
