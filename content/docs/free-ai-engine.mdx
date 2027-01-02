@@ -60,6 +60,30 @@ That's it — OpenCode is now your engine. Head to the [Quick Start](/docs).
 
 If you already use a [supported CLI](/docs/supported-clis) — **Claude Code, OpenCode, Codex, GitHub Copilot CLI, and more** — career-ops works with it, and several of those CLIs ship a free tier. Open your CLI inside the career-ops folder; this path needs no extra setup.
 
+### Antigravity's free plan: what each step uses
+
+Google's Antigravity has a free plan with a weekly limit. On 2026-12-30, one run of career-ops 2.0.0 used this much of it:
+
+| Step | Share of the weekly limit |
+| --- | --- |
+| Onboarding, starting from a CV | 8% |
+| Evaluating a job that scored 4.4 | 8% |
+| Evaluating a job that scored 3.4 | 14% |
+| A job that hit a deal-breaker, so it stopped before scoring | 4% |
+| Making a tailored PDF for one job | 6% |
+| Drafting answers for an application form with 12 fields | 6% |
+| Adding three companies with `/career-ops discover` | 6% |
+| Running `node scan.mjs` in a terminal | None, it uses no AI |
+
+At that rate, one week covers about four to six jobs, each with an evaluation and a tailored PDF.
+
+Each number is a single run, read from a page that only shows whole percentages. The run used Google's Antigravity extension for VS Code on Windows 11, with the Gemini Hydrogen model and thinking effort set to Medium. The Antigravity CLI (`agy`) uses the same weekly limit when you sign in with the same Google account. Google can change these limits, so check what you have left: in the extension, click the three dots, then **Open Settings**, then **Usage**.
+
+Two things looked different in that run:
+
+- **`/career-ops` was missing from the chat in the extension.** Click the folder name in the chat box, then **New Project**. Type the full path of your `career-ops` folder and click **OK**.
+- **The evaluation finished without a PDF.** The model skipped that step and offered to do it afterwards. Type `/career-ops pdf` to get it.
+
 ## Path 3 — 100% local with Ollama (fully offline)
 
 For zero cloud, zero cost, and total privacy, run the career-ops AI engine on your own machine with [Ollama](https://ollama.com). Nothing leaves your computer.
