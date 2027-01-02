@@ -5,13 +5,70 @@ description: "career-ops runs first-class on Windows. The one platform caveat �
 icon: MonitorCheck
 ---
 
-**Yes — career-ops runs first-class on Windows.** There is one Windows-specific caveat, and the installer handles it for you automatically: no Developer Mode, no manual `mklink`, and no minimum-OS requirement. If you have Node installed, you install and run career-ops on Windows exactly like anywhere else.
+**Yes — career-ops runs first-class on Windows.** There is one Windows-specific caveat, and the installer handles it for you automatically: no Developer Mode, no manual `mklink`, and no minimum-OS requirement. If you have Node and Git installed, you install and run career-ops on Windows exactly like anywhere else.
+
+## New to the terminal? Install it step by step
+
+If you already use a terminal, go straight to the [Quick Start](/docs). These steps are for Windows 11 and assume you have never opened one.
+
+<div className="rounded-lg bg-radial-[at_bottom] from-blue-500/20 p-4 border bg-origin-border border-fd-primary/10 prose-no-margin dark:bg-black/20">
+  <div className="rounded-xl bg-fd-background p-3">
+    <Steps>
+      <Step>
+        ### Open a terminal
+
+        Press the **Windows** key, type `terminal`, and press **Enter**. The window shows a line like `PS C:\Users\you>`. The part after `PS` is the folder you are in. Type each command below after the `>`, then press **Enter**.
+      </Step>
+      <Step>
+        ### Check Node and Git
+
+        career-ops needs both: Node runs it, and the installer downloads it with Git.
+        ```powershell title="PowerShell"
+        node --version
+        git --version
+        ```
+        Each command should print a version number. Node must be 22.13 or later (on Node 23, 23.4 or later). If Windows does not recognize a command, install that tool with its default settings: [Node.js](https://nodejs.org) or [Git](https://git-scm.com/). Then close the terminal and open a new one, because an open window does not see a tool you just installed.
+      </Step>
+      <Step>
+        ### Check npx
+
+        `npx` comes with Node, and it starts the installer.
+        ```powershell title="PowerShell"
+        npx --version
+        ```
+        If you see `running scripts is disabled on this system`, your install is fine. PowerShell blocks script files by default, and `npx` is one. Type `npx.cmd` instead of `npx`, here and in the next step. You do not have to change a Windows setting.
+      </Step>
+      <Step>
+        ### Install career-ops
+
+        ```powershell title="PowerShell"
+        npx @santifer/career-ops init
+        ```
+        If it asks `Ok to proceed? (y)`, type `y` and press **Enter**. The installer creates a `career-ops` folder inside the folder you are in. It also downloads a browser of about 200 MB, which career-ops uses to make PDFs. When it ends with `is ready in ./career-ops`, you are done. The last line, `npx playwright install chromium`, is only needed if that browser failed to download.
+      </Step>
+      <Step>
+        ### Go into the folder
+
+        ```powershell title="PowerShell"
+        cd career-ops
+        ```
+        Start your AI assistant from inside this folder. If you do not have one yet, [set up a free AI engine](/docs/free-ai-engine) first. Then continue with [Step 2 of the Quick Start](/docs#step-2-open-your-ai-assistant), where the steps are the same on every system.
+      </Step>
+    </Steps>
+  </div>
+</div>
+
+If the installer stops with `git is required but was not found on PATH`, it has not created anything yet. Install Git, open a new terminal, and run the same command again.
+
+Prefer to watch? [This video](https://youtu.be/Rr7maxzgUeQ) shows the install on Windows 11, then a first job with Antigravity's free plan. It shows career-ops 1.41.0, so some screens look different in 2.0.
 
 ## The one Windows caveat, handled for you
 
 Windows does not create symlinks by default, so a fresh Git checkout leaves the CLI skill entrypoints (`.claude/skills/`, `.opencode/skills/`, and so on) as plain pointer files instead of real symlinks — which is what causes the "skills aren't loading" error people hit on other tools.
 
 career-ops detects this automatically. Running the installer or updater — `npx @santifer/career-ops init` on a fresh install, or `node update-system.mjs apply --confirm` on an update — runs a `materializeSkillEntrypoints` step that replaces those pointer files with the full skill content. From a linked Git worktree, `node update-system.mjs apply --confirm` makes this repair in your `main` checkout. Run `git merge main` in the worktree to pick it up; worktrees created from the updated `main` already have it. With `CAREER_OPS_UPDATE_IN_WORKTREE=1` set, `apply` repairs only that worktree's branch instead, and `main` stays unrepaired. You do not need admin rights, Developer Mode, or any manual `mklink` command.
+
+Because of this step, `git status` lists six `SKILL.md` files as modified right after a fresh install. That is expected. Leave them as they are.
 
 <Callout title="No minimum-OS requirement">
 career-ops does not require any particular Windows (or macOS) version. If Node runs, career-ops runs. Any claim of a minimum OS version you may have seen elsewhere is not accurate.
