@@ -39,7 +39,7 @@ export const FAQ_BY_LOCALE: Record<string, FaqEntry[]> = {
     {
       question: "Which AI coding CLIs does career-ops work with?",
       answer:
-        "career-ops works first-class with eleven AI coding CLIs: Claude Code, Cursor, Codex, OpenCode, Pi, Antigravity CLI, Grok Build CLI, Qwen, Kimi, Hermes Agent, and GitHub Copilot CLI (Gemini CLI remains only as a legacy wrapper). career-ops is AI-agnostic: it ships prompt files the CLI executes, so you can also point it at any OpenAI-compatible endpoint or a local model with zero code changes. See Supported AI CLIs for the current list and how to invoke each.",
+        "career-ops works first-class with thirteen AI coding CLIs: Claude Code, Cursor, Codex, OpenCode, Pi, Antigravity CLI, Grok Build CLI, Qwen, Kimi, Hermes Agent, GitHub Copilot CLI, Oh My Pi, and DeepSeek Harness (Gemini CLI remains only as a legacy wrapper). career-ops is AI-agnostic: it ships prompt files the CLI executes, so you can also point it at any OpenAI-compatible endpoint or a local model with zero code changes. See Supported AI CLIs for the current list and how to invoke each.",
     },
     {
       question: "What is the difference between scan and scan:full?",
