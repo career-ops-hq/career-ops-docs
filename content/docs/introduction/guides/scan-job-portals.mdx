@@ -157,7 +157,7 @@ When a posting has versions in those languages, the scan keeps the one in the la
 
 ### Decide how duplicates are handled (optional)
 
-By default a URL recorded in `data/scan-history.tsv` is never added again, and two postings that share a company and a title count as one role however many cities they name. Three optional keys under `scan_history` in `portals.yml` change that:
+By default a URL the scanner has already added is not added again, and two postings that share a company and a title count as one role however many cities they name. Three optional keys under `scan_history` in `portals.yml` change that:
 
 ```yaml title="portals.yml"
 scan_history:
@@ -166,9 +166,9 @@ scan_history:
   dedup_include_language: true    # keep each published language as its own role
 ```
 
-**`recheck_after_days`** — a previously added URL becomes eligible again once it is that many days old, so a role that reopens or is republished at the same address reaches you again. Statuses that can never fix themselves, such as a blocked host or a malformed URL, stay deduplicated forever.
+**`recheck_after_days`** — a previously added URL becomes eligible again once it is that many days old, so a role that reopens or is republished at the same address can reach you again. It releases the history entry only: a URL still in an open row of `data/pipeline.md` or in `data/applications.md` stays deduplicated. Statuses that can never fix themselves, such as a blocked host or a malformed URL, stay deduplicated forever.
 
-**`dedup_include_location`** — the city becomes part of the comparison, so "Staff Engineer — London" and "Staff Engineer — Dublin" are two entries rather than whichever one the board happened to return first. Expect more entries per scan at large multi-country employers. A row that records no location still matches every city, and a posting that names several cities in one location field is compared as the set of those cities.
+**`dedup_include_location`** — the city becomes part of the comparison, so "Staff Engineer — London" and "Staff Engineer — Dublin" are two entries rather than whichever one the board happened to return first. Expect more entries per scan at large multi-country employers. A row that records no location still matches every city, and a posting that names several cities in one location field is compared as the set of those cities. When `location_filter.workplace_policy` is set as an object and `dedup_include_location` is left out, the city is included anyway; set `dedup_include_location: false` to turn that off.
 
 **`dedup_include_language`** — every language version of a posting is kept, each as its own row, instead of only the version the board returned first. Regional variants count as one language (`en-GB` is `en`), and a posting whose language the board does not report is compared as before. Personio makes one further request per extra language (at most 5); Recruitee needs none.
 
